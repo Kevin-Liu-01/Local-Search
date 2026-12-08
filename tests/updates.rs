@@ -287,7 +287,7 @@ fn offline_interactive_startup_remains_successful_and_quiet() {
         .terminal()
         .assert()
         .success()
-        .stdout(predicate::str::contains("Local Browser API for Agents"))
+        .stdout(predicate::str::contains("A local browser API for agents"))
         .stdout(predicate::str::contains("update check failed").not())
         .stdout(predicate::str::contains("Update available").not());
 }

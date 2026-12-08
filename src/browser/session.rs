@@ -11,7 +11,8 @@ mod relay;
 
 pub fn disconnected() -> Error {
     Error::BrowserDisconnected(
-        "the approved session has ended; run lsearch connect --existing and approve again. No automatic reconnection was attempted".to_owned(),
+        "The approved session has ended. Run lsearch connect --existing and approve again"
+            .to_owned(),
     )
 }
 
@@ -22,7 +23,7 @@ pub use unix::{PendingSession, serve, start, stop};
 pub fn unsupported() -> Error {
     Error::Unsupported {
         backend: "this platform".to_owned(),
-        feature: "persistent existing-Chrome sessions (macOS/Linux required)".to_owned(),
+        feature: "connecting to your everyday Chrome. Use macOS or Linux".to_owned(),
     }
 }
 

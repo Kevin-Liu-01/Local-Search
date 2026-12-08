@@ -4,7 +4,7 @@
   "config": {
     "nativeVersion": "0.3.0"
   },
-  "description": "A local browser API for agents: search, read, extract, and use Chrome sessions",
+  "description": "A local browser API for agents: search the web, read pages and use signed-in sites through Chrome",
   "keywords": [
     "search",
     "browser",

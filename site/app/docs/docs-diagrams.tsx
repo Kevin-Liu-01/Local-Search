@@ -10,7 +10,7 @@ import {
 export function BrowserBridge() {
   return <div className="docs-bridge" aria-label="Your agent sends lsearch commands to your browser. JSON or page text returns to the agent.">
     <div className="docs-bridge__nodes">
-      <div className="docs-bridge__node"><div className="docs-agent-marks" aria-label="Claude, Codex, Cursor, and OpenClaw"><ClaudeBrandIcon size={28} /><CodexBrandIcon size={28} /><CursorBrandIcon size={28} /><span className="docs-openclaw" /></div><strong>Your agent</strong><span>Runs a command</span></div>
+      <div className="docs-bridge__node"><div className="docs-agent-marks" aria-label="Claude, Codex, Cursor and OpenClaw"><ClaudeBrandIcon size={28} /><CodexBrandIcon size={28} /><CursorBrandIcon size={28} /><span className="docs-openclaw" /></div><strong>Your agent</strong><span>Runs a command</span></div>
       <div className="docs-bridge__node docs-bridge__node--core"><LocalSearchLogo className="docs-bridge__logo" /><strong>lsearch</strong><span>Connects locally</span></div>
       <div className="docs-bridge__node"><ChromeColorBrandIcon size={38} /><strong>Your browser</strong><span>Opens the site</span></div>
     </div>
@@ -31,7 +31,7 @@ export function SignedInDiagram() {
 }
 
 export function SearchDiagram() {
-  return <div className="docs-search-diagram" aria-label="Google, Bing, Brave, and DuckDuckGo return the same search fields.">
+  return <div className="docs-search-diagram" aria-label="Google, Bing, Brave and DuckDuckGo return the same search fields.">
     <div className="docs-engine-row">
       {["Google", "Bing", "Brave", "DuckDuckGo"].map(name => <div key={name}><span className="docs-logo-tile"><Image src={`/brand/${name.toLowerCase()}.svg`} alt="" width={32} height={32} unoptimized /></span><span>{name}</span></div>)}
     </div>

@@ -35,28 +35,26 @@ pub fn print_welcome() -> crate::error::Result<()> {
     let rendered = if color {
         format!(
             "{TEAL}{MARK}{RESET}\n\
-             {TEAL}Local Browser API for Agents{RESET}\n\
-             {DIM}Search · read · use signed-in sites{RESET}\n\n\
+             {TEAL}A local browser API for agents{RESET}\n\n\
                {DIM}Choose your browser once:{RESET}\n\
                {DIM}${RESET} lsearch connect --existing\n\
                {DIM}or{RESET} lsearch connect --managed\n\n\
                {DIM}${RESET} lsearch \"rust browser automation\" --engine google --limit 3\n\
                {DIM}${RESET} lsearch read https://example.com --format json\n\
                \n\
-             {DIM}Run `lsearch --help` for every command.{RESET}"
+             {DIM}Run lsearch --help to see every command.{RESET}"
         )
     } else {
         format!(
             "{MARK}\n\
-             Local Browser API for Agents\n\
-             Search · read · use signed-in sites\n\n\
+             A local browser API for agents\n\n\
                Choose your browser once:\n\
                $ lsearch connect --existing\n\
                or lsearch connect --managed\n\n\
                $ lsearch \"rust browser automation\" --engine google --limit 3\n\
                $ lsearch read https://example.com --format json\n\
                \n\
-             Run `lsearch --help` for every command."
+             Run lsearch --help to see every command."
         )
     };
     writeln!(out, "{rendered}").at("stdout")
@@ -225,9 +223,11 @@ fn render_search_results(
 
     if blocked {
         lines.push(if color {
-            format!("{DIM}Search engine verification may have limited these results.{RESET}")
+            format!(
+                "{DIM}The search engine asked for verification. Results may be incomplete.{RESET}"
+            )
         } else {
-            "Search engine verification may have limited these results.".to_owned()
+            "The search engine asked for verification. Results may be incomplete.".to_owned()
         });
     }
 

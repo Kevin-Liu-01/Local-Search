@@ -2,7 +2,6 @@
 .connection-heading { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 48px; margin-bottom: 32px; }
 .connection-heading h3 { margin: 0; font-size: clamp(30px, 3vw, 40px); font-weight: 620; letter-spacing: -.035em; line-height: 1.2; }
 .connection-heading h3 span { color: var(--accent-deep); }
-.connection-heading > p { margin: 0; max-width: 520px; color: var(--muted); font-size: 18px; line-height: 1.65; }
 .connection-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .connection-option { min-width: 0; overflow: hidden; border: 1px solid #cbd5cc; border-radius: 12px; }
 .connection-visual { container-type: inline-size; border-bottom: 1px solid #cbd5cc; background: #e9f4f0; }
@@ -61,7 +60,6 @@
 }
 @media (max-width: 800px) {
   .connection-heading { grid-template-columns: 1fr; gap: 20px; }
-  .connection-heading > p { max-width: 620px; }
   .connection-options { grid-template-columns: 1fr; gap: 24px; }
   .connection-window-bar { flex-wrap: nowrap; }
   .connection-session { margin-left: auto; }

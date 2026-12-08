@@ -82,6 +82,11 @@ inspectable, native, and fast. It should not look like a generic AI SaaS page.
   match committed evidence and include methodology or a link to it.
 - Avoid filler such as “revolutionary,” “effortless,” “AI-powered,” or “built for
   the future.”
+- Write complete sentences. A heading is one plain sentence or noun phrase, never
+  two clipped slogans such as “Small output. Big difference.”
+- No “X, not Y” contrasts, semicolons, exclamation marks or serial commas in
+  visitor-facing copy. State the positive fact, and state each limit once, next
+  to the claim it limits.
 
 ## Visual foundation
 
@@ -140,8 +145,8 @@ The semantic tokens in `app/globals.css` are the source of truth:
   step counts.
 - Do not fake a monospace identity for commands. Hierarchy comes from syntax
   color, spacing, borders, and weight.
-- Body copy is 18–20px. Navigation, controls, chart values, footnotes, and demo
-  details have a 16px floor. Section titles scale from 30–54px and the desktop
+- Body copy is 18 to 20px. Navigation, controls, chart values, footnotes, and demo
+  details have a 16px floor. Section titles scale from 30 to 54px and the desktop
   hero reaches 62px. Never shrink text to make a layout fit.
 - Native SVG logos are exempt from the text floor; raster graphics containing
   small labels are not a substitute for readable HTML evidence.
@@ -149,8 +154,8 @@ The semantic tokens in `app/globals.css` are the source of truth:
 ### Geometry and spacing
 
 - The centered frame is `min(calc(100% - 48px), 1360px)` on desktop and
-  `calc(100% - 24px)` on phones. Shared section gutters scale from 22–56px.
-- Major sections use 48–88px vertical padding. Separate a heading, its visual,
+  `calc(100% - 24px)` on phones. Shared section gutters scale from 22 to 56px.
+- Major sections use 48 to 88px vertical padding. Separate a heading, its visual,
   and its evidence with intentional space rather than nested padded cards.
 - One-pixel borders form the default geometry. Adjacent elements must share a
   border rather than drawing two lines on top of one another.
@@ -195,7 +200,7 @@ The hero is one integrated composition inside the rails:
 - Hero actions appear in this order: Documentation (with the document icon,
   linking to /docs), Copy Agent Prompt. GitHub remains in the header. The
   crates.io link lives beside GitHub in the top-right header instead.
-- Copy Agent Prompt copies a useful instruction and confirms “Copied!” in place;
+- Copy Agent Prompt copies a useful instruction and confirms “Copied” in place;
   a screen-reader status adds the instruction to paste it into an agent.
 - The install control sits with the actions and proof, not in a detached card.
   Cargo is the default selection. Cargo and npm are two presentations of the
@@ -205,7 +210,7 @@ The hero is one integrated composition inside the rails:
   Keep the full Cargo/npm names and logos readable; stack above the command
   when space runs out rather than squeezing the selected label.
 - The proof row uses real Rust, JSON, and Chromium/browser-state iconography for
-  “Built with Rust,” “Compact JSON,” and “Your browser, your choice.”
+  “Rust CLI,” “Compact JSON” and “Your Chrome profile.”
 - Keep the short supporting paragraph visible on mobile: it explains the
   premise. Stack controls and the art instead of hiding the explanation.
 - Give desktop text and artwork separate grid columns. They must not overlap.
@@ -242,8 +247,9 @@ The hero is one integrated composition inside the rails:
 ## Paired agent and browser demo
 
 One section explains the mechanism and shows it inside the agent. Keep the
-heading “Your agent asks. Your browser answers.” Do not restore a separate
-“See it in your agent” section or a second generic terminal demonstration.
+heading “Your agent runs a command, and your browser searches.” Do not
+restore a separate “See it in your agent” section or a second generic terminal
+demonstration.
 
 - Place the selected agent on the left and its simulated local Chrome window
   on the right. Claude Code, Codex, and Cursor tabs live in the agent header,
@@ -306,9 +312,10 @@ heading “Your agent asks. Your browser answers.” Do not restore a separate
 The demo shows search; the hero, browser-choice comparison, and FAQ explain reading,
 extraction, interaction, and signed-in browser access beyond that example.
 
-- Use “Choose your browser.” below the demo, followed by the choice in one short
-  sentence: current logins or separate agent work. The existing-Chrome card
-  explains login reuse; its illustration shows that Chrome asks for approval.
+- Use “Choose your browser.” below the demo. The two option headings name the
+  choice, current logins or separate agent work, so the heading needs no
+  supporting line. The existing-Chrome card explains login reuse; its
+  illustration shows that Chrome asks for approval.
 - Two illustrated options compare existing Chrome (`lsearch connect --existing`)
   with a separate persistent profile (`lsearch connect --managed`). The existing
   browser shows signed-in sites; the separate profile shows two distinct browser
@@ -506,8 +513,9 @@ Performance graphics stay separate and retain workload scope and regressions.
 - Their background matches `--page` and uses the site's dither field. The left
   side contains the claim and installation paths; the right side contains the
   isometric browser/engine artwork.
-- Social copy is left aligned: `A Local Browser API` followed by the cyan `for
-  Agents`, then `No API Key, No Billing`. Show four search-engine logos and four
+- Social copy is left aligned and mirrors the hero: `A local browser API`
+  followed by the teal `for your agents.`, then the hero sentence, the install
+  control and the proof row. Show four search-engine logos and four
   compatible-agent logos in aligned groups. Cargo appears above npm when both
   install commands are shown.
 - Keep text and logos inside social-image safe areas. Never depend on a white

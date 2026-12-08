@@ -26,7 +26,6 @@ export function BrowserConnection() {
     <section className="browser-connection" id="browser-choice" aria-labelledby="browser-choice-title">
       <header className="connection-heading">
         <h3 id="browser-choice-title">Choose your browser.</h3>
-        <p>Use your current logins or keep agent work separate.</p>
       </header>
 
       <div className="connection-options">
@@ -51,7 +50,7 @@ export function BrowserConnection() {
           </div>
           <div className="connection-option-copy">
             <h4>Use your current logins.</h4>
-            <p>Connect to Chrome and use the sites you’re already signed into.</p>
+            <p>Connect your everyday Chrome and use the sites you’re already signed into.</p>
             <CopyCommand value="lsearch connect --existing" />
             <details className="connection-instructions">
               <summary>How to connect <ChevronDownIcon size={20} /></summary>
@@ -59,7 +58,7 @@ export function BrowserConnection() {
                 <li>In Chrome 144+, open <code>chrome://inspect/#remote-debugging</code> and enable remote debugging.</li>
                 <li>Run the command above, then approve Chrome’s connection prompt.</li>
               </ol>
-              <p>On macOS and Linux, approve once per connection, not per search. Run <code>lsearch disconnect</code> to end access without closing Chrome. Reconnecting asks for approval again.</p>
+              <p>On macOS and Linux, you approve once and later commands reuse the connection. Run <code>lsearch disconnect</code> to end access without closing Chrome. Reconnecting asks for approval again.</p>
             </details>
           </div>
         </article>
@@ -81,7 +80,7 @@ export function BrowserConnection() {
             <details className="connection-instructions">
               <summary>How to set up <ChevronDownIcon size={20} /></summary>
               <ol>
-                <li>Run the command above to open the local-search browser.</li>
+                <li>Run the command above to open the separate profile in Chrome.</li>
                 <li>Sign into the sites your agent needs in that browser.</li>
               </ol>
               <p>Your everyday Chrome is untouched. Logins last until you or the site sign out.</p>
@@ -90,7 +89,7 @@ export function BrowserConnection() {
         </article>
       </div>
 
-      <div className="connection-promise"><ShieldIcon size={24} /><p><strong>Your choice is saved.</strong> If it disconnects, lsearch tells you. It never switches browsers.</p></div>
+      <div className="connection-promise"><ShieldIcon size={24} /><p><strong>lsearch saves your choice.</strong> If that browser disconnects, lsearch tells you. It never switches to another browser.</p></div>
     </section>
   );
 }

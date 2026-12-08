@@ -180,14 +180,13 @@ async fn connect(cli: &Cli, args: &ConnectArgs) -> Result<()> {
 async fn connect_value(cli: &Cli, args: &ConnectArgs) -> Result<Value> {
     if (args.existing || args.managed) && cli.cdp.is_some() {
         return Err(Error::InvalidArgument(
-            "choose either --existing/--managed or --cdp, not both (also check LOCAL_SEARCH_CDP)"
-                .to_owned(),
+            "--existing and --managed cannot be combined with --cdp or LOCAL_SEARCH_CDP".to_owned(),
         ));
     }
     if cli.browser == BrowserKind::Safari {
         return Err(Error::Unsupported {
             backend: "safari".to_owned(),
-            feature: "persistent browser connection".to_owned(),
+            feature: "saved browser connections".to_owned(),
         });
     }
     if args.managed {
@@ -197,7 +196,7 @@ async fn connect_value(cli: &Cli, args: &ConnectArgs) -> Result<Value> {
     // Never overwrite a malformed selection as a side effect of connecting.
     let saved = config::load().await?;
     let spinner = Spinner::start(if args.existing {
-        "Waiting for Chrome approval — choose Allow in your browser"
+        "Waiting for you to choose Allow in Chrome"
     } else {
         "Verifying browser connection"
     });
@@ -253,7 +252,8 @@ async fn connect_value(cli: &Cli, args: &ConnectArgs) -> Result<Value> {
     } else {
         verify_connection(&endpoint, timeout).await.map_err(|_| {
             Error::BrowserDisconnected(
-                "connection could not be verified; check the endpoint and retry connect".to_owned(),
+                "lsearch could not verify the connection. Check the endpoint and run connect again"
+                    .to_owned(),
             )
         })?;
         None
@@ -304,7 +304,7 @@ async fn connect_value(cli: &Cli, args: &ConnectArgs) -> Result<Value> {
 async fn disconnect(cli: &Cli) -> Result<()> {
     if cli.cdp.is_some() {
         return Err(Error::InvalidArgument(
-            "disconnect ends the saved connection, not a transient --cdp override".to_owned(),
+            "disconnect ends the saved connection and does not take --cdp".to_owned(),
         ));
     }
     let _selection = config::selection_lock()?;
@@ -331,7 +331,7 @@ async fn launch_value(cli: &Cli, args: &LaunchArgs) -> Result<Value> {
     let _selection = config::selection_lock()?;
     let saved = config::load().await?;
     let args = remembered_launch_args(args, &saved);
-    let spinner = Spinner::start("Starting managed Chrome");
+    let spinner = Spinner::start("Starting the separate Chrome profile");
     let launched = start_managed_browser(&args).await?;
     verify_connection(&launched.endpoint, cli.timeout).await?;
     if !args.no_persist {
@@ -341,9 +341,9 @@ async fn launch_value(cli: &Cli, args: &LaunchArgs) -> Result<Value> {
         }
     }
     spinner.success(if launched.already_running {
-        "Managed Chrome is ready"
+        "Separate Chrome profile is ready"
     } else {
-        "Managed Chrome started"
+        "Separate Chrome profile started"
     });
     Ok(json!({
         "ok": true,
@@ -396,7 +396,7 @@ async fn start_managed_browser(args: &LaunchArgs) -> Result<ManagedLaunch> {
         .as_ref()
         == Some(&profile)
     {
-        return Err(Error::InvalidArgument("use connect --existing for your everyday Chrome; managed mode needs a separate user-data directory".to_owned()));
+        return Err(Error::InvalidArgument("a separate profile needs its own user-data directory. Use connect --existing for your everyday Chrome".to_owned()));
     }
     if let Ok(Ok(endpoint)) = tokio::time::timeout(
         Duration::from_secs(2),
@@ -406,7 +406,7 @@ async fn start_managed_browser(args: &LaunchArgs) -> Result<ManagedLaunch> {
     {
         if !managed_process_matches(port, &profile)? {
             return Err(Error::InvalidArgument(format!(
-                "port {port} belongs to a different or unverified browser; choose another --port"
+                "port {port} belongs to another browser or one lsearch cannot verify. Choose another --port"
             )));
         }
         return Ok(ManagedLaunch {
@@ -421,7 +421,7 @@ async fn start_managed_browser(args: &LaunchArgs) -> Result<ManagedLaunch> {
     let probe =
         std::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port)).map_err(|_| {
             Error::InvalidArgument(format!(
-                "port {port} is already in use; choose another --port"
+                "port {port} is already in use. Choose another --port"
             ))
         })?;
     drop(probe);
@@ -432,7 +432,9 @@ async fn start_managed_browser(args: &LaunchArgs) -> Result<ManagedLaunch> {
         .clone()
         .or_else(default_chrome_path)
         .ok_or_else(|| {
-            Error::InvalidArgument("could not find Chrome; pass --browser-path".to_owned())
+            Error::InvalidArgument(
+                "could not find Chrome. Pass its path with --browser-path".to_owned(),
+            )
         })?;
 
     let chrome_args = chrome_launch_args(args, &profile);
@@ -541,7 +543,7 @@ async fn cleanup(cli: &Cli, args: &crate::cli::CleanupArgs) -> Result<()> {
                 .iter()
                 .any(|pid| !process_uses_profile(*pid, &canonical_profile))
         {
-            return Err(Error::InvalidArgument("cleanup only stops verified managed browsers; it will not stop an existing browser or clear its profile markers".to_owned()));
+            return Err(Error::InvalidArgument("cleanup stops only a separate profile's Chrome that lsearch can verify. It leaves other browsers and their profile markers alone".to_owned()));
         }
         if !pids.is_empty() {
             if args.force {
@@ -557,13 +559,13 @@ async fn cleanup(cli: &Cli, args: &crate::cli::CleanupArgs) -> Result<()> {
                 if !wait_for_browser_exit(&pids, Duration::from_secs(5)).await {
                     close?;
                     return Err(Error::InvalidArgument(
-                        "Chrome has not finished closing; retry cleanup or explicitly use --force (unsaved profile data may be lost)".to_owned(),
+                        "Chrome has not finished closing. Run cleanup again, or add --force and accept that unsaved profile data may be lost".to_owned(),
                     ));
                 }
             }
             if !wait_for_browser_exit(&pids, Duration::from_secs(5)).await {
                 return Err(Error::InvalidArgument(
-                    "managed Chrome is still running; profile markers were left intact".to_owned(),
+                    "the separate profile's Chrome is still running. Its profile markers are unchanged".to_owned(),
                 ));
             }
         }
@@ -582,15 +584,17 @@ async fn cleanup(cli: &Cli, args: &crate::cli::CleanupArgs) -> Result<()> {
 
     let actions = if args.kill {
         let mut actions = vec![
-            "terminated managed browser pids",
+            "stopped the separate profile's Chrome",
             "removed stale profile marker files",
         ];
         if saved_endpoint_cleared {
-            actions.push("cleared saved endpoint");
+            actions.push("cleared the saved endpoint");
         }
         actions
     } else {
-        vec!["pass --kill to terminate managed browser pids and remove stale profile marker files"]
+        vec![
+            "add --kill to stop the separate profile's Chrome and remove stale profile marker files",
+        ]
     };
 
     print_json(
@@ -617,7 +621,10 @@ fn clear_stale_chrome_profile_markers(profile: &Path) -> Result<()> {
             .and_then(|value| value.parse::<u32>().ok())
         && pid_is_live(pid)
     {
-        return Err(Error::InvalidArgument("this profile is already running; reconnect to it instead of launching it on another port".to_owned()));
+        return Err(Error::InvalidArgument(
+            "this profile is already running in Chrome. Connect to it on the port it already uses"
+                .to_owned(),
+        ));
     }
     for path in managed_profile_marker_files(profile) {
         if path.exists() {
@@ -723,7 +730,7 @@ fn force_kill_pid(pid: u32) -> Result<()> {
         })?;
     if !status.success() && pid_is_live(pid) {
         return Err(Error::InvalidArgument(format!(
-            "could not stop managed browser process {pid}"
+            "could not stop Chrome process {pid}"
         )));
     }
     Ok(())
@@ -782,8 +789,7 @@ async fn verify_selection(cli: &Cli, endpoint: &BrowserEndpoint) -> Result<Confi
     let saved = config::load().await?;
     if cli.cdp.is_none() && saved.endpoint.as_deref() != Some(endpoint.websocket_url.as_str()) {
         return Err(Error::BrowserDisconnected(
-            "browser choice changed during this command; retry against the selected browser"
-                .to_owned(),
+            "The browser choice changed during this command. Run it again".to_owned(),
         ));
     }
     Ok(saved)
@@ -923,7 +929,7 @@ async fn selected_client(cli: &Cli) -> Result<(BrowserEndpoint, CdpClient)> {
     if !matches!(cli.browser, BrowserKind::Auto | BrowserKind::Chromium) {
         return Err(Error::Unsupported {
             backend: "safari".to_owned(),
-            feature: "persistent browser connection".to_owned(),
+            feature: "saved browser connections".to_owned(),
         });
     }
     if let Some(value) = &cli.cdp {
@@ -968,14 +974,19 @@ fn default_launch_args() -> LaunchArgs {
 }
 
 fn existing_disconnected() -> Error {
-    Error::BrowserDisconnected("open the selected Chrome (144+), enable chrome://inspect/#remote-debugging, then retry and Allow Chrome's connection prompt; use --timeout 60000 for more approval time".to_owned())
+    Error::BrowserDisconnected("Open the selected Chrome and turn on remote debugging at chrome://inspect/#remote-debugging. It needs Chrome 144 or later. Run lsearch connect --existing again and choose Allow. Add --timeout 60000 for more time to approve".to_owned())
 }
 
 fn disconnected(saved: &Config) -> Error {
     match &saved.connection {
         Some(Connection::Existing { .. }) => existing_disconnected(),
-        Some(Connection::Managed { profile, port, .. }) => Error::BrowserDisconnected(format!("restart the selected profile with lsearch launch --profile {:?} --port {port}", profile.display().to_string())),
-        _ => Error::BrowserDisconnected("restart your selected browser and reconnect with lsearch connect <endpoint> if its endpoint changed".to_owned()),
+        Some(Connection::Managed { profile, port, .. }) => Error::BrowserDisconnected(format!(
+            "Start it again with lsearch launch --profile {:?} --port {port}",
+            profile.display().to_string()
+        )),
+        _ => Error::BrowserDisconnected(
+            "Restart it. If its endpoint changed, run lsearch connect <endpoint>".to_owned(),
+        ),
     }
 }
 
@@ -1154,7 +1165,7 @@ async fn wait(cli: &Cli, client: &mut CdpClient, args: &WaitArgs) -> Result<()> 
         format!("location.href.includes({})", scripts::string(url))
     } else {
         return Err(Error::InvalidArgument(
-            "wait requires --ms, --selector, --text, or --url".to_owned(),
+            "wait needs --ms, --selector, --text or --url".to_owned(),
         ));
     };
     let value = client.wait_for_js(&expression).await?;
@@ -1317,7 +1328,7 @@ async fn tabs(cli: &Cli, command: &TabsCommand) -> Result<()> {
         TabsCommand::Use { target_id } => {
             let _selection = config::selection_lock()?;
             if cli.cdp.is_some() {
-                return Err(Error::InvalidArgument("--cdp is a one-command override; use connect <endpoint> before saving a tab, or pass --target for this command".to_owned()));
+                return Err(Error::InvalidArgument("--cdp lasts for one command, so tabs use cannot save it. Run connect <endpoint> first or pass --target with each command".to_owned()));
             }
             let target = client
                 .targets()
@@ -1332,7 +1343,7 @@ async fn tabs(cli: &Cli, command: &TabsCommand) -> Result<()> {
             let mut saved = config::load().await?;
             if saved.endpoint.as_deref() != Some(endpoint.websocket_url.as_str()) {
                 return Err(Error::BrowserDisconnected(
-                    "browser choice changed while selecting a tab".to_owned(),
+                    "The browser choice changed while selecting a tab".to_owned(),
                 ));
             }
             saved.endpoint = Some(endpoint.websocket_url);
@@ -1345,7 +1356,7 @@ async fn tabs(cli: &Cli, command: &TabsCommand) -> Result<()> {
                 .as_deref()
                 .or(cli.target.as_deref())
                 .ok_or_else(|| {
-                    Error::InvalidArgument("close needs target id or --target".to_owned())
+                    Error::InvalidArgument("tabs close needs a target id or --target".to_owned())
                 })?;
             if !boundary.allows_tab(&ledger, id) {
                 return Err(Error::TabNotAllowed(id.to_owned()));
@@ -1475,7 +1486,7 @@ async fn profile(cli: &Cli, command: &ProfileCommand) -> Result<()> {
                 }
                 Browser::Endpoint(None) => {
                     return Err(Error::InvalidArgument(
-                        "the custom profile has no endpoint yet; run lsearch connect <endpoint>"
+                        "the custom profile has no endpoint yet. Run lsearch connect <endpoint>"
                             .to_owned(),
                     ));
                 }
@@ -1486,7 +1497,7 @@ async fn profile(cli: &Cli, command: &ProfileCommand) -> Result<()> {
         ProfileCommand::Remove { name } => {
             if [profiles::EVERYDAY, profiles::AGENT, profiles::CUSTOM].contains(&name.as_str()) {
                 return Err(Error::InvalidArgument(format!(
-                    "{name} is built in and cannot be removed; use lsearch policy reset --profile {name} to clear its rules"
+                    "{name} is built in and cannot be removed. Run lsearch policy reset --profile {name} to clear its rules"
                 )));
             }
             let saved = config::load().await?;
@@ -1495,7 +1506,7 @@ async fn profile(cli: &Cli, command: &ProfileCommand) -> Result<()> {
                     == Some(name.as_str())
                 {
                     return Err(Error::InvalidArgument(format!(
-                        "{name} is the active profile; switch with lsearch profile use <other> first"
+                        "{name} is the active profile. Switch to another one with lsearch profile use <name> first"
                     )));
                 }
                 registry
@@ -1665,7 +1676,7 @@ async fn policy_profile_name(target: &PolicyProfile) -> Result<String> {
     let saved = config::load().await?;
     profiles::name_for(&registry, saved.connection.as_ref()).ok_or_else(|| {
         Error::InvalidArgument(
-            "no profile is active yet; pass --profile <name> or connect first".to_owned(),
+            "no profile is active yet. Pass --profile <name> or connect first".to_owned(),
         )
     })
 }
@@ -1757,7 +1768,7 @@ fn parse_headers(headers: &[String]) -> Result<BTreeMap<String, String>> {
                 .split_once(':')
                 .map(|(key, value)| (key.trim().to_owned(), value.trim().to_owned()))
                 .ok_or_else(|| {
-                    Error::InvalidArgument(format!("header must be Name: Value: {header}"))
+                    Error::InvalidArgument(format!("header {header:?} must look like Name: Value"))
                 })
         })
         .collect()

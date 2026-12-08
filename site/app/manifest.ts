@@ -4,9 +4,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "local-search: A Local Browser API for Agents",
+    name: "local-search: a local browser API for agents",
     short_name: "local-search",
-    description: "Let agents search, read, extract, interact, and use signed-in sites through a local Chrome profile.",
+    description: "Let agents search, read pages, extract data and use signed-in sites through a Chrome profile on your machine.",
     start_url: "/",
     id: "/",
     scope: "/",

@@ -1,9 +1,9 @@
 # localsearch
 
-The npm distribution of [`local-search`](https://github.com/Kevin-Liu-01/Local-Search):
-a local browser API for agents. Search the web, read and extract pages, interact
-with sites, and use approved existing Chrome sessions or a separate persistent
-profile through one CLI.
+This is the npm package for [`local-search`](https://github.com/Kevin-Liu-01/Local-Search),
+a local browser API for agents. It lets an agent search the web, read and
+extract pages and act on sites through your everyday Chrome, with Chrome's
+approval, or through a separate profile.
 
 ```sh
 npm install -g @kevinliu01/localsearch
@@ -14,32 +14,33 @@ lsearch "rust browser automation" --engine google --limit 5 --json
 
 ## How it works
 
-Version 0.3.0 installs native `local-search` 0.3.0. Existing Chrome requires
-Chrome 144+ on macOS or Linux: enable `chrome://inspect/#remote-debugging`,
-then approve the connection. Commands reuse that approved connection until
-`lsearch disconnect` or a connection loss. Upgrading an older existing-browser
-configuration requires one explicit reconnect. On Windows, use a managed profile.
+Version 0.3.0 installs native `local-search` 0.3.0. Using your everyday Chrome
+needs Chrome 144+ on macOS or Linux. Enable `chrome://inspect/#remote-debugging`,
+then approve the connection. Later commands reuse that approved connection until
+you run `lsearch disconnect` or the connection drops. An older existing-browser
+setup needs one explicit reconnect after you upgrade. On Windows, use a separate
+profile.
 
-This package is a thin distribution bridge, not a JavaScript rewrite. During
-installation it uses Cargo to install the exact matching `local-search` Rust
-crate into the npm package, then exposes these commands:
+This package is a thin installer for the Rust CLI. When you install it, Cargo
+installs the exact matching `local-search` crate inside the package. The package
+then exposes these commands:
 
-- `lsearch` — preferred CLI
-- `localsearch` — npm-friendly alias
-- `local-search` — compatibility alias
-- `local-browser` — legacy compatibility alias
+- `lsearch`, the preferred command
+- `localsearch`, an npm-friendly alias
+- `local-search`, a compatibility alias
+- `local-browser`, a legacy alias
 
-Node.js 18+ and a working Rust/Cargo installation are required. Install Rust
-from [rustup.rs](https://rustup.rs) if `cargo --version` is unavailable.
+It needs Node.js 18+ and a working Rust and Cargo install. If `cargo --version`
+fails, install Rust from [rustup.rs](https://rustup.rs).
 
-If npm lifecycle scripts were disabled, install the native binary afterward:
+If npm lifecycle scripts were turned off, install the native binary afterward:
 
 ```sh
 npm rebuild @kevinliu01/localsearch
 ```
 
-See the [full documentation](https://github.com/Kevin-Liu-01/Local-Search#readme)
-and [website](https://localsearch.kevinliu.studio).
+Read the [full documentation](https://github.com/Kevin-Liu-01/Local-Search#readme)
+or visit the [website](https://localsearch.kevinliu.studio).
 
 ## License
 

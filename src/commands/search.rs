@@ -38,14 +38,19 @@ pub(super) async fn search_command(cli: &Cli, args: &SearchArgs) -> Result<()> {
             .get("results")
             .and_then(Value::as_array)
             .map_or(0, Vec::len);
+        let noun = if result_count == 1 {
+            "result"
+        } else {
+            "results"
+        };
         ui::success(format!(
-            "Returned {result_count} ranked results from the local cache"
+            "Returned {result_count} ranked {noun} from the cache"
         ));
         return print_search(cli, args, &value);
     }
 
     let engine = search_engine_label(args.engine);
-    let spinner = Spinner::start(format!("Searching {engine} through your local browser"));
+    let spinner = Spinner::start(format!("Searching {engine} in your browser"));
     let (mut client, boundary) = attach_client(cli, endpoint, client).await?;
     search(cli, &mut client, &boundary, args, spinner).await
 }
@@ -81,8 +86,13 @@ async fn search(
         .get("results")
         .and_then(Value::as_array)
         .map_or(0, Vec::len);
+    let noun = if result_count == 1 {
+        "result"
+    } else {
+        "results"
+    };
     spinner.success(format!(
-        "Returned {result_count} ranked results from {engine}"
+        "Returned {result_count} ranked {noun} from {engine}"
     ));
     print_search(cli, args, &value)
 }

@@ -28,7 +28,7 @@ pub async fn discover(kind: BrowserKind, explicit: Option<&str>) -> Result<Brows
     if matches!(kind, BrowserKind::Safari) {
         return Err(Error::Unsupported {
             backend: "safari".to_owned(),
-            feature: "normal-profile remote browser control".to_owned(),
+            feature: "control of your signed-in profile".to_owned(),
         });
     }
 
@@ -54,7 +54,7 @@ pub async fn doctor() -> serde_json::Value {
         Ok(saved) => serde_json::json!({
             "connection": saved.connection,
             "endpoint": saved.endpoint,
-            "note": "inspection only; doctor does not request Chrome approval or verify this connection"
+            "note": "doctor reads the saved choice only. It does not ask Chrome for approval or test the connection"
         }),
         Err(error) => {
             serde_json::json!({"error": {"code": error.code(), "message": error.to_string()}})
@@ -81,7 +81,7 @@ pub async fn doctor() -> serde_json::Value {
             },
             "safari": {
                 "supported": false,
-                "note": "Safari WebDriver uses isolated automation sessions; signed-in normal-profile control is not exposed through a CDP-like API"
+                "note": "Safari WebDriver runs an isolated session without your logins. Safari has no CDP-like API for your signed-in profile"
             }
         },
         "endpoints": endpoints,
@@ -350,7 +350,7 @@ pub async fn endpoint_from_devtools_file(path: &Path) -> Result<BrowserEndpoint>
 pub fn existing_chrome_profile() -> Result<PathBuf> {
     let base = dirs::config_dir().ok_or_else(|| {
         Error::InvalidArgument(
-            "cannot resolve Chrome user-data directory; pass --profile".to_owned(),
+            "cannot find the Chrome user-data directory. Pass --profile".to_owned(),
         )
     })?;
     #[cfg(target_os = "macos")]

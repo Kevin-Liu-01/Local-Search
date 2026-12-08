@@ -32,7 +32,7 @@ export default function Home() {
           <div className="hero-stage">
             <div className="hero">
               <h1 id="hero-title">A local browser API<br /><span>for your agents.</span></h1>
-              <p className="hero-copy">Let your agent search, read pages, and use signed-in sites through your browser. You approve access.</p>
+              <p className="hero-copy">Let your agent search, read pages and use signed-in sites through your browser. You approve access.</p>
               <div className="hero-actions">
                 <Link className="primary-button" href="/docs">
                   <DocumentIcon size={20} /><span>Documentation</span>
@@ -40,10 +40,10 @@ export default function Home() {
                 <AgentCopyButton />
               </div>
               <InstallCommand />
-              <div className="hero-proof" aria-label="Product benefits">
-                <span><RustOfficialIcon size={20} /> Built with Rust</span>
+              <div className="hero-proof" aria-label="At a glance">
+                <span><RustOfficialIcon size={20} /> Rust CLI</span>
                 <span><JsonSchemaBrandIcon size={20} /> Compact JSON</span>
-                <span><ChromiumBrandIcon size={20} /> Your browser, your choice</span>
+                <span><ChromiumBrandIcon size={20} /> Your Chrome profile</span>
               </div>
             </div>
             <div className="hero-dither">
@@ -56,8 +56,8 @@ export default function Home() {
 
         <section className="content-section workflow-section" id="workflow" aria-labelledby="workflow-title">
           <header className="section-heading">
-            <h2 id="workflow-title">Your agent asks.<br />Your browser answers.</h2>
-            <p>Your agent runs a command. Your browser searches and returns the results.</p>
+            <h2 id="workflow-title">Your agent runs a command,<br />and your browser searches.</h2>
+            <p>lsearch returns the results to your agent as compact JSON.</p>
           </header>
           <BrowserWorkflow />
           <BrowserConnection />
@@ -69,7 +69,7 @@ export default function Home() {
 
         <section className="content-section faq-section" id="faq" aria-labelledby="faq-title">
           <header className="section-heading">
-            <h2 id="faq-title">Before you install.</h2>
+            <h2 id="faq-title">Questions before you install.</h2>
           </header>
           <div className="faq-list">
             {FAQS.map(({ question, answer }) => (
@@ -88,8 +88,8 @@ export default function Home() {
 
         <section className="closing-cta">
           <LocalSearchLogo className="closing-logo" />
-          <h2>Your browser.<br /><span>Ready for your agent.</span></h2>
-          <p>Open source. Runs locally. No hosted search API key.</p>
+          <h2>Give your agent the browser<br /><span>you already use.</span></h2>
+          <p>local-search is open source and needs no search API key.</p>
           <InstallCommand />
           <div className="closing-links">
             <a href="/docs">Read the docs <ChevronRightIcon size={20} /></a>

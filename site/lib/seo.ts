@@ -1,14 +1,14 @@
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localsearch.kevinliu.studio";
 
 export const SITE_URL = configuredSiteUrl.replace(/\/$/, "");
-export const SITE_LAST_UPDATED = "2026-10-14";
+export const SITE_LAST_UPDATED = "2026-12-08";
 export const RELEASE_VERSION = "0.3.0";
 export const SITE_NAME = "local-search";
-export const SITE_TITLE = "local-search: A Local Browser API for AI Agents";
-export const SITE_DESCRIPTION = "Let your agent search, read pages, and use signed-in sites through your browser. Choose existing Chrome with approval or a separate profile. No cookie export.";
-export const SOCIAL_TITLE = "A Local Browser API for Agents";
-export const SOCIAL_DESCRIPTION = "Let your agent search, read pages, and use signed-in sites through your local browser. You choose the profile and which sites it can reach.";
-export const SOCIAL_IMAGE_ALT = "local-search: a local browser API for your agents. An agent connects through local-search to Google, Bing, Brave Search, and DuckDuckGo. Install with cargo install local-search.";
+export const SITE_TITLE = "local-search: a local browser API for AI agents";
+export const SITE_DESCRIPTION = "Let your agent search, read pages and use signed-in sites through your browser. Use your everyday Chrome or a separate profile. Your logins stay in the browser.";
+export const SOCIAL_TITLE = "A local browser API for agents";
+export const SOCIAL_DESCRIPTION = "Let your agent search, read pages and use signed-in sites through your local browser. You choose the profile and the sites it can reach.";
+export const SOCIAL_IMAGE_ALT = "local-search: a local browser API for your agents. An agent connects through local-search to Google, Bing, Brave Search and DuckDuckGo. Install with cargo install local-search.";
 
 export const REPOSITORY_URL = "https://github.com/Kevin-Liu-01/Local-Search";
 export const CRATE_URL = "https://crates.io/crates/local-search";
@@ -34,19 +34,19 @@ export const RELEASE_AUDIT = {
 export const FAQS = [
   {
     question: "What is local-search?",
-    answer: "A command-line tool that lets agents search the web, read pages, extract data, and use websites through Chrome or Chromium on your machine.",
+    answer: "local-search is a command-line tool that lets agents search the web, read pages, extract data and use websites through Chrome or Chromium on your machine.",
   },
   {
     question: "Can it use my logins?",
-    answer: "Yes. On macOS/Linux, approve one existing-Chrome connection and reuse it across commands. Run lsearch disconnect to end access. Reconnecting requires approval again. Or sign in once in a separate persistent profile.",
+    answer: "Yes. On macOS or Linux, connect your everyday Chrome and approve the connection once. Later commands reuse it until you run lsearch disconnect, and reconnecting asks for approval again. You can also sign in to a separate profile that only your agent uses.",
   },
   {
     question: "Which agents work with it?",
-    answer: "Claude Code, Codex, Cursor, OpenClaw, or any agent that can run a shell command. Results come back as compact JSON.",
+    answer: "It works with Claude Code, Codex, Cursor, OpenClaw and any other agent that can run a shell command. Results come back as compact JSON.",
   },
   {
     question: "Which search engines can I use?",
-    answer: "Google, Bing, Brave, or DuckDuckGo. Choose with --engine. All return the same JSON fields: rank, title, URL, domain, and snippet.",
+    answer: "You can use Google, Bing, Brave or DuckDuckGo. Pick one with --engine. Each returns the same JSON fields: rank, title, URL, domain and snippet.",
   },
   {
     question: "Does it bypass logins or CAPTCHAs?",
@@ -54,15 +54,15 @@ export const FAQS = [
   },
   {
     question: "Where does my data go?",
-    answer: "Your browser sends cookies to the sites you visit. local-search has no hosted service. Page content goes to your agent and may reach its model provider. Only grant access to accounts you trust it with.",
+    answer: "Your browser sends cookies to the sites you visit. local-search has no hosted service. Page content goes to your agent and may reach its model provider. Connect only the accounts you trust your agent with.",
   },
   {
     question: "How small and fast is it?",
-    answer: `Version 0.3.0 measured 1.36 MB on arm64 macOS on October 14, 2026. An earlier July build measured ${RELEASE_AUDIT.startupMedianMs.toFixed(2)} ms median warm startup over ${RELEASE_AUDIT.startupSamples} launches. Startup has not been remeasured for 0.3.0. Results vary by build and machine.`,
+    answer: `The 0.3.0 binary is 1.36 MB on arm64 macOS, measured on October 14, 2026. A July build started in ${RELEASE_AUDIT.startupMedianMs.toFixed(2)} ms, the median of ${RELEASE_AUDIT.startupSamples} warm launches. Startup has not been measured again for 0.3.0. Results vary by build and machine.`,
   },
   {
     question: "Is it free and open source?",
-    answer: "Yes. MIT licensed, with no local-search subscription or per-search fee. You need a local browser and internet access. Each site’s terms still apply.",
+    answer: "Yes. local-search is MIT licensed, with no subscription or per-search fee. You need Chrome or Chromium and an internet connection. Each site’s terms still apply.",
   },
 ] as const;
 

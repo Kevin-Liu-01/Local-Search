@@ -88,7 +88,7 @@ pub fn validate_name(name: &str) -> Result<()> {
         Ok(())
     } else {
         Err(Error::InvalidArgument(format!(
-            "profile name {name:?} must be 1-32 lowercase letters, digits, - or _, starting with a letter or digit"
+            "profile name {name:?} must be 1 to 32 lowercase letters, digits, - or _ and start with a letter or digit"
         )))
     }
 }

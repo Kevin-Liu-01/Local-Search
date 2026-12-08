@@ -11,7 +11,6 @@ html:has(.docs-shell) { scroll-behavior: auto; }
 .docs-main { min-width: 0; padding: 48px clamp(24px, 4vw, 56px) 0; border-left: 1px solid var(--line); container: docs / inline-size; }
 .docs-main p { max-width: 66ch; margin-bottom: 22px; }
 .docs-main a:not([class]):hover { color: var(--accent-deep); }
-.docs-kicker { color: var(--accent-deep); font-size: 16px; font-weight: 650; }
 .docs-intro h1 { font-size: clamp(38px, 4vw, 56px); font-weight: 650; letter-spacing: -.05em; line-height: 1.12; margin-bottom: 22px; }
 .docs-lead { color: var(--muted); font-size: 21px; line-height: 1.6; }
 .docs-section { padding: 44px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }

@@ -10,7 +10,7 @@ const agents: { id: DemoAgent; label: string; icon: typeof ClaudeBrandIcon }[] =
   { id: "codex", label: "Codex", icon: CodexBrandIcon },
   { id: "cursor", label: "Cursor", icon: CursorBrandIcon },
 ];
-const steps = ["Your agent gets the prompt", "Your agent runs lsearch", "Your browser searches", "Results return as JSON", "Your agent has the answer"];
+const steps = ["Your agent gets the prompt", "Your agent runs lsearch", "Your browser searches", "lsearch returns JSON", "Your agent answers"];
 
 function subscribeMotion(callback: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -119,17 +119,17 @@ export function BrowserWorkflow() {
             <div className="sim-search-field"><Asset name="duckduckgo" /><span className="sim-search-query"><span aria-hidden={stage < 2}>{trace.query}</span><span aria-hidden={stage >= 2}>Search the web</span></span><SearchIcon size={18} /></div>
             <div className="sim-search-nav" aria-hidden="true"><span>All</span><span>Images</span><span>Videos</span><span>News</span></div>
             <div className="sim-page-content" key={trace.id}>
-              {stage < 3 ? <div className="sim-loading" aria-label={stage < 2 ? "Waiting for the agent" : "Loading search results"}><SearchIcon size={30} /><p>{stage < 2 ? "Your browser, ready to search." : "Searching DuckDuckGo…"}</p><div className="sim-loading-lines"><i /><i /><i /></div></div> : (
+              {stage < 3 ? <div className="sim-loading" aria-label={stage < 2 ? "Waiting for lsearch" : "Loading search results"}><SearchIcon size={30} /><p>{stage < 2 ? "Waiting for lsearch." : "Searching DuckDuckGo…"}</p><div className="sim-loading-lines"><i /><i /><i /></div></div> : (
                 <div className="sim-search-results">
                   {trace.results.map((result, index) => <a key={result.url} href={result.url} target="_blank" rel="noreferrer" style={{ animationDelay: `${index * 70}ms` }}><span className="sim-result-domain"><GlobeIcon size={16} />{result.domain}</span><strong>{result.title}</strong><p>{result.snippet}</p></a>)}
                 </div>
               )}
             </div>
           </div>
-          <div className="sim-browser-footer"><CheckIcon size={16} />Runs on your machine<span>Not a hosted browser</span></div>
+          <div className="sim-browser-footer"><CheckIcon size={16} />Runs on your machine</div>
         </div>
       </div>
-      <div className="sim-caption"><span>Recorded results · July 21, 2026. <a href="https://brainless.swerdlow.dev" target="_blank" rel="noreferrer">Agent shells by brainless</a>.</span><span className="sim-supported" aria-label="Supports Google, Bing, Brave, and DuckDuckGo"><Asset name="google" /><Asset name="bing" /><Asset name="brave" /><Asset name="duckduckgo" /></span></div>
+      <div className="sim-caption"><span>The demo replays search results from July 21, 2026, in <a href="https://brainless.swerdlow.dev" target="_blank" rel="noreferrer">agent shells by brainless</a>.</span><span className="sim-supported" aria-label="Works with Google, Bing, Brave and DuckDuckGo"><Asset name="google" /><Asset name="bing" /><Asset name="brave" /><Asset name="duckduckgo" /></span></div>
     </div>
   );
 }

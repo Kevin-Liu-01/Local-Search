@@ -4,35 +4,35 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum Error {
     #[error(
-        "no supported browser endpoint was found; enable Chrome remote debugging at chrome://inspect/#remote-debugging or pass --cdp"
+        "no supported browser endpoint was found. Turn on remote debugging at chrome://inspect/#remote-debugging or pass --cdp"
     )]
     BrowserNotFound,
 
     #[error(
-        "choose your browser first: lsearch connect --existing (Chrome approval) or lsearch connect --managed (separate persistent profile)"
+        "choose a browser first. Run lsearch connect --existing to use your everyday Chrome with its approval, or lsearch connect --managed to use a separate profile"
     )]
     BrowserNotConfigured,
 
-    #[error("selected browser is disconnected: {0}. No other browser was opened")]
+    #[error("the selected browser is disconnected. {0}. lsearch did not open another browser")]
     BrowserDisconnected(String),
 
     #[error(
-        "Chrome approval was not completed within {timeout_ms}ms; choose Allow in Chrome, then retry lsearch connect --existing. No connection was saved"
+        "Chrome approval did not finish within {timeout_ms}ms. Run lsearch connect --existing again and choose Allow in Chrome. No connection was saved"
     )]
     BrowserApprovalTimeout { timeout_ms: u64 },
 
     #[error(
-        "Chrome refused the debugging connection; check its permission prompt and retry lsearch connect --existing. No connection was saved"
+        "Chrome refused the debugging connection. Run lsearch connect --existing again and choose Allow in Chrome. No connection was saved"
     )]
     BrowserApprovalDenied,
 
     #[error(
-        "Chrome connection could not be established: {0}. Retry lsearch connect --existing; no connection was saved"
+        "lsearch could not connect to Chrome: {0}. Run lsearch connect --existing again. No connection was saved"
     )]
     BrowserConnectionFailed(String),
 
     #[error(
-        "another command is using or updating this browser connection; retry when it finishes or increase --timeout"
+        "another command is using this browser connection. Retry when it finishes or raise --timeout"
     )]
     BrowserBusy,
 
@@ -43,19 +43,19 @@ pub enum Error {
     TargetNotFound(String),
 
     #[error(
-        "{site} is off limits in this profile ({rule}). Do not try to reach it another way; tell the user. Only change `lsearch policy` if the user asks"
+        "{site} is off limits in this profile because {rule}. Tell the user and do not try to reach it another way. Change `lsearch policy` only if the user asks"
     )]
     SiteBlocked { site: String, rule: String },
 
     #[error(
-        "tab {0} was not opened by lsearch, and this profile only lets agents use their own tabs. Open one with `lsearch tabs new`, or ask the user to hand this tab over with `lsearch tabs grant {0}`"
+        "lsearch did not open tab {0}, and this profile lets agents use only their own tabs. Open one with `lsearch tabs new` or ask the user to run `lsearch tabs grant {0}`"
     )]
     TabNotAllowed(String),
 
-    #[error("no profile named {0}; run `lsearch profile list` to see profiles")]
+    #[error("no profile named {0}. Run `lsearch profile list` to see profiles")]
     ProfileNotFound(String),
 
-    #[error("browser backend does not support {feature}: {backend}")]
+    #[error("{backend} does not support {feature}")]
     Unsupported { backend: String, feature: String },
 
     #[error("browser protocol error in {method}: {message}")]

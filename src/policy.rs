@@ -64,7 +64,7 @@ impl Rule {
     pub fn parse(raw: &str) -> Result<Self> {
         let invalid = || {
             Error::InvalidArgument(format!(
-                "site rule {raw:?} is not a domain such as example.com, *.example.com or example.com/path"
+                "site rule {raw:?} must look like example.com, *.example.com or example.com/path"
             ))
         };
         let mut rest = raw.trim();
@@ -210,7 +210,7 @@ impl Policy {
             return (use_allowlist && !self.allow.is_empty()).then(|| {
                 (
                     "an unreadable address".to_owned(),
-                    "not in the allowlist".to_owned(),
+                    "it is not in the allowlist".to_owned(),
                 )
             });
         };
@@ -221,7 +221,7 @@ impl Policy {
         if BROWSER_SCHEMES.contains(&scheme) {
             return Some((
                 format!("this {scheme}: page"),
-                "browser pages are never agent work".to_owned(),
+                "agents never use browser pages".to_owned(),
             ));
         }
         // blob: and filesystem: addresses belong to the page that created them.
@@ -239,14 +239,17 @@ impl Policy {
             && let Some(rule) =
                 Self::rules(&self.block).find(|rule| rule.matches(&host, page.path()))
         {
-            return Some((site, format!("blocked: {}", rule.canonical())));
+            return Some((
+                site,
+                format!("it matches the blocklist rule {}", rule.canonical()),
+            ));
         }
         if use_allowlist
             && !self.allow.is_empty()
             && (host.is_empty()
                 || !Self::rules(&self.allow).any(|rule| rule.matches(&host, page.path())))
         {
-            return Some((site, "not in the allowlist".to_owned()));
+            return Some((site, "it is not in the allowlist".to_owned()));
         }
         None
     }
@@ -333,11 +336,11 @@ mod tests {
         assert!(reason(&policy, "https://github.com/rust-lang").is_none());
         assert_eq!(
             reason(&policy, "https://example.com/").as_deref(),
-            Some("not in the allowlist")
+            Some("it is not in the allowlist")
         );
         assert_eq!(
             reason(&policy, "https://gist.github.com/x").as_deref(),
-            Some("blocked: gist.github.com")
+            Some("it matches the blocklist rule gist.github.com")
         );
         assert!(reason(&policy, "data:text/html,hi").is_some());
         assert!(reason(&policy, "file:///etc/hosts").is_some());

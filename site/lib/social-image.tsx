@@ -35,9 +35,9 @@ const fonts = [
 
 const backdrop = socialBackdrop();
 const proof = [
-  ["Built with Rust", brandAsset("rust-mono.svg")],
+  ["Rust CLI", brandAsset("rust-mono.svg")],
   ["Compact JSON", brandAsset("json-schema.svg")],
-  ["Your browser, your choice", brandAsset("chromium.svg")],
+  ["Your Chrome profile", brandAsset("chromium.svg")],
 ];
 const host = new URL(SITE_URL).host;
 
@@ -98,7 +98,7 @@ export function createSocialImage() {
           </div>
 
           <div style={{ marginTop: 22, display: "flex", width: 610, color: color.muted, fontSize: 22, lineHeight: 1.55, fontWeight: 400 }}>
-            Let your agent search, read pages, and use signed-in sites through your browser. You approve access.
+            Let your agent search, read pages and use signed-in sites through your browser. You approve access.
           </div>
 
           <div

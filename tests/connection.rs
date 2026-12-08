@@ -399,7 +399,7 @@ fn cleanup_refuses_to_kill_an_unrelated_listener() {
         .assert()
         .failure()
         .stderr(predicate::str::contains(
-            "only stops verified managed browsers",
+            "cleanup stops only a separate profile's Chrome",
         ));
     assert_eq!(saved(dir.path()), previous);
     cli(dir.path()).args(["tabs", "list"]).assert().success();

@@ -38,7 +38,7 @@ export function HeroAgentSwitch({ children }: { children: ReactNode }) {
           className="hero-agent-switch"
           type="button"
           aria-label={`Agent: ${current.name}. Switch to ${next.name}`}
-          title={`${current.name} · Click to switch agent`}
+          title={`Switch to ${next.name}`}
           onClick={(event) => {
             setInstant(event.detail === 0);
             setSelected((index) => (index + 1) % agents.length);

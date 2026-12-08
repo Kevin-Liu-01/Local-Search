@@ -209,7 +209,9 @@ async fn fetch(package: &Package) -> Result<Vec<u8>> {
             .kill_on_drop(true)
             .spawn()
             .map_err(|_| {
-                Error::UpdateCheck("curl is unavailable; install curl to check releases".to_owned())
+                Error::UpdateCheck(
+                    "curl is unavailable. Install curl to check for releases".to_owned(),
+                )
             })?;
         let mut body = Vec::new();
         child
@@ -231,7 +233,7 @@ async fn fetch(package: &Package) -> Result<Vec<u8>> {
             .map_err(|_| Error::UpdateCheck("registry request failed".to_owned()))?;
         if !status.success() {
             return Err(Error::UpdateCheck(
-                "registry unavailable; try again when online".to_owned(),
+                "the registry is unavailable. Try again when you are online".to_owned(),
             ));
         }
         Ok(body)

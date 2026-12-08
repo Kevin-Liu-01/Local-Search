@@ -6,7 +6,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 #[derive(Debug, Parser)]
 #[command(name = "lsearch", version, about, long_about = None)]
 pub struct Cli {
-    /// CDP port, HTTP endpoint, or browser WebSocket URL.
+    /// CDP port, HTTP endpoint or browser WebSocket URL.
     #[arg(long, global = true, env = "LOCAL_SEARCH_CDP")]
     pub cdp: Option<String>,
 
@@ -26,11 +26,11 @@ pub struct Cli {
     #[arg(long, global = true)]
     pub pretty: bool,
 
-    /// Force stable JSON search output, even in an interactive terminal.
+    /// Force JSON search output in an interactive terminal.
     #[arg(long, global = true)]
     pub json: bool,
 
-    /// Search query. Used when no subcommand is provided.
+    /// Search query to run when no command is given.
     #[arg(value_name = "QUERY")]
     pub query: Vec<String>,
 
@@ -47,31 +47,31 @@ pub enum BrowserKind {
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
-    /// Check for a newer published release without installing it or opening a browser.
+    /// Check for a newer release without installing it or opening a browser.
     UpdateCheck,
-    /// Inspect local browser support and active automation endpoints.
+    /// Show supported browsers, debugging endpoints and the saved browser choice.
     Doctor,
-    /// Choose an existing Chrome session or a separate persistent profile.
+    /// Choose your everyday Chrome or a separate profile.
     Connect(ConnectArgs),
-    /// End local-search access without closing Chrome. Reconnect explicitly to resume.
+    /// End lsearch access to the browser. Chrome stays open.
     Disconnect,
     #[command(name = "__browser-session", hide = true)]
     BrowserSession,
-    /// Start a managed local Chrome profile for prompt-free automation.
+    /// Start a separate Chrome profile that needs no approval prompt.
     Launch(LaunchArgs),
-    /// Inspect or stop the managed local-search browser instance.
+    /// Show the separate profile's Chrome processes. Add --kill to stop them.
     Cleanup(CleanupArgs),
-    /// Search the web in the local browser and return normalized results.
+    /// Search the web in your browser and return ranked results.
     Search(SearchArgs),
-    /// Map links from a website without a hosted crawler.
+    /// List the links on a site.
     Map(MapArgs),
-    /// Navigate the current tab.
+    /// Open a URL in the current tab.
     Open(OpenArgs),
-    /// Extract readable article/page content.
+    /// Read the main content of a page.
     Read(ReadArgs),
-    /// Return compact interactive elements with stable @eN refs.
+    /// List the page's interactive elements with @eN refs.
     Snapshot(SnapshotArgs),
-    /// Extract repeated structured records with CSS selectors.
+    /// Extract repeated records with a CSS selector.
     Extract(ExtractArgs),
     /// Evaluate JavaScript in the page.
     Eval(EvalArgs),
@@ -79,9 +79,9 @@ pub enum Command {
     Click(TargetArgs),
     /// Focus an element and replace its value.
     Fill(ValueArgs),
-    /// Focus an element and insert text like keyboard input.
+    /// Focus an element and type text into it.
     Type(ValueArgs),
-    /// Dispatch a keyboard key to the active page.
+    /// Press a key in the current page.
     Press(PressArgs),
     /// Hover a CSS selector or @eN ref.
     Hover(TargetArgs),
@@ -89,7 +89,7 @@ pub enum Command {
     Select(ValueArgs),
     /// Scroll the page or an element.
     Scroll(ScrollArgs),
-    /// Wait for a selector, text, URL fragment, or duration.
+    /// Wait for a selector, text, URL fragment or duration.
     Wait(WaitArgs),
     /// Capture a PNG screenshot.
     Screenshot(ScreenshotArgs),
@@ -97,11 +97,11 @@ pub enum Command {
     Pdf(PathArgs),
     /// Save the rendered page and subresources as MHTML.
     Mhtml(PathArgs),
-    /// Return or save the current rendered HTML.
+    /// Print or save the page's rendered HTML.
     Html(OptionalPathArgs),
-    /// Make an authenticated fetch inside a temporary browser tab.
+    /// Send a request from a temporary tab with the browser's logins.
     Request(RequestArgs),
-    /// Navigate while recording an agent-readable HAR and console log.
+    /// Open a URL and save its network events and console log in a HAR-shaped file.
     Record(RecordArgs),
     /// Go back in history.
     Back,
@@ -112,43 +112,43 @@ pub enum Command {
     /// Inspect or control tabs.
     #[command(subcommand)]
     Tabs(TabsCommand),
-    /// List, create, and switch between named browser profiles.
+    /// List, create and switch named browser profiles.
     #[command(subcommand)]
     Profile(ProfileCommand),
     /// Limit the sites and tabs agents may use in a profile.
     #[command(subcommand)]
     Policy(PolicyCommand),
-    /// Inspect or modify browser cookies.
+    /// List, set or delete browser cookies.
     #[command(subcommand)]
     Cookies(CookiesCommand),
 }
 
 #[derive(Debug, Args)]
 pub struct ConnectArgs {
-    /// Explicit CDP endpoint to verify and remember (advanced).
+    /// CDP endpoint to verify and save, for advanced setups.
     #[arg(conflicts_with_all = ["existing", "managed", "profile"])]
     pub endpoint: Option<String>,
 
-    /// Use your everyday Chrome. Enable <chrome://inspect/#remote-debugging> and approve in Chrome.
+    /// Use your everyday Chrome. Turn on remote debugging at <chrome://inspect/#remote-debugging>, then choose Allow in Chrome.
     #[arg(long, conflicts_with = "managed")]
     pub existing: bool,
 
-    /// Start or reuse a separate persistent local-search Chrome profile.
+    /// Start or reuse a separate Chrome profile for your agent.
     #[arg(long)]
     pub managed: bool,
 
-    /// Existing Chrome user-data directory (not its Default/Profile N subfolder).
+    /// Existing Chrome user-data directory. Pass the folder that contains Default.
     #[arg(long, requires = "existing")]
     pub profile: Option<PathBuf>,
 }
 
 #[derive(Clone, Debug, Args)]
 pub struct LaunchArgs {
-    /// Managed CDP port. Reuses the saved managed port, otherwise 9322.
+    /// CDP port. Defaults to the saved port, then 9322.
     #[arg(long, value_parser = clap::value_parser!(u16).range(1..))]
     pub port: Option<u16>,
 
-    /// Persistent profile directory. Reuses the saved managed profile when omitted.
+    /// Profile directory. Defaults to the saved separate profile.
     #[arg(long)]
     pub profile: Option<PathBuf>,
 
@@ -164,26 +164,26 @@ pub struct LaunchArgs {
     #[arg(long, default_value = "about:blank")]
     pub url: String,
 
-    /// Do not persist this endpoint as the default.
+    /// Do not save this endpoint as the default.
     #[arg(long)]
     pub no_persist: bool,
 }
 
 #[derive(Debug, Args)]
 pub struct CleanupArgs {
-    /// CDP port for the managed local browser.
+    /// CDP port of the separate profile.
     #[arg(long, default_value_t = 9322)]
     pub port: u16,
 
-    /// Persistent profile directory. Defaults to the local-search config dir.
+    /// Profile directory. Defaults to the separate profile in the local-search config directory.
     #[arg(long)]
     pub profile: Option<PathBuf>,
 
-    /// Stop the managed browser and remove stale profile marker files.
+    /// Stop the separate profile's Chrome and remove stale profile marker files.
     #[arg(long)]
     pub kill: bool,
 
-    /// Force-stop Chrome instead of closing gracefully; unsaved data may be lost.
+    /// Kill Chrome without a clean shutdown. Unsaved profile data may be lost.
     #[arg(long, short = 'f')]
     pub force: bool,
 }
@@ -195,25 +195,25 @@ pub struct SearchArgs {
     pub engine: SearchEngine,
     #[arg(long, default_value_t = 10)]
     pub limit: usize,
-    /// Maximum characters of each search-result snippet.
+    /// Maximum characters per result snippet.
     #[arg(long, default_value_t = 120)]
     pub snippet_chars: usize,
-    /// Reuse matching local results for this many seconds.
+    /// Reuse cached results for this many seconds.
     #[arg(long, default_value_t = 300)]
     pub cache_ttl: u64,
-    /// Always perform a fresh browser search.
+    /// Skip the cache and search again.
     #[arg(long)]
     pub no_cache: bool,
-    /// Also read each result page and include local extracted content.
+    /// Also read each result page and include its content.
     #[arg(long)]
     pub with_content: bool,
-    /// Maximum characters of extracted content per result.
+    /// Maximum characters of page content per result.
     #[arg(long, default_value_t = 2_000)]
     pub content_chars: usize,
     /// Use a new tab and leave the current tab untouched.
     #[arg(long)]
     pub new_tab: bool,
-    /// Search-result presentation. Auto uses a colored list in terminals and JSON in pipes.
+    /// Output format. Auto prints a colored list in a terminal and JSON in a pipe.
     #[arg(long, value_enum, default_value_t = SearchFormat::Auto)]
     pub format: SearchFormat,
 }
@@ -228,7 +228,7 @@ pub enum SearchFormat {
 #[derive(Debug, Args)]
 pub struct MapArgs {
     pub url: String,
-    /// Maximum same-origin link traversal depth.
+    /// How many same-origin links deep to follow.
     #[arg(long, default_value_t = 1)]
     pub depth: usize,
     /// Maximum URLs to return.
@@ -278,7 +278,7 @@ pub struct SnapshotArgs {
 pub struct ExtractArgs {
     /// CSS selector matching each record.
     pub selector: String,
-    /// Field mapping such as title=text, url=href, or price=@data-price.
+    /// Field mapping such as title=text, url=href or price=@data-price.
     #[arg(long = "field", required = true)]
     pub fields: Vec<String>,
     #[arg(long, default_value_t = 100)]
@@ -379,7 +379,7 @@ pub struct RecordArgs {
 
 #[derive(Debug, Subcommand)]
 pub enum TabsCommand {
-    /// List tabs agents may use, and count the tabs hidden by the profile's policy.
+    /// List the tabs agents may use and count the ones the profile hides.
     List,
     /// Open a background tab that agents may use.
     New { url: Option<String> },
@@ -387,7 +387,7 @@ pub enum TabsCommand {
     Use { target_id: String },
     /// Close a tab.
     Close { target_id: Option<String> },
-    /// Hand one of your tabs to agents in a profile that only allows their own tabs.
+    /// Let agents use one of your tabs when the profile allows only their own.
     Grant { target_id: String },
     /// Take back a tab you granted.
     Revoke { target_id: String },
@@ -397,11 +397,11 @@ pub enum TabsCommand {
 pub enum ProfileCommand {
     /// List profiles and show which one is active.
     List,
-    /// Add a separate persistent Chrome profile, or another existing Chrome data directory.
+    /// Add a separate Chrome profile or another existing Chrome data directory.
     Create(ProfileCreateArgs),
-    /// Switch to a profile: start or reuse its Chrome, or approve your everyday Chrome.
+    /// Switch to a profile. lsearch starts its Chrome or asks your everyday Chrome for approval.
     Use {
-        /// Profile name, such as everyday, agent, or one you created.
+        /// Profile name, such as everyday, agent or one you created.
         name: String,
     },
     /// Forget a profile you created. Its Chrome data directory stays on disk.
@@ -413,11 +413,11 @@ pub struct ProfileCreateArgs {
     /// Lowercase letters, digits, - or _.
     pub name: String,
 
-    /// Use an existing Chrome user-data directory (with Chrome approval) instead of a separate profile.
+    /// Use an existing Chrome user-data directory with Chrome approval.
     #[arg(long, requires = "dir")]
     pub existing: bool,
 
-    /// Chrome user-data directory. Defaults to a new directory under the local-search config dir.
+    /// Chrome user-data directory. Defaults to a new folder in the local-search config directory.
     #[arg(long)]
     pub dir: Option<PathBuf>,
 
@@ -434,13 +434,13 @@ pub struct ProfileCreateArgs {
 pub enum PolicyCommand {
     /// Show a profile's site rules and tab access.
     Show(PolicyProfile),
-    /// Never let agents open or read these sites: example.com (and subdomains), *.example.com, or example.com/path.
+    /// Stop agents from opening or reading these sites. A domain also covers its subdomains.
     Block(PolicyRules),
-    /// Let agents open or read only these sites (plus search engines for `search`).
+    /// Let agents open or read only these sites. Search engines stay allowed for search.
     Allow(PolicyRules),
     /// Remove sites from the allowlist and the blocklist.
     Remove(PolicyRules),
-    /// Choose which tabs agents may control: all tabs, or only their own and ones you grant.
+    /// Let agents control all tabs or only their own and the ones you grant.
     Tabs {
         #[arg(value_enum)]
         access: crate::policy::TabAccess,
@@ -472,7 +472,7 @@ pub enum CookiesCommand {
     List {
         #[arg(long)]
         url: Option<String>,
-        /// Reveal cookie values. Values are redacted by default.
+        /// Show cookie values. They are redacted by default.
         #[arg(long)]
         show_values: bool,
     },
