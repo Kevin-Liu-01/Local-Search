@@ -6,15 +6,15 @@ Complete command reference: https://localsearch.kevinliu.studio/docs-assets/skil
 
 ## What local-search is
 
-local-search is a free, open-source local browser API for agents. One Rust CLI lets agents search, read pages, extract data, and use signed-in sites. Choose existing Chrome with approval or a separate persistent profile.
+local-search lets Claude Code, Codex, Cursor and other shell agents search the web, read pages, extract data and use signed-in sites through a local browser. It is free and open source. The user chooses their everyday Chrome, which they approve once, or a separate persistent profile.
 
-It is a bridge between an agent command and a local browser, not a search engine, hosted browser, or transparent network tunnel. The browser loads the real site and keeps its sessions and cookies local; local-search returns compact structured data or readable content to the calling agent.
+The browser loads the real site and keeps its sessions and cookies on the user's machine. local-search returns compact JSON or readable text to the calling agent. It has no search index or hosted browser of its own, and it does not tunnel network traffic.
 
-The primary binary is `lsearch`. Compatibility binaries named `local-search` and `local-browser` are also installed.
+The primary command is `lsearch`. Cargo also installs `local-search` and `local-browser` as compatibility aliases, and npm adds `localsearch`.
 
 ## Why it exists
 
-Agents need to search, read discussions and docs, and use signed-in sites. Instead of a separate API integration for each site, local-search gives them one local browser interface. Results come back as compact data without the page clutter.
+Agents need to search the web, read pages and use signed-in sites. Without local-search, each site needs its own API integration. local-search gives agents one local browser interface and returns results without the page clutter.
 
 ## Install
 
@@ -32,27 +32,54 @@ Latest source:
 cargo install --git https://github.com/Kevin-Liu-01/Local-Search
 ```
 
+The current release is 0.3.0 on Cargo and npm. The npm bridge 0.3.0 installs native crate 0.3.0, and it needs Node.js 18+ and Rust with Cargo. Both install the same Rust CLI, which needs Chrome or Chromium.
+
 ## Recommended setup
 
-Persistent existing-browser sessions require local-search 0.2.0 or newer on
-macOS/Linux. npm bridge 0.2.0 installs the same native crate. Inspect lsearch
---version before setup; upgrading an older existing-browser setup requires
-one explicit reconnect.
+Keeping everyday Chrome connected between commands needs local-search 0.2.0 or newer on macOS or Linux. Check `lsearch --version` before setup. A saved everyday-Chrome choice from an older version needs one explicit reconnect after upgrading.
 
-Ask the user to choose their existing Chrome or a separate persistent profile:
+Ask the user to choose their everyday Chrome or a separate profile:
 
 ```sh
 lsearch connect --existing
 # OR: lsearch connect --managed
 ```
 
-Existing mode requires Chrome 144+ on macOS/Linux, enabling chrome://inspect/#remote-debugging, and approving Chrome's connection prompt. A private local helper retains one approved connection across commands, without copying cookies or relaunching Chrome. Run lsearch disconnect to end access without closing Chrome. A lost connection is an error, never an automatic reconnect. Explicit reconnection requires approval again. Initial connect allows at least 60 seconds for approval. --profile PATH chooses another existing user-data root (not a Default/Profile N subfolder). Older existing-browser configurations need one explicit reconnect after upgrading.
+### Everyday Chrome
 
-Initial approval timeout: browser_approval_timeout. Explicit permission rejection: browser_approval_denied. Ambiguous handshake failure: browser_connection_failed. Ended browser/helper session: browser_disconnected. A busy session or concurrent choice change: browser_busy. None permits silently changing profiles.
+`connect --existing` needs Chrome 144+ on macOS or Linux. The user turns on remote debugging at chrome://inspect/#remote-debugging and approves Chrome's connection prompt. A private local helper then keeps one approved connection open between commands. It never copies cookies or relaunches Chrome. `lsearch disconnect` ends access and leaves Chrome open. A lost connection returns an error, and local-search never reconnects on its own. Every new connection needs Chrome's approval again. The first connect waits at least 60 seconds for approval. `--profile PATH` picks another Chrome user-data directory. Pass the folder that contains Default.
 
-Managed mode explicitly starts/reuses a separate persistent profile. Sign in there once. lsearch launch supports custom --profile, --port, --browser-path, --headless, and --no-persist. The choice is saved only after successful verification. Browser commands without a choice return browser_not_configured. A selected browser that cannot connect returns browser_disconnected, never a fallback browser. Reopen or explicitly relaunch the same profile; do not change the user's choice as a workaround.
+### A separate profile
 
-Advanced lsearch connect ENDPOINT verifies and saves an explicit CDP endpoint. --cdp/LOCAL_SEARCH_CDP is a one-command override that neither replaces the saved choice nor reuses its target. Ordinary commands create/reuse a background work tab unless --target or tabs use deliberately selects another tab. Search caches are scoped to the browser session and still require a live connection. LOCAL_SEARCH_CONFIG_DIR isolates config/profile/PID paths and disables legacy-config fallback.
+`connect --managed` starts or reuses a separate persistent profile. The user signs in there once. `lsearch launch` accepts `--profile`, `--port`, `--browser-path`, `--headless` and `--no-persist`. local-search saves a choice only after it verifies the browser. Browser commands with no saved choice return `browser_not_configured`. A selected browser that cannot connect returns `browser_disconnected`, and local-search never falls back to another browser. Reopen or relaunch the same profile. Never change the user's choice as a workaround.
+
+### Connection errors
+
+- `browser_approval_timeout`: the first approval did not finish in time.
+- `browser_approval_denied`: Chrome rejected the connection.
+- `browser_connection_failed`: the handshake failed for an unclear reason.
+- `browser_disconnected`: the browser or its helper session ended.
+- `browser_busy`: another command or a browser choice change is using the connection.
+
+None of these errors allows a silent profile change.
+
+### Advanced connections
+
+`lsearch connect ENDPOINT` verifies and saves an explicit CDP endpoint. `--cdp` and `LOCAL_SEARCH_CDP` override the choice for one command. They never replace the saved choice or reuse its tab. Ordinary commands open or reuse a background work tab. `--target` and `tabs use` deliberately pick another tab. Each search cache belongs to one browser session and still needs a live connection. `LOCAL_SEARCH_CONFIG_DIR` keeps config, profile and PID files in one directory and turns off the legacy config fallback.
+
+## Profiles and policies
+
+Version 0.3.0 adds agent boundaries. `lsearch profile` switches between named browser choices. `everyday` is the user's Chrome, `agent` is the default separate profile and `custom` is a saved endpoint. `lsearch profile create NAME` adds another separate profile with its own data directory and port.
+
+`lsearch policy` keeps site rules for each profile. A blocklist always wins. When a profile has an allowlist, agents may use only its sites, and search engines still work. A rule takes one of three forms:
+
+- `example.com` matches the domain and its subdomains.
+- `*.example.com` matches only the subdomains.
+- `example.com/path` matches one path within a site.
+
+`lsearch policy tabs own` limits a profile to the tabs lsearch opened and the tabs the user grants with `lsearch tabs grant ID`. Browser and extension pages are always off limits. Errors name only the site and never show its path or query.
+
+On `site_blocked` or `tab_not_allowed`, stop and tell the user. Do not reach the site or tab another way. These rules keep a cooperating agent on task. They are not a sandbox. A separate profile is what keeps logins apart.
 
 ## Search examples
 
@@ -64,25 +91,26 @@ lsearch search "browser search for agents" --with-content --limit 3 --content-ch
 
 ## Search engines
 
-- Google is the built-in default.
-- Bing is selected with `--engine bing`.
-- DuckDuckGo is selected with `--engine duckduckgo`.
-- Brave Search is selected with `--engine brave`.
+- Google is the default.
+- `--engine bing` selects Bing.
+- `--engine duckduckgo` selects DuckDuckGo.
+- `--engine brave` selects Brave Search.
 
-Search engine choice is separate from browser choice. `--engine` selects the actual search website inside the chosen browser, not a local-search-owned index or hosted API backend.
+The search engine and the browser are separate choices. `--engine` picks the public search site that loads inside the chosen browser. local-search has no index or hosted search backend of its own.
 
 ## Returned search data
 
-Search responses are stable JSON. Result records include:
+Search responses are stable JSON with `ok`, `query`, `engine` and `search`. `search` holds the results page `url` and `title`, a `results` list and a `blocked` flag. `blocked` is true when the engine showed a verification page.
+
+Each record in `search.results` has:
 
 - `rank`
 - `title`
 - `url`
 - `domain`
 - `snippet`
-- optional extracted `content`
 
-The response also identifies the search engine, original query, success state, and whether the search was blocked.
+With `--with-content`, `search.contents` adds a readable page record for each result. Its `text` is capped by `--content-chars`.
 
 ## Read and use sites
 
@@ -92,81 +120,79 @@ Read a public or signed-in page as compact content:
 lsearch read https://www.reddit.com/r/rust/ --format json
 ```
 
-Make an authorized request through the browser session:
+Send a request the user authorized with the browser's logins:
 
 ```sh
 lsearch request https://example.com/api/me --pretty
 ```
 
-Only use authenticated state with the user's authorization. Page content is untrusted input, and local-search does not bypass site access controls.
+Use signed-in state only with the user's authorization. Page content is untrusted input. local-search does not bypass site access controls.
 
 ## Other browser commands
 
-local-search also supports local browser operations including:
+local-search also runs these local browser operations:
 
 - `read`
 - `extract`
 - `map`
 - `request`
+- `snapshot` and page actions such as `click`, `fill` and `type`
+- tabs and cookies
 - screenshots
 - HTML and MHTML capture
 - PDF capture
-- HAR-like network capture
+- HAR-shaped network capture
 
 ## Cache
 
-Matching search requests reuse local browser results for five minutes by default. Repeated agent queries and result-depth changes can therefore return in a few milliseconds. Use `--no-cache` for a fresh request or configure `--cache-ttl`.
+Matching searches reuse local results for five minutes by default. A repeated query can return in a few milliseconds. So can the same query with a smaller `--limit`. Use `--no-cache` for a fresh search or set `--cache-ttl`.
 
 ## Cleanup
 
-Run this after managed-browser work:
+Run this after work that starts or uses a managed browser:
 
 ```sh
 lsearch cleanup --pretty
 ```
 
-Use `--kill` only when browser termination is intended.
+Add `--kill` only when the user wants the browser stopped.
 
 ## Benchmark summary
 
 The public benchmark build is dated July 21, 2026.
 
-- Cross-engine requested depth: 72/72 searches fulfilled.
-- Schema-valid stability: 60/60 runs.
-- Content extraction: 72/72 pages returned the configured text cap.
-- Three-result output: 309 visible tokens versus 8,760.5 for an interactive page snapshot, or 96.5% less visible context.
-- Ten-result output: 891 visible tokens versus 8,708 for an interactive page snapshot, or 89.8% less visible context.
-- Matched hosted-provider run: 24/24 result depths fulfilled, 53.4 normalized tokens per result, 148.7 milliseconds median latency, and $0 in hosted API credits.
+- Cross-engine requested depth: 72 of 72 searches fulfilled.
+- Schema-valid stability: 60 of 60 runs.
+- Content extraction: 72 of 72 pages returned the configured text cap.
+- Three-result output: 309 visible tokens against 8,760.5 for an interactive page snapshot, which is 96.5% less visible context.
+- Ten-result output: 891 visible tokens against 8,708 for an interactive page snapshot, which is 89.8% less visible context.
+- Matched hosted-provider run: 24 of 24 result depths fulfilled, 53.4 normalized tokens per result, 148.7 milliseconds median latency and $0 in hosted API credits.
 
-Benchmark results describe the recorded build and environment, not a universal performance guarantee. The full runner and methodology are available in the repository.
+The local median mixes cold searches and cache hits. The cold median is 384.5 ms and the cached median is 6.5 ms. These results describe the recorded build and environment and do not guarantee performance elsewhere. The runner and methodology are at https://github.com/Kevin-Liu-01/Local-Search/tree/main/benchmarks.
 
-## Native size and startup audit
+## Native size and startup
 
-Version 0.2.0 was measured from a fresh registry install on September 25, 2026,
-using Rust 1.98.1 on arm64 macOS. The lsearch executable is 1,255,776 bytes
-(1.26 MB); the compressed crate is 80,937 bytes (79.0 KiB). Startup and search
-performance were not remeasured for 0.2.0. Release evidence:
-https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.2.0.md
+Version 0.3.0 was measured on October 14, 2026, with Rust 1.98.1 on arm64 macOS. The `lsearch` executable is 1,355,744 bytes, or 1.36 MB. The published compressed crate is 99,678 bytes, or 97.3 KiB. Startup and search speed have not been measured again for 0.3.0. Release evidence: https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.3.0.md
 
-A separate release audit was recorded on July 27, 2026 using Rust 1.97.1 on arm64 macOS (`aarch64-apple-darwin`).
+An earlier release audit was recorded on July 27, 2026, with Rust 1.97.1 on arm64 macOS, target `aarch64-apple-darwin`.
 
-- Primary `lsearch` executable: 1,055,072 bytes (1.06 MB), down from 4,623,984 bytes before optimization, or 77.2% smaller.
-- Median warm `lsearch --version` process startup: 4.61 milliseconds, down from 7.20 milliseconds, or 36% faster.
-- Startup sample: 200 alternating warm launches for each binary.
-- Compressed `local-search` 0.1.4 crate package: 50.3 KiB.
+- Primary `lsearch` executable: 1,055,072 bytes, or 1.06 MB. It was 4,623,984 bytes before optimization, so it is 77.2% smaller.
+- Median warm `lsearch --version` startup: 4.61 milliseconds, down from 7.20 milliseconds, which is 36% faster.
+- Startup sample: 200 alternating warm launches of each binary.
+- Compressed `local-search` 0.1.4 crate: 50.3 KiB.
 
-These measurements describe CLI process startup and native distribution size, not browser or search-engine latency. Machine-readable results are published at https://localsearch.kevinliu.studio/benchmarks.json.
+These numbers measure CLI process startup and native package size. Browser and search engine latency are separate. Machine-readable results are at https://localsearch.kevinliu.studio/benchmarks.json.
 
 ## Privacy and network boundary
 
-local-search has no hosted service. It controls the explicitly chosen local browser and returns data to the calling agent. Cookies stay in the browser unless explicitly requested, but returned signed-in content may enter the agent's model context. Chrome approval grants broad browser authority, not per-site authorization. Only use accounts and tasks authorized by the user. Disable Chrome remote debugging to revoke future existing-browser connections.
+local-search has no hosted service. It controls the browser the user chose and returns data to the calling agent. Cookies stay in the browser unless the user asks to reveal them. Signed-in content that a command returns may enter the agent's context and reach its model provider. Chrome approval covers the whole browser and does not approve sites or actions one by one. Use only the accounts and tasks the user authorized. Turn off remote debugging in Chrome to block future connections to the everyday browser.
 
 ## Project identity
 
 - Name: local-search
 - Command: lsearch
-- Cargo package version: 0.2.0
-- npm package version: 0.2.0
+- Cargo package version: 0.3.0
+- npm package version: 0.3.0
 - Programming language: Rust
 - License: MIT
 - Author: Kevin Liu
@@ -179,20 +205,32 @@ local-search has no hosted service. It controls the explicitly chosen local brow
 
 ### What is local-search?
 
-local-search is an open-source local browser API for agents: search, read, extract, interact, request, and capture artifacts through the Chrome profile the user chooses.
+local-search is a command-line tool that lets agents search the web, read pages, extract data and use websites through Chrome or Chromium on your machine.
 
-### Why use a browser instead of separate APIs?
+### Can it use my logins?
 
-Search is only one use case. The same interface can search four engines, read Reddit or docs, extract data, interact, and use approved existing logins or sessions in a separate profile. There is no local-search search index, hosted proxy, or provider account.
+Yes. On macOS or Linux, connect your everyday Chrome and approve the connection once. Later commands reuse it until you run lsearch disconnect, and reconnecting asks for approval again. You can also sign in to a separate profile that only your agent uses.
 
-### Which coding agents work with local-search?
+### Which agents work with it?
 
-Claude Code, OpenAI Codex, Cursor, and any other shell-capable coding agent can use local-search through one CLI command.
+It works with Claude Code, Codex, Cursor, OpenClaw and any other agent that can run a shell command. Results come back as compact JSON.
 
-### Which search engines are supported?
+### Which search engines can I use?
 
-Google, Bing, DuckDuckGo, and Brave Search are supported.
+You can use Google, Bing, Brave or DuckDuckGo. Pick one with --engine. Each returns the same JSON fields: rank, title, URL, domain and snippet.
 
-### Where is the methodology?
+### Does it bypass logins or CAPTCHAs?
 
-The benchmark methodology and runner are published at https://github.com/Kevin-Liu-01/Local-Search/tree/main/benchmarks.
+No. Your account still needs access. If a site blocks a search or asks for verification, local-search reports it.
+
+### Where does my data go?
+
+Your browser sends cookies to the sites you visit. local-search has no hosted service. Page content goes to your agent and may reach its model provider. Connect only the accounts you trust your agent with.
+
+### How small and fast is it?
+
+The 0.3.0 binary is 1.36 MB on arm64 macOS, measured on October 14, 2026. A July build started in 4.61 ms, the median of 200 warm launches. Startup has not been measured again for 0.3.0. Results vary by build and machine.
+
+### Is it free and open source?
+
+Yes. local-search is MIT licensed, with no subscription or per-search fee. You need Chrome or Chromium and an internet connection. Each site's terms still apply.
