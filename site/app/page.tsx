@@ -9,7 +9,7 @@ import { HeroAgentSwitch } from "@/components/hero-agent-switch";
 import { InstallCommand } from "@/components/install-command";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd } from "@/components/json-ld";
-import { FAQS, STRUCTURED_DATA } from "@/lib/seo";
+import { AUTHOR_URL, FAQS, STRUCTURED_DATA } from "@/lib/seo";
 import {
   ArrowUpRightIcon,
   ChevronRightIcon,
@@ -106,7 +106,7 @@ export default function Home() {
           <a href="https://github.com/Kevin-Liu-01/local-search" target="_blank" rel="noreferrer">GitHub<ArrowUpRightIcon size={16} /></a>
           <a href="https://www.npmjs.com/package/@kevinliu01/localsearch" target="_blank" rel="noreferrer">npm<ArrowUpRightIcon size={16} /></a>
           <a href="https://rustfoundation.org/policy/rust-trademark-policy/" target="_blank" rel="noreferrer">Rust attribution<ArrowUpRightIcon size={16} /></a>
-          <a href="https://github.com/Kevin-Liu-01" target="_blank" rel="noreferrer">Kevin Liu<ArrowUpRightIcon size={16} /></a>
+          <a href={AUTHOR_URL} target="_blank" rel="noopener">Kevin Liu<ArrowUpRightIcon size={16} /></a>
         </div>
       </footer>
     </>

@@ -7,7 +7,7 @@ import { DocsCode } from "@/components/docs-code";
 import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { ChromeColorBrandIcon, DocumentIcon, KeyIcon, PackageIcon, SchemaIcon, SearchIcon, ShieldIcon, StopIcon, TerminalIcon } from "@/components/icons";
-import { REPOSITORY_URL, SITE_URL } from "@/lib/seo";
+import { AUTHOR_URL, REPOSITORY_URL, SITE_URL } from "@/lib/seo";
 import { ActionDiagram, BrowserBridge, DisconnectDiagram, ExtractDiagram, SearchDiagram, SignedInDiagram } from "./docs-diagrams";
 import "./docs.css";
 
@@ -181,6 +181,6 @@ export default function Docs() {
         </Section>
       </main>
     </div>
-    <footer className="site-footer"><Link className="brand" href="/">local-search</Link><p>A local browser API for agents.</p><div><a href={`${REPOSITORY_URL}/blob/main/docs/verification.md`}>Test record ↗</a><a href={REPOSITORY_URL}>Source code ↗</a></div></footer>
+    <footer className="site-footer"><Link className="brand" href="/">local-search</Link><p>A local browser API for agents.</p><div><a href={`${REPOSITORY_URL}/blob/main/docs/verification.md`}>Test record ↗</a><a href={REPOSITORY_URL}>Source code ↗</a><a href={AUTHOR_URL}>Kevin Liu ↗</a></div></footer>
   </>;
 }

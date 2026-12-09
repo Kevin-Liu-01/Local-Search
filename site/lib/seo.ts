@@ -13,9 +13,12 @@ export const SOCIAL_IMAGE_ALT = "local-search: a local browser API for your agen
 export const REPOSITORY_URL = "https://github.com/Kevin-Liu-01/Local-Search";
 export const CRATE_URL = "https://crates.io/crates/local-search";
 export const NPM_URL = "https://www.npmjs.com/package/@kevinliu01/localsearch";
-export const AUTHOR_URL = "https://www.kevinliu.studio/";
+export const AUTHOR_URL = "https://www.kevinliu.studio";
+// The Person on www.kevinliu.studio has this @id, so search engines read one author across Kevin's sites.
+export const AUTHOR_ID = `${AUTHOR_URL}/#kevin`;
 export const AUTHOR_GITHUB_URL = "https://github.com/Kevin-Liu-01";
 export const AUTHOR_X_URL = "https://x.com/kevskgs";
+export const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/kevin-liu-princeton";
 
 export const RELEASE_AUDIT = {
   date: "2026-07-27",
@@ -97,10 +100,10 @@ export const STRUCTURED_DATA = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${SITE_URL}/#author`,
+      "@id": AUTHOR_ID,
       name: "Kevin Liu",
       url: AUTHOR_URL,
-      sameAs: [AUTHOR_GITHUB_URL, AUTHOR_X_URL],
+      sameAs: [AUTHOR_GITHUB_URL, AUTHOR_X_URL, AUTHOR_LINKEDIN_URL],
       knowsAbout: ["Rust", "browser automation", "AI coding agents", "structured web search"],
     },
     {
@@ -118,7 +121,8 @@ export const STRUCTURED_DATA = {
       alternateName: "lsearch",
       description: SITE_DESCRIPTION,
       inLanguage: "en-US",
-      creator: { "@id": `${SITE_URL}/#author` },
+      author: { "@id": AUTHOR_ID },
+      creator: { "@id": AUTHOR_ID },
     },
     {
       "@type": "WebPage",
@@ -133,7 +137,7 @@ export const STRUCTURED_DATA = {
         { "@type": "Thing", name: "AI coding agents" },
         { "@type": "Thing", name: "Structured web search" },
       ],
-      author: { "@id": `${SITE_URL}/#author` },
+      author: { "@id": AUTHOR_ID },
       dateModified: SITE_LAST_UPDATED,
       inLanguage: "en-US",
       hasPart: [
@@ -191,7 +195,7 @@ export const STRUCTURED_DATA = {
           measurementTechnique: `${RELEASE_AUDIT.startupSamples} alternating warm lsearch --version process launches on ${RELEASE_AUDIT.platform}`,
         },
       ],
-      author: { "@id": `${SITE_URL}/#author` },
+      author: { "@id": AUTHOR_ID },
       sameAs: [REPOSITORY_URL, CRATE_URL, NPM_URL],
       subjectOf: { "@id": `${SITE_URL}/#benchmarks` },
     },
@@ -206,7 +210,7 @@ export const STRUCTURED_DATA = {
       version: RELEASE_VERSION,
       dateModified: SITE_LAST_UPDATED,
       license: "https://opensource.org/license/mit",
-      author: { "@id": `${SITE_URL}/#author` },
+      author: { "@id": AUTHOR_ID },
       targetProduct: { "@id": `${SITE_URL}/#software` },
     },
     {
@@ -216,7 +220,7 @@ export const STRUCTURED_DATA = {
       description: "Recorded token, reliability, latency, cost, release-binary size, and CLI startup measurements for local-search.",
       url: `${SITE_URL}/#benchmarks`,
       dateModified: RELEASE_AUDIT.date,
-      creator: { "@id": `${SITE_URL}/#author` },
+      creator: { "@id": AUTHOR_ID },
       license: "https://opensource.org/license/mit",
       measurementTechnique: "Public Rust benchmark runners plus alternating warm process-launch timing; qualifications and environment are included with each measurement.",
       variableMeasured: [
