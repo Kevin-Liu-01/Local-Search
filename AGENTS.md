@@ -115,13 +115,10 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
 
 ### Benchmarks
 
-- `benchmarks/README.md` documents methodology and how to reproduce comparisons.
-- `benchmarks/hosted_search_benchmark.py` runs the hosted-provider comparison.
-- `benchmarks/results/` holds committed evidence used by the site and README.
+- `benchmarks/` holds the runners, methodology and the committed results the
+  site and README cite; `benchmarks/SKILL.md` says how to run and compare them.
 - Keep benchmark secrets in ignored `.env.bench.local`; never commit provider
   keys, raw authenticated responses, or browser credentials.
-- Compare like with like. Record query set, result depth, token accounting,
-  cache state, hardware/runtime context, and provider pricing date.
 
 ### Website
 
@@ -230,23 +227,17 @@ site examples, and any benchmark parser that consumes it.
 - Do not bypass CAPTCHAs, search-engine verification, robots/access controls, or
   authorization boundaries. Return or expose `blocked` state honestly.
 
-## How to make changes
+## Done means
 
-1. Read the nearest nested `SKILL.md` and inspect the exact call path.
-2. Use `rg` for exact symbols/strings. Use Graphify for topology or affected-path
-   questions when its sidecar is available; do not install or hook Graphify from
-   this repository.
-3. Make the smallest coherent change in the owning layer.
-4. Preserve public defaults, aliases, error codes, and JSON shapes unless the
-   task explicitly changes them.
-5. Add or update tests at the public boundary, not only around implementation
-   details.
-6. Update documentation and site examples in the same change when behavior or
-   measured claims change.
-7. Run the relevant verification suite before handoff or commit.
-8. If browser work started or used a managed instance, run
-   `lsearch cleanup --pretty`. Add `--kill` only when requested or clearly in
-   scope.
+- Public defaults, aliases, error codes and JSON shapes are unchanged unless the
+  task explicitly changes them.
+- Tests cover the change at the public boundary, not only around implementation
+  details.
+- Documentation and site examples change in the same commit when behavior or
+  measured claims change.
+- The relevant verification suite below passes before handoff or commit.
+- If browser work started or used a managed instance, `lsearch cleanup --pretty`
+  has run. Add `--kill` only when requested or clearly in scope.
 
 ## Verification matrix
 
@@ -308,41 +299,19 @@ publishing a bridge that pins it.
 
 > Machine-derived facts maintained by `agent-docs`; do not hand-edit inside the markers.
 
-<!-- agent-docs:auto:stack start -->
-- **Name:** Local-Search
-- **Package manager:** unknown
-- **Languages:** n/a
-- **Framework:** n/a
-<!-- agent-docs:auto:stack end -->
-
-<!-- agent-docs:auto:commands start -->
-- (no package.json scripts detected)
-<!-- agent-docs:auto:commands end -->
-
 <!-- agent-docs:auto:dirmap start -->
 | Directory | Skill | Purpose |
 |---|---|---|
+| `benchmarks/` | [`benchmarks/SKILL.md`](benchmarks/SKILL.md) | Benchmarks for local-search: live search runs, hosted-provider comparisons, local A/B and browser smoke checks, with the committed results the site and README cite. Read before running a benchmark or changing a published number. |
+| `docs/` | [`docs/SKILL.md`](docs/SKILL.md) | Illustrated agent workflows, screenshot sources, and dated feature evidence. |
+| `scripts/` | [`scripts/SKILL.md`](scripts/SKILL.md) | Maintenance scripts for local-search. Read before editing scripts here. |
 | `site/` | [`site/SKILL.md`](site/SKILL.md) | Next.js landing page, browser workflow, benchmarks, and social assets. |
 | `site/app/` | [`site/app/SKILL.md`](site/app/SKILL.md) | Landing-page composition, global CSS, metadata, and social-card routes. |
 | `site/components/` | [`site/components/SKILL.md`](site/components/SKILL.md) | Interactive agent demos, browser workflow, setup/copy controls, and brand primitives. |
 | `site/lib/` | [`site/lib/SKILL.md`](site/lib/SKILL.md) | Shared metadata, FAQ facts, structured data, and benchmark interpretation. |
+| `site/scripts/` | [`site/scripts/SKILL.md`](site/scripts/SKILL.md) | Deterministic public documentation asset sync and static-export checks. |
 | `src/` | [`src/SKILL.md`](src/SKILL.md) | How to work in `src/`. Read before editing here. |
 | `src/bin/` | [`src/bin/SKILL.md`](src/bin/SKILL.md) | CLI binary shims for `lsearch`, `local-search`, and legacy `local-browser`. |
 | `src/browser/` | [`src/browser/SKILL.md`](src/browser/SKILL.md) | How to work in `src/browser/`. Read before editing here. |
 | `tests/` | [`tests/SKILL.md`](tests/SKILL.md) | How to work in `tests/`. Read before editing here. |
 <!-- agent-docs:auto:dirmap end -->
-
-<!-- agent-docs:auto:env start -->
-- (none detected)
-<!-- agent-docs:auto:env end -->
-
-<!-- agent-docs:auto:repo-graph start -->
-- Use Graphify for repo topology, path/explain/affected questions, PR risk, and unfamiliar codebase orientation.
-- Use `rg` for exact strings; use Kevin-Wiki `qmd` for people, tools, decisions, and compiled wiki knowledge.
-- Use `agent-browser` for browser/UI work; use Playwright only for committed regression tests.
-- Runtime memories (Hermes/Hindsight/Honcho) are not project truth until written back to AGENTS.md, SKILL.md, or the wiki.
-- Status: `cd ~/Documents/GitHub/kevin-wiki && npm run graphify:sidecar -- status --run outputs/graphify/local-search`
-- Build from this repo: `PROJECT_ROOT="$(pwd)" && cd ~/Documents/GitHub/kevin-wiki && npm run graphify:sidecar -- build "$PROJECT_ROOT" --run outputs/graphify/local-search --no-viz`
-- Query after build: `cd ~/Documents/GitHub/kevin-wiki && npm run graphify:sidecar -- query "what should I inspect first?" --run outputs/graphify/local-search`
-- Never run Graphify installers/hooks or commit generated `graphify-out/` artifacts.
-<!-- agent-docs:auto:repo-graph end -->
