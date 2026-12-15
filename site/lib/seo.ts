@@ -1,6 +1,5 @@
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localsearch.kevinliu.studio";
-
-export const SITE_URL = configuredSiteUrl.replace(/\/$/, "");
+// The one origin every self-URL uses, as a literal: a deployment's env or host never moves the canonical URLs.
+export const SITE_URL = "https://localsearch.kevinliu.studio";
 export const SITE_LAST_UPDATED = "2026-12-08";
 export const RELEASE_VERSION = "0.3.0";
 export const SITE_NAME = "local-search";
@@ -95,17 +94,19 @@ export const KEYWORDS = [
   "no API key web search",
 ];
 
+export const AUTHOR_PERSON = {
+  "@type": "Person",
+  "@id": AUTHOR_ID,
+  name: "Kevin Liu",
+  url: AUTHOR_URL,
+  sameAs: [AUTHOR_GITHUB_URL, AUTHOR_X_URL, AUTHOR_LINKEDIN_URL],
+  knowsAbout: ["Rust", "browser automation", "AI coding agents", "structured web search"],
+};
+
 export const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": AUTHOR_ID,
-      name: "Kevin Liu",
-      url: AUTHOR_URL,
-      sameAs: [AUTHOR_GITHUB_URL, AUTHOR_X_URL, AUTHOR_LINKEDIN_URL],
-      knowsAbout: ["Rust", "browser automation", "AI coding agents", "structured web search"],
-    },
+    AUTHOR_PERSON,
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,

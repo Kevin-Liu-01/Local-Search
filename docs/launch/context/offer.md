@@ -1,7 +1,7 @@
 # Offer and writing method
 
 Free MIT-licensed Rust CLI. Cargo install or npm bridge (requires Rust/Cargo).
-Action: read lsearch.dev/docs, choose a browser, try one read-only task.
+Action: read localsearch.kevinliu.studio/docs, choose a browser, try one read-only task.
 Post sequence: familiar browser problem, concrete command/output, browser choice,
 approval and disconnect, qualified development benchmark, documentation link.
 Use the workflow GIF first. Keep benchmark proof separate from product explanation.

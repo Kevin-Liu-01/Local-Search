@@ -7,7 +7,7 @@ import { DocsCode } from "@/components/docs-code";
 import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { ChromeColorBrandIcon, DocumentIcon, KeyIcon, PackageIcon, SchemaIcon, SearchIcon, ShieldIcon, StopIcon, TerminalIcon } from "@/components/icons";
-import { AUTHOR_URL, REPOSITORY_URL, SITE_URL } from "@/lib/seo";
+import { AUTHOR_ID, AUTHOR_PERSON, AUTHOR_URL, REPOSITORY_URL, SITE_URL } from "@/lib/seo";
 import { ActionDiagram, BrowserBridge, DisconnectDiagram, ExtractDiagram, SearchDiagram, SignedInDiagram } from "./docs-diagrams";
 import "./docs.css";
 
@@ -59,7 +59,7 @@ export default function Docs() {
   return <>
     <a className="skip-link" href="#docs-main">Skip to documentation</a>
     <SiteHeader docs />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "TechArticle", headline: title, description, url: `${SITE_URL}/docs`, dateModified: "2026-12-08", author: { "@type": "Person", name: "Kevin Liu" }, image: `${SITE_URL}/docs-assets/01-agent-browser.png` }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@graph": [{ "@type": "TechArticle", headline: title, description, url: `${SITE_URL}/docs`, dateModified: "2026-12-08", author: { "@id": AUTHOR_ID }, image: `${SITE_URL}/docs-assets/01-agent-browser.png` }, AUTHOR_PERSON] }} />
     <div className="docs-shell">
       <aside className="docs-sidebar"><nav aria-label="Documentation sections"><p className="docs-sidebar__title">Documentation</p><Contents /></nav><div className="docs-sidebar__resources"><a href={reference}>Full agent reference ↗</a><a href="/docs-assets/agent-guide.md" download>Download Markdown ↓</a></div></aside>
       <main id="docs-main" className="docs-main">

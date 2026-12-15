@@ -80,7 +80,7 @@ MIT licensed. Choose your browser during setup.
 
 Start with one task: read a page you're signed into and return a short summary with source links.
 
-Docs: https://lsearch.dev/docs
+Docs: https://localsearch.kevinliu.studio/docs
 Source: https://github.com/Kevin-Liu-01/Local-Search
 
 Browser access is powerful. Keep the task specific.
@@ -117,7 +117,7 @@ Start with one page and a clear task. I'll put the setup guide and source in the
 
 ### First comment
 
-Setup guide: https://lsearch.dev/docs
+Setup guide: https://localsearch.kevinliu.studio/docs
 Source: https://github.com/Kevin-Liu-01/Local-Search
 
 The attached workflow is an illustration, not a timed recording. Connecting to existing Chrome requires approval.

@@ -11,11 +11,11 @@
 - [GitHub repository](https://github.com/Kevin-Liu-01/Local-Search): source code, documentation, issues, benchmark methodology, and latest unreleased installation.
 - [crates.io package](https://crates.io/crates/local-search): stable Rust package and `cargo install local-search` installation.
 - [npm package](https://www.npmjs.com/package/@kevinliu01/localsearch): npm distribution and `npm install -g @kevinliu01/localsearch` installation.
-- [Live demo](./#demo): interactive Claude Code, Codex, and Cursor search traces.
-- [Output format](./#output): the command-to-browser-to-JSON workflow and sample response.
-- [Benchmarks](./#benchmarks): token, latency, reliability, and hosted-provider comparisons.
-- [Machine-readable benchmark data](./benchmarks.json): dated search and native-release measurements with environment qualifications.
-- [FAQ](./#faq): direct answers about keys, agents, engines, benchmarking, and browser state.
+- [Live demo](https://localsearch.kevinliu.studio/#demo): interactive Claude Code, Codex, and Cursor search traces.
+- [Output format](https://localsearch.kevinliu.studio/#output): the command-to-browser-to-JSON workflow and sample response.
+- [Benchmarks](https://localsearch.kevinliu.studio/#benchmarks): token, latency, reliability, and hosted-provider comparisons.
+- [Machine-readable benchmark data](https://localsearch.kevinliu.studio/benchmarks.json): dated search and native-release measurements with environment qualifications.
+- [FAQ](https://localsearch.kevinliu.studio/#faq): direct answers about keys, agents, engines, benchmarking, and browser state.
 
 ## Core facts
 
@@ -58,4 +58,4 @@ Obtain task-specific authorization for posts, messages, purchases, deletions, an
 account changes. Chrome approval covers the whole browser and does not approve each action.
 Never put private page contents, cookie values, or account screenshots in public artifacts.
 
-For a fuller machine-readable reference, read [llms-full.txt](./llms-full.txt).
+For a fuller machine-readable reference, read [llms-full.txt](https://localsearch.kevinliu.studio/llms-full.txt).
