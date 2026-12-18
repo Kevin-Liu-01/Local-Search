@@ -62,16 +62,39 @@ async fn search(
     args: &SearchArgs,
     spinner: Spinner,
 ) -> Result<()> {
-    let engine = search_engine_label(args.engine);
     let url = search_engine_url(args.engine, &args.query);
     // The engine is how search works, so only an explicit block stops it.
     boundary.policy.check_search_engine(&url)?;
-    if args.new_tab {
-        let target = client.create_target("about:blank").await?;
+    if !args.new_tab {
+        return search_in_tab(cli, client, boundary, args, spinner, &url).await;
+    }
+    let target = client.create_target("about:blank").await?;
+    let result = async {
         boundary.record_owned(&target.target_id)?;
         client.attach(&target.target_id).await?;
+        search_in_tab(cli, client, boundary, args, spinner, &url).await
     }
-    client.start_navigation(&url).await?;
+    .await;
+    // Content reads can change the attached target. Close only the search tab.
+    if client.close_target(&target.target_id).await.is_ok() {
+        let _ = crate::profiles::update_tabs(&boundary.endpoint, |ledger| {
+            ledger.owned.remove(&target.target_id);
+            ledger.granted.remove(&target.target_id);
+        });
+    }
+    result
+}
+
+async fn search_in_tab(
+    cli: &Cli,
+    client: &mut CdpClient,
+    boundary: &Boundary,
+    args: &SearchArgs,
+    spinner: Spinner,
+    url: &str,
+) -> Result<()> {
+    let engine = search_engine_label(args.engine);
+    client.start_navigation(url).await?;
     let requested_results = args.limit.max(1);
     client
         .wait_for_js(&scripts::search_ready(&args.query, requested_results))

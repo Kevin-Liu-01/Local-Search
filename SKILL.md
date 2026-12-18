@@ -275,7 +275,7 @@ marks a verification page.
 | `--no-cache` | off | Force a fresh browser search. |
 | `--with-content` | off | Open each result and add its readable page record under `search.contents`. |
 | `--content-chars N` | `2000` | Cap each page's text when you use `--with-content`. |
-| `--new-tab` | off | Search in a new background tab and leave the selected tab alone. |
+| `--new-tab` | off | Search in a temporary background tab. It closes after success or failure. |
 | `--format auto|json|table` | `auto` | Pick output for people or for agents. |
 | `--json` | off | Force stable JSON even when the agent runs inside a PTY. |
 | `--pretty` | off | Indent the JSON for people. It costs agents extra tokens. |
@@ -589,7 +589,7 @@ lsearch request https://example.com/api/items \
 
 Repeat `--header 'Name: Value'` for more headers. The response holds the final
 URL, status, status text, response headers and text body. The temporary tab
-closes after the request.
+closes even if attaching, waiting for the page or running the fetch fails.
 
 Only make requests the user authorized. The browser's credentials can give
 broad access to an account.
