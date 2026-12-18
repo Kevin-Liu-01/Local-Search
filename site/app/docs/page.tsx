@@ -106,6 +106,8 @@ export default function Docs() {
             <DocsCode label="Read Reddit">lsearch read https://www.reddit.com/settings/ --format json</DocsCode>
             <p>Your account still needs access. This does not bypass logins or CAPTCHAs.</p>
             <p>These pages passed a local test on September 25, 2026, using one approved connection. No settings were changed. Results can vary by account and site.</p>
+            <DocsCode label="Read in a temporary tab">lsearch read https://example.com --new-tab --format json</DocsCode>
+            <p>Add <code>--keep-tab</code> to keep the page open. JSON includes <code>targetId</code> whenever the tab stays open.</p>
             <p>Keep reads small. Use <code>--format markdown</code> for plain text.</p>
             <a href={REPOSITORY_URL + "/blob/main/docs/verification.md"}>Full test record ↗</a>
           </More>

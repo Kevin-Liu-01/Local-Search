@@ -782,6 +782,15 @@ async fn cdp_client(cli: &Cli) -> Result<(CdpClient, Boundary)> {
         });
     }
     let (endpoint, client) = selected_client(cli).await?;
+    // A one-shot read supplies its own page. In particular, avoid leaving a
+    // second blank tab behind on a transient connection. Explicit targets
+    // still go through the usual tab access and existence checks.
+    if cli.target.is_none() && matches!(&cli.command, Some(Command::Read(args)) if args.new_tab) {
+        let _selection = config::selection_lock()?;
+        let saved = verify_selection(cli, &endpoint).await?;
+        let boundary = Boundary::for_endpoint(cli, &saved, &endpoint.websocket_url)?;
+        return Ok((client, boundary));
+    }
     attach_client(cli, endpoint, client).await
 }
 
@@ -1120,12 +1129,41 @@ async fn read(
     boundary: &Boundary,
     args: &ReadArgs,
 ) -> Result<()> {
-    if let Some(url) = &args.url {
-        boundary.navigate(client, url).await?;
-    }
-    let value = client.evaluate(scripts::readable(), true).await?;
+    let value = match (&args.url, args.new_tab) {
+        (Some(url), true) => {
+            boundary.policy.check_url(url)?;
+            let target = client.create_target("about:blank").await?;
+            let page = async {
+                boundary.record_owned(&target.target_id)?;
+                client.attach(&target.target_id).await?;
+                boundary.navigate(client, url).await?;
+                client.evaluate(scripts::readable(), true).await
+            }
+            .await;
+            if (!args.keep_tab || page.is_err())
+                && client.close_target(&target.target_id).await.is_ok()
+            {
+                let _ = profiles::update_tabs(&boundary.endpoint, |ledger| {
+                    ledger.owned.remove(&target.target_id);
+                    ledger.granted.remove(&target.target_id);
+                });
+            }
+            page?
+        }
+        (Some(url), false) => {
+            boundary.navigate(client, url).await?;
+            client.evaluate(scripts::readable(), true).await?
+        }
+        (None, _) => client.evaluate(scripts::readable(), true).await?,
+    };
     match args.format {
-        ReadFormat::Json => print_json(&json!({ "ok": true, "page": value }), cli.pretty),
+        ReadFormat::Json => {
+            let mut out = json!({ "ok": true, "page": value });
+            if !args.new_tab || args.keep_tab {
+                out["targetId"] = json!(client.target_id());
+            }
+            print_json(&out, cli.pretty)
+        }
         ReadFormat::Text => {
             println!(
                 "{}",

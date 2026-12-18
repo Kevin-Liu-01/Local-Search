@@ -50,3 +50,24 @@ fn invalid_wait_arguments_return_stable_error_json() {
         .failure()
         .stderr(predicate::str::contains("\"ok\":false"));
 }
+
+#[test]
+fn read_tab_flags_require_a_url_and_keep_requires_a_new_tab() {
+    for args in [
+        &["read", "--new-tab"][..],
+        &["read", "https://example.org/", "--keep-tab"],
+    ] {
+        Command::cargo_bin("lsearch")
+            .unwrap()
+            .args(args)
+            .assert()
+            .code(2);
+    }
+    Command::cargo_bin("lsearch")
+        .unwrap()
+        .args(["read", "--help"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("--new-tab"))
+        .stdout(predicate::str::contains("--keep-tab"));
+}

@@ -81,6 +81,8 @@ lsearch snapshot --limit 40
 | --- | --- |
 | Search with ranked titles, URLs and snippets | `lsearch "query" --engine bing --json` |
 | Read a page | `lsearch read URL --format json` |
+| Read in a temporary tab | `lsearch read URL --new-tab --format json` |
+| Keep a new tab and return its `targetId` | `lsearch read URL --new-tab --keep-tab --format json` |
 | Extract repeated fields | `lsearch extract SELECTOR --field name=SOURCE` |
 | Map links on a site | `lsearch map URL --depth 1 --limit 20` |
 | Act on a page | `lsearch snapshot`, then `click` or `fill` |
