@@ -54,11 +54,19 @@ impl Browser {
                         assert!(!request.headers().contains_key("Origin"));
                         Ok(response)
                     }).await else { continue };
+                    let mut google_fixture = false;
                     while !worker_stop.load(Ordering::Relaxed) {
                         let next = tokio::time::timeout(Duration::from_millis(50), socket.next()).await;
                         let message = match next { Err(_) => continue, Ok(Some(Ok(Message::Text(text)))) => text, _ => break };
                         let call: Value = serde_json::from_str(&message).unwrap();
                         worker_calls.lock().unwrap().push(call.clone());
+                        if call["method"] == "Page.navigate" {
+                            google_fixture = call["params"]["url"] == "https://www.google.com/search?q=redirect-fixture";
+                        }
+                        if google_fixture && call["method"] == "Runtime.evaluate" {
+                            reply_google(&mut socket, &call).await;
+                            continue;
+                        }
                         if call["method"] == "Fixture.never" { continue; }
                         if call["method"] == "Target.attachToTarget" && call["params"]["targetId"] == "delayed-attach" {
                             deferred = Some(call); continue;
@@ -422,6 +430,79 @@ fn cached_results_cannot_hide_a_disconnected_browser() {
         .failure()
         .stdout(predicate::str::is_empty())
         .stderr(predicate::str::contains("browser_disconnected"));
+}
+
+const GOOGLE_LINK: &str = "https://www.google.com/goto?url=fixture";
+
+async fn reply_google(
+    socket: &mut tokio_tungstenite::WebSocketStream<tokio::net::TcpStream>,
+    call: &Value,
+) {
+    let script = call["params"]["expression"].as_str().unwrap();
+    let value = if script.starts_with("new Promise") {
+        json!(true)
+    } else if script.contains("redirect: 'manual'") {
+        assert!(script.contains(GOOGLE_LINK));
+        assert!(!script.contains("direct.example"));
+        for event in redirect_events() {
+            socket
+                .send(Message::Text(event.to_string().into()))
+                .await
+                .unwrap();
+        }
+        json!([true])
+    } else {
+        json!({"blocked":false,"results":[
+            {"rank":1,"url":GOOGLE_LINK,"domain":"google.com","title":"Wrapped"},
+            {"rank":2,"url":"https://direct.example/","domain":"direct.example","title":"Direct"},
+            {"rank":3,"url":"https://www.google.com/url?q=unresolved","domain":"google.com","title":"Unresolved"}
+        ]})
+    };
+    let response = json!({"id":call["id"],"result":{"result":{"value":value}}});
+    socket
+        .send(Message::Text(response.to_string().into()))
+        .await
+        .unwrap();
+}
+
+fn redirect_events() -> [Value; 3] {
+    [
+        json!({"sessionId":"fixture-session","method":"Network.requestWillBeSent","params":{"requestId":"1","request":{"url":GOOGLE_LINK}}}),
+        json!({"sessionId":"fixture-session","method":"Network.responseReceivedExtraInfo","params":{"requestId":"1","statusCode":302,"headers":{"Location":"https://www.docs.example/article"}}}),
+        json!({"sessionId":"other-session","method":"Network.responseReceivedExtraInfo","params":{"requestId":"1","statusCode":302,"headers":{"Location":"https://unrelated.example/"}}}),
+    ]
+}
+
+#[test]
+fn google_destinations_are_resolved_before_caching() {
+    let dir = TempDir::new().unwrap();
+    let browser = Browser::start(true);
+    cli(dir.path())
+        .args(["connect", &browser.endpoint])
+        .assert()
+        .success();
+    for cached in [false, true] {
+        browser.calls.lock().unwrap().clear();
+        let output = cli(dir.path())
+            .args(["search", "redirect-fixture", "--limit", "3", "--json"])
+            .output()
+            .unwrap();
+        let response = stdout_json(&output);
+        let results = &response["search"]["results"];
+        assert_eq!(
+            results[0],
+            json!({"rank":1,"title":"Wrapped","url":"https://www.docs.example/article","domain":"docs.example"})
+        );
+        assert_eq!(results[1]["url"], "https://direct.example/");
+        assert_eq!(results[2]["url"], "https://www.google.com/url?q=unresolved");
+        let calls = browser.calls.lock().unwrap();
+        for method in ["Network.enable", "Network.disable"] {
+            assert_eq!(
+                calls.iter().filter(|call| call["method"] == method).count(),
+                usize::from(!cached)
+            );
+        }
+    }
 }
 
 fn seed_search_cache(dir: &Path, scope: &str) {

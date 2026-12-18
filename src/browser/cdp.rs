@@ -533,6 +533,23 @@ impl CdpClient {
         .await
     }
 
+    /// Manual fetch hides Location from page JavaScript. Collect the corresponding
+    /// CDP events for this target only, including those queued during evaluation.
+    pub(crate) async fn google_redirect_events(&mut self, urls: &[String]) -> Vec<Value> {
+        if self.send_page("Network.enable", json!({})).await.is_err() {
+            return Vec::new();
+        }
+        self.drain_events_for(Duration::ZERO).await;
+        let script = super::scripts::google_redirects(urls);
+        let _ = self.evaluate(&script, true).await;
+        let events = self.drain_events_for(Duration::from_millis(150)).await;
+        let _ = self.send_page("Network.disable", json!({})).await;
+        events
+            .into_iter()
+            .filter(|event| event["sessionId"].as_str() == self.session_id.as_deref())
+            .collect()
+    }
+
     pub async fn enable_recording(&mut self) -> Result<()> {
         self.send_page("Network.enable", json!({})).await?;
         self.send_page("Log.enable", json!({})).await?;

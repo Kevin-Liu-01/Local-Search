@@ -246,6 +246,13 @@ return { url: location.href, title: document.title, results, blocked };
 })()"#
 }
 
+pub(super) fn google_redirects(urls: &[String]) -> String {
+    format!(
+        r#"Promise.all({}.map((u) => fetch(u, {{ redirect: 'manual', credentials: 'include' }}).then(() => true, () => false)))"#,
+        serde_json::json!(urls)
+    )
+}
+
 pub fn map_links() -> &'static str {
     r#"(() => {
 const clean = (s) => (s || '').trim().replace(/\s+/g, ' ');

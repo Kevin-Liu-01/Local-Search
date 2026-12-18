@@ -264,6 +264,12 @@ Search returns the same `rank`, `title`, `url`, `domain` and `snippet` fields
 for every engine. It adds engine and page metadata and a `blocked` flag that
 marks a verification page.
 
+On fresh Google searches, local-search asks the results tab to resolve Google
+`/goto` and `/url` links before caching. This can send extra requests to Google
+with the browser's cookies. It reads the redirect header without following it.
+When available, the destination replaces `url` and `domain`. Unresolved links
+stay as returned by Google. Use `--with-content` to open the result pages.
+
 ### Search options
 
 | Option | Default | Effect |
