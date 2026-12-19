@@ -93,6 +93,8 @@ impl Browser {
                         }
                         let result = match method {
                             "Browser.getVersion" => json!({"product":"Chrome/144.fixture"}),
+                            "Page.navigate" if call["params"]["url"] == "https://failed.test/" => json!({"errorText":"navigation failed"}),
+                            "Runtime.evaluate" if call["params"]["expression"].as_str().is_some_and(|s| s.contains("document.readyState === 'interactive'")) => json!({"result":{"value":true}}),
                             "Target.getTargets" => {
                                 let mut targets = vec![json!({"targetId":"personal-tab","type":"page","title":"Fixture","url":"https://example.com/"})];
                                 if has_agent_tab { targets.push(json!({"targetId":"agent-tab","type":"page","title":"Agent","url":"about:blank"})); }
@@ -1002,6 +1004,11 @@ fn blocked_sites_are_never_read_or_opened() {
         .failure()
         .stderr(predicate::str::contains("site_blocked"))
         .stderr(predicate::str::contains("example.com"));
+    cli(dir.path())
+        .args(["read", "https://example.com/private", "--new-tab"])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("site_blocked"));
     // Opening a blocked site fails before the browser is asked to navigate.
     cli(dir.path())
         .args(["open", "https://www.example.com/private?id=7"])
@@ -1154,4 +1161,90 @@ fn profiles_are_created_listed_and_removed_without_starting_chrome() {
         .stderr(predicate::str::contains("profile_not_found"));
     // Creating a profile never launches Chrome or changes the browser choice.
     assert!(!dir.path().join("config.json").exists());
+}
+
+#[test]
+fn read_returns_only_live_target_ids_and_preserves_selection() {
+    let dir = TempDir::new().unwrap();
+    let browser = Browser::start(true);
+    cli(dir.path())
+        .args(["connect", &browser.endpoint, "--target", "personal-tab"])
+        .assert()
+        .success();
+    let previous = saved(dir.path());
+    for (flags, expected) in [
+        (&[][..], Some("personal-tab")),
+        (&["--new-tab"][..], None),
+        (&["--new-tab", "--keep-tab"][..], Some("agent-tab")),
+    ] {
+        browser.calls.lock().unwrap().clear();
+        let output = cli(dir.path())
+            .args(["read", "https://example.org/", "--format", "json"])
+            .args(flags)
+            .output()
+            .unwrap();
+        let result = stdout_json(&output);
+        assert_eq!(result["page"]["fixture"], true);
+        assert_eq!(
+            result.get("targetId"),
+            expected.map(|id| json!(id)).as_ref()
+        );
+        assert_eq!(saved(dir.path()), previous);
+        let calls = browser.calls.lock().unwrap();
+        let created = calls.iter().find(|c| c["method"] == "Target.createTarget");
+        assert_eq!(created.is_some(), !flags.is_empty());
+        if let Some(tab) = created {
+            assert_eq!(tab["params"]["background"], true);
+            assert!(
+                !calls
+                    .iter()
+                    .any(|c| c["params"]["targetId"] == "personal-tab")
+            );
+        }
+        let closed = calls.iter().find(|c| c["method"] == "Target.closeTarget");
+        assert_eq!(closed.is_some(), expected.is_none());
+        if let Some(tab) = closed {
+            assert_eq!(tab["params"]["targetId"], "agent-tab");
+        }
+    }
+    cli(dir.path())
+        .args(["policy", "tabs", "own"])
+        .assert()
+        .success();
+    cli(dir.path())
+        .args(["read", "--target", "agent-tab", "--format", "json"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains(r#""targetId":"agent-tab""#));
+}
+
+#[test]
+fn failed_read_closes_even_a_requested_keep_tab() {
+    let dir = TempDir::new().unwrap();
+    let browser = Browser::start(true);
+    cli(dir.path())
+        .args([
+            "--cdp",
+            &browser.endpoint,
+            "read",
+            "https://failed.test/",
+            "--new-tab",
+            "--keep-tab",
+        ])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("navigation failed"));
+    let calls = browser.calls.lock().unwrap();
+    assert_eq!(
+        calls
+            .iter()
+            .filter(|c| c["method"] == "Target.createTarget")
+            .count(),
+        1
+    );
+    assert!(
+        calls
+            .iter()
+            .any(|c| c["method"] == "Target.closeTarget" && c["params"]["targetId"] == "agent-tab")
+    );
 }

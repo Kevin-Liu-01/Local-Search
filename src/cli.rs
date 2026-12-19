@@ -256,6 +256,13 @@ pub struct ReadArgs {
     pub url: Option<String>,
     #[arg(long, value_enum, default_value_t = ReadFormat::Markdown)]
     pub format: ReadFormat,
+    /// Read in a new background tab, closed afterwards, so concurrent agents
+    /// never share or disturb a tab.
+    #[arg(long, requires = "url")]
+    pub new_tab: bool,
+    /// With --new-tab, leave the tab open; its targetId is in the JSON output.
+    #[arg(long, requires = "new_tab")]
+    pub keep_tab: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]

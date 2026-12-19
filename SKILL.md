@@ -366,6 +366,20 @@ lsearch read https://example.com --format text
 lsearch read --format json
 ```
 
+By default, a URL navigates the selected tab. Use `--new-tab` with a URL to
+read in a separate background tab without changing the selected page. The tab
+closes after extraction. Add `--keep-tab` to leave it open on success.
+
+```bash
+lsearch read https://example.com --new-tab --format json
+lsearch read https://example.com --new-tab --keep-tab --format json
+lsearch snapshot --target TARGET_ID
+lsearch tabs close TARGET_ID
+```
+
+JSON includes `targetId` when the tab stays open, including ordinary reads.
+Use that ID for follow-up commands. The new tab shares the profile's cookies.
+
 ### Map a site
 
 `map` follows same-origin links breadth-first in the local browser:
