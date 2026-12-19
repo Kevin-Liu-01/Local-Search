@@ -24,6 +24,7 @@ use crate::{
     ui::{self, Spinner},
 };
 
+mod google;
 mod search;
 use search::search_command;
 

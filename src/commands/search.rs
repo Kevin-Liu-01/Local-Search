@@ -100,6 +100,9 @@ async fn search_in_tab(
         .wait_for_js(&scripts::search_ready(&args.query, requested_results))
         .await?;
     let mut value = client.evaluate(scripts::search_results(), true).await?;
+    if args.engine == SearchEngine::Google && value["blocked"] == false {
+        super::google::unwrap_google_redirects(client, &boundary.policy, &mut value).await;
+    }
     save_search_cache(args, &value, &client.cache_scope).await;
     prepare_search_results(&mut value, args);
     if args.with_content {

@@ -106,6 +106,10 @@ shell commands. Give your agent the [agent reference](https://github.com/Kevin-L
 Piped search output and `--json` use stable JSON. Progress stays on stderr.
 Failures have a nonzero exit status and a structured error code.
 
+For Google results wrapped in redirect links, local-search tries to return
+the destination URL and domain. This can send additional requests to Google
+in the selected browser. Unresolved links keep their original URL.
+
 ## Benchmarks
 
 ![July 21, 2026 median latency: local-search 148.7 ms, Exa 501.9 ms, Brave Search 322.0 ms, Tavily 1184.4 ms, Firecrawl 1520.8 ms. Local median mixes cold searches and cache hits. Cold median 384.5 ms, cached median 6.5 ms.](https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-09/benchmark-july-speed.png?v=2026-09-30)
