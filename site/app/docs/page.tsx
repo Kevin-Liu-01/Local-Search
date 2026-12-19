@@ -116,6 +116,7 @@ export default function Docs() {
           <SearchDiagram />
           <DocsCode label="Run a search">{'lsearch "rust browser automation" --engine duckduckgo --limit 3 --json'}</DocsCode>
           <More title="Search options">
+            <p>Use <code>search --new-tab</code> to keep the selected tab untouched. The search tab closes when the command finishes.</p>
             <p>Set <code>--engine</code> to <code>google</code>, <code>bing</code>, <code>brave</code> or <code>duckduckgo</code>. Add page text with a size limit:</p>
             <DocsCode label="Include page text">{'lsearch "site:docs.rs tokio Runtime" --engine google --limit 3 --with-content --content-chars 1200 --json'}</DocsCode>
             <p>Use <code>--no-cache</code> for a fresh search. Cache hits still need a live browser. If <code>blocked</code> is true, report the site’s check. Do not bypass it.</p>

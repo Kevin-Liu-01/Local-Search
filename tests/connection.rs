@@ -29,9 +29,13 @@ struct Browser {
 }
 
 impl Browser {
+    fn start(approve: bool) -> Self {
+        Self::with_failure(approve, "")
+    }
+
     // The handshake callback's response type is prescribed by tungstenite.
     #[allow(clippy::result_large_err)]
-    fn start(approve: bool) -> Self {
+    fn with_failure(approve: bool, failure: &'static str) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = listener.local_addr().unwrap().port();
         listener.set_nonblocking(true).unwrap();
@@ -73,7 +77,21 @@ impl Browser {
                             let late = json!({"id":previous["id"],"result":result});
                             if socket.send(Message::Text(late.to_string().into())).await.is_err() { break; }
                         }
-                        let result = match call["method"].as_str().unwrap() {
+                        let method = call["method"].as_str().unwrap();
+                        let expression = call["params"]["expression"].as_str().unwrap_or_default();
+                        let waiting = expression.starts_with("new Promise");
+                        let fail = match failure {
+                            "attach" => method == "Target.attachToTarget" && call["params"]["targetId"] == "agent-tab",
+                            "ready" => waiting,
+                            "evaluate" => method == "Runtime.evaluate" && !waiting,
+                            _ => false,
+                        };
+                        if fail {
+                            let error = json!({"id":call["id"],"error":{"message":failure}});
+                            if socket.send(Message::Text(error.to_string().into())).await.is_err() { break; }
+                            continue;
+                        }
+                        let result = match method {
                             "Browser.getVersion" => json!({"product":"Chrome/144.fixture"}),
                             "Target.getTargets" => {
                                 let mut targets = vec![json!({"targetId":"personal-tab","type":"page","title":"Fixture","url":"https://example.com/"})];
@@ -87,6 +105,7 @@ impl Browser {
                                 let url = if id == "personal-tab" { "https://example.com/" } else { "about:blank" };
                                 json!({"targetInfo":{"targetId":id,"type":"page","title":"","url":url}})
                             }
+                            "Runtime.evaluate" if waiting => json!({"result":{"value":true}}),
                             "Runtime.evaluate" => json!({"result":{"value":{"fixture":true}}}),
                             _ => json!({}),
                         };
@@ -134,6 +153,49 @@ fn cli(config: &Path) -> Command {
 
 fn saved(config: &Path) -> Value {
     serde_json::from_slice(&std::fs::read(config.join("config.json")).unwrap()).unwrap()
+}
+
+#[test]
+fn temporary_targets_close_on_success_and_failure() {
+    for args in [
+        &["request", "https://example.org/api"][..],
+        &["search", "fixture", "--new-tab", "--no-cache"],
+    ] {
+        for failure in ["", "attach", "ready", "evaluate"] {
+            let dir = TempDir::new().unwrap();
+            let browser = Browser::with_failure(true, failure);
+            let mut cmd = cli(dir.path());
+            cmd.args(["--cdp", &browser.endpoint]);
+            if !failure.is_empty() {
+                cmd.args(["--target", "personal-tab"]);
+            }
+            let result = cmd.args(args).assert();
+            if failure.is_empty() {
+                result
+                    .success()
+                    .stdout(predicate::str::contains("\"ok\":true"));
+            } else {
+                result
+                    .failure()
+                    .stdout("")
+                    .stderr(predicate::str::contains(failure));
+            }
+            let calls = browser.calls.lock().unwrap();
+            assert_eq!(
+                calls
+                    .iter()
+                    .filter(|c| c["method"] == "Target.createTarget")
+                    .count(),
+                1
+            );
+            let closed: Vec<_> = calls
+                .iter()
+                .filter(|c| c["method"] == "Target.closeTarget")
+                .map(|c| &c["params"]["targetId"])
+                .collect();
+            assert_eq!(closed, [&json!("agent-tab")], "{args:?} {failure}");
+        }
+    }
 }
 
 #[test]

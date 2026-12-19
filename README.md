@@ -80,6 +80,7 @@ lsearch snapshot --limit 40
 | Task | Command |
 | --- | --- |
 | Search with ranked titles, URLs and snippets | `lsearch "query" --engine bing --json` |
+| Search in a temporary tab that closes after the search | `lsearch search "query" --new-tab` |
 | Read a page | `lsearch read URL --format json` |
 | Extract repeated fields | `lsearch extract SELECTOR --field name=SOURCE` |
 | Map links on a site | `lsearch map URL --depth 1 --limit 20` |

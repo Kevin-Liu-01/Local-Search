@@ -803,6 +803,16 @@ async fn attach_client(
     let _selection = config::selection_lock()?;
     let mut saved = verify_selection(cli, &endpoint).await?;
     let boundary = Boundary::for_endpoint(cli, &saved, &endpoint.websocket_url)?;
+    // These commands supply their own target. Avoid creating a second, unused
+    // blank tab on fresh connections and transient --cdp calls.
+    if cli.target.is_none()
+        && matches!(
+            &cli.command,
+            Some(Command::Request(_) | Command::Search(SearchArgs { new_tab: true, .. }))
+        )
+    {
+        return Ok((client, boundary));
+    }
     let ledger = profiles::tabs_for(&endpoint.websocket_url)?;
     let stored = if cli.cdp.is_none()
         && saved.endpoint.as_deref() == Some(endpoint.websocket_url.as_str())
@@ -1226,20 +1236,26 @@ async fn request(
     let temp_target = client
         .create_target(&url.origin().unicode_serialization())
         .await?;
-    client.attach(&temp_target.target_id).await?;
-    client.wait_ready().await?;
-    let value = client
-        .evaluate(
-            &scripts::browser_fetch(
-                &args.url,
-                &args.method,
-                &json!(headers),
-                args.body.as_deref(),
-            ),
-            true,
-        )
-        .await?;
-    client.close_target(&temp_target.target_id).await?;
+    let value = async {
+        client.attach(&temp_target.target_id).await?;
+        client.wait_ready().await?;
+        client
+            .evaluate(
+                &scripts::browser_fetch(
+                    &args.url,
+                    &args.method,
+                    &json!(headers),
+                    args.body.as_deref(),
+                ),
+                true,
+            )
+            .await
+    }
+    .await;
+    // Close the temporary tab on failure too, or every failed request leaks one.
+    let closed = client.close_target(&temp_target.target_id).await;
+    let value = value?;
+    closed?;
     // fetch follows redirects; never return a body that came from a blocked site.
     if let Some(final_url) = value.get("url").and_then(Value::as_str) {
         boundary.policy.check_url(final_url)?;

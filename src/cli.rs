@@ -210,7 +210,7 @@ pub struct SearchArgs {
     /// Maximum characters of page content per result.
     #[arg(long, default_value_t = 2_000)]
     pub content_chars: usize,
-    /// Use a new tab and leave the current tab untouched.
+    /// Search in a temporary background tab and close it after the search.
     #[arg(long)]
     pub new_tab: bool,
     /// Output format. Auto prints a colored list in a terminal and JSON in a pipe.
