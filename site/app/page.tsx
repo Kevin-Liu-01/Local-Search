@@ -195,33 +195,8 @@ function HeroIsometricArtwork() {
         </g>
 
         <HeroAgentSwitch>
-          <polygon className="hero-iso-agent__left" points="84,357 179,412 179,484 84,429" />
-          <polygon className="hero-iso-agent__front" points="179,412 306,339 306,411 179,484" />
-          <polygon className="hero-iso-agent__top" points="84,357 211,284 306,339 179,412" />
-          <path className="hero-iso-agent__groove" d="m113 357 98-56 66 38-98 56z" />
-          <g className="hero-iso-agent__lights" transform="translate(-10 -6)" aria-hidden="true">
-            <g className="hero-iso-agent__light hero-iso-agent__light--active">
-              <ellipse className="hero-iso-agent__light-side" cx="247" cy="332.4" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-top" cx="247" cy="330.8" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-glint" cx="245.2" cy="329.8" rx="1.25" ry=".65" />
-            </g>
-            <g className="hero-iso-agent__light">
-              <ellipse className="hero-iso-agent__light-side" cx="260" cy="339.9" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-top" cx="260" cy="338.3" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-glint" cx="258.2" cy="337.3" rx="1.25" ry=".65" />
-            </g>
-            <g className="hero-iso-agent__light hero-iso-agent__light--dim">
-              <ellipse className="hero-iso-agent__light-side" cx="273" cy="347.4" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-top" cx="273" cy="345.8" rx="5.2" ry="3" />
-              <ellipse className="hero-iso-agent__light-glint" cx="271.2" cy="344.8" rx="1.25" ry=".65" />
-            </g>
-          </g>
-          <g className="hero-iso-tape">
-            <polygon points="190,420 288,363 288,398 190,455" />
-            <LocalSearchLogo preserveAspectRatio="none" x="0" y="0" width="72" height="20" transform="matrix(.866 -.5 0 1 207 424)" />
-          </g>
-          {/* Draw vents in the front face's local plane so each stays inside its edge. */}
-          <path className="hero-iso-agent__vents" d="M30 58H83 M30 62H83 M30 66H83" transform="matrix(1 -.574803 0 1 179 412)" />
+          <image className="hero-iso-agent__box" href="/hero/box.webp" x="76" y="276" width="240" height="220" />
+          <path className="hero-iso-agent__groove" d="M111.9 356.8 210.6 299.8 278.2 338.8 179.4 395.8z" />
         </HeroAgentSwitch>
 
         <g className="hero-iso-ports">
