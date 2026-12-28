@@ -77,11 +77,7 @@
 :root[data-theme="dark"] .hero-iso-engine__side-left { fill: #28342c; }
 :root[data-theme="dark"] .hero-iso-engine__side-center { fill: #222d26; }
 :root[data-theme="dark"] .hero-iso-engine__side-right { fill: #1c261f; }
-:root[data-theme="dark"] .hero-iso-agent__top { fill: #39423b; stroke: #657269; }
-:root[data-theme="dark"] .hero-iso-agent__left { fill: #252e27; stroke: #566259; }
-:root[data-theme="dark"] .hero-iso-agent__front { fill: #1b231e; stroke: #566259; }
-:root[data-theme="dark"] .hero-iso-tape polygon { fill: #c9f1ef; }
-:root[data-theme="dark"] .hero-iso-tape { color: #151515; }
+:root[data-theme="dark"] .hero-iso-agent__box { filter: drop-shadow(0 0 .6px #8aa096); }
 
 /* The signed-in and separate-profile illustrations share the page palette. */
 :root[data-theme="dark"] .connection-option,

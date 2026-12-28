@@ -11,8 +11,6 @@ export const card = { width: 1200, height: 630, margin: 64 };
 const page = "#f5f5f2";
 const ink = "#151515";
 const accent = "#168b90";
-const accentSoft = "#c9f1ef";
-const accentDeep = "#0d6f74";
 
 function dataUri(relativePath: string, mimeType: string) {
   const encoded = readFileSync(path.join(process.cwd(), "public", relativePath)).toString("base64");
@@ -24,9 +22,6 @@ export function brandAsset(name: string) {
     ? dataUri(`brand/${name}`, "image/png")
     : dataUri(`brand/${name}`, "image/svg+xml");
 }
-
-const LOGO_PATH =
-  "M4 1h54l-2 7 7 5-4 9 4 7-7 14H5l2-7-6-5 4-9-4-7L4 1Zm7 33h6l11-24h-6L11 34Zm19-24h6v19h4v5H30V10Zm13 0h14v6h-8v3h8v15H43v-6h8v-3h-8V10Z";
 
 // Inner-to-outer routing, as in the hero: the top box port feeds the lowest engine.
 const connections = [
@@ -63,16 +58,6 @@ function engineTile(engine: (typeof engines)[number], index: number) {
     <polygon points="${shift("549,84 466,132 466,144 549,96", dy)}" fill="${engine.sides[2]}" ${sideStroke} stroke-opacity=".26"/>
     <polygon points="${shift("434,18 466,18 549,66 549,84 466,132 434,132 351,84 351,66", dy)}" fill="${engine.top}" fill-opacity="${engine.topOpacity}" stroke="${ink}" stroke-opacity=".34" stroke-width="1"/>
     <image href="${brandAsset(engine.mark)}" width="${engine.size}" height="${engine.size}" opacity=".94" transform="matrix(.866 .5 -.866 .5 450 ${engine.markY})"/>`;
-}
-
-function agentLight(cx: number, cy: number, state: "active" | "idle" | "dim") {
-  const side = state === "active" ? accentDeep : "#454642";
-  const top = state === "active" ? accent : state === "dim" ? "#777873" : "#9a9b96";
-  const rim = state === "active" ? 0.38 : 0.22;
-  return `
-      <ellipse cx="${cx}" cy="${cy + 1.6}" rx="5.2" ry="3" fill="${side}"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="5.2" ry="3" fill="${top}" stroke="#ffffff" stroke-opacity="${rim}" stroke-width=".65"/>
-      <ellipse cx="${cx - 1.8}" cy="${cy - 1}" rx="1.25" ry=".65" fill="#ffffff" fill-opacity=".46"/>`;
 }
 
 function isometricScene() {
@@ -114,20 +99,7 @@ function isometricScene() {
     </g>
     ${[...engines].reverse().map((engine) => engineTile(engine, engines.indexOf(engine))).join("")}
     <g>
-      <polygon points="84,357 179,412 179,484 84,429" fill="#242422" stroke="#111111" stroke-width="1"/>
-      <polygon points="179,412 306,339 306,411 179,484" fill="#171716" stroke="#0c0c0c" stroke-width="1"/>
-      <polygon points="84,357 211,284 306,339 179,412" fill="#343432" stroke="#111111" stroke-width="1"/>
-      <path d="m113 357 98-56 66 38-98 56z" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="1"/>
-      <g transform="translate(-10 -6)">
-        ${agentLight(247, 330.8, "active")}
-        ${agentLight(260, 338.3, "idle")}
-        ${agentLight(273, 345.8, "dim")}
-      </g>
-      <polygon points="190,420 288,363 288,398 190,455" fill="${accentSoft}" stroke="${accent}" stroke-opacity=".34" stroke-width="1"/>
-      <g transform="matrix(.866 -.5 0 1 207 424) scale(1.125 .4545)">
-        <path d="${LOGO_PATH}" fill="${ink}" fill-rule="evenodd"/>
-      </g>
-      <path d="M30 58H83 M30 62H83 M30 66H83" transform="matrix(1 -.574803 0 1 179 412)" fill="none" stroke="#ffffff" stroke-opacity=".17" stroke-width="1"/>
+      <image href="${dataUri("hero/box.png", "image/png")}" x="76" y="276" width="240" height="220"/>
       <image href="${brandAsset("claude.svg")}" width="64" height="64" transform="matrix(.866 .5 -.866 .5 190 319)"/>
     </g>
     <g>

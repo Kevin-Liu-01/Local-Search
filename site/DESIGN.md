@@ -221,8 +221,12 @@ The hero is one integrated composition inside the rails:
   bottom: Google, Bing, Brave, DuckDuckGo.
 - Logos are large, centered, brand-correct, and placed on lightly differentiated
   slabs. The plates should read as a coherent stack, not four unrelated cards.
-- A dark local-search browser box with a flat `/ls` label sits below and to the
-  left. The label has enough side padding to remain legible at small sizes.
+- The Local Search box sits below and to the left. It is the glossy black device
+  from the portfolio's Local Search card: a lit `/LS` screen, a 0.73s readout with
+  three results, four engine lamps and teal vents. `public/hero/box.webp` is a
+  render of `scripts/hero-box/scene.js`. Edit that model and run
+  `scripts/hero-box/render.mjs`; do not redraw the box in SVG. The social card
+  uses the same picture.
 - The box's top-face mark starts with Claude Code. Clicking or tapping the box
   cycles through Claude Code, Codex, Cursor, and OpenClaw. Keep each mark on the
   same isometric plane, inside the perimeter groove and clear of the lights.
