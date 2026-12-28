@@ -13,7 +13,8 @@ typed errors, browser control, and output rendering.
 - `src/bin/lsearch.rs` parses Clap arguments and turns typed errors into stable
   stderr JSON.
 - `lib.rs` exposes the async `run` entry point.
-- `cli.rs` is declarative command/argument structure.
+- `cli.rs` is declarative command/argument structure. `Cli::parse_or_search`
+  reads anything that does not start with a command as `search`.
 - `commands/mod.rs` is orchestration: attach browser, execute command, print
   result.
 - `commands/search.rs` owns search, browser-scoped caching, output, and content

@@ -116,9 +116,9 @@ export default function Docs() {
         <Section id="search">
           <p>Choose a search engine and get results in the same JSON format.</p>
           <SearchDiagram />
-          <DocsCode label="Run a search">{'lsearch "rust browser automation" --engine duckduckgo --limit 3 --json'}</DocsCode>
+          <DocsCode label="Run a search">{'lsearch "rust browser automation"'}</DocsCode>
           <More title="Search options">
-            <p>Use <code>search --new-tab</code> to keep the selected tab untouched. The search tab closes when the command finishes.</p>
+            <p>Use <code>--new-tab</code> to keep the selected tab untouched. The search tab closes when the command finishes.</p>
             <p>Set <code>--engine</code> to <code>google</code>, <code>bing</code>, <code>brave</code> or <code>duckduckgo</code>. Add page text with a size limit:</p>
             <DocsCode label="Include page text">{'lsearch "site:docs.rs tokio Runtime" --engine google --limit 3 --with-content --content-chars 1200 --json'}</DocsCode>
             <p>For wrapped links, a fresh Google search can make extra requests to Google to identify the destination URL and domain.</p>

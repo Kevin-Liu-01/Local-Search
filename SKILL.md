@@ -247,17 +247,18 @@ isolated automation session.
 
 ## Search the web
 
-Use the shorthand for an ordinary Google search and the explicit form in
-reusable agent prompts. The search engine and the browser backend are separate
-choices:
+Put your words after `lsearch`. Anything that does not start with a command name
+is a search, and quotes are optional. To search for a word that is also a
+command, such as `read`, write `lsearch search read`. The search engine and the
+browser backend are separate choices:
 
 ```bash
 lsearch "rust browser automation"
-lsearch search "rust browser automation" --limit 5 --json
-lsearch search "query" --engine google --json
-lsearch search "query" --engine bing --json
-lsearch search "query" --engine brave --json
-lsearch search "query" --engine duckduckgo --json
+lsearch "rust browser automation" --limit 5 --json
+lsearch "query" --engine google --json
+lsearch "query" --engine bing --json
+lsearch "query" --engine brave --json
+lsearch "query" --engine duckduckgo --json
 ```
 
 Search returns the same `rank`, `title`, `url`, `domain` and `snippet` fields
@@ -305,8 +306,8 @@ Use `--no-cache` when recency matters. `--with-content` reads result pages in
 temporary background tabs that close on their own:
 
 ```bash
-lsearch search "latest Rust release" --no-cache --json
-lsearch search "Tokio runtime guide" \
+lsearch "latest Rust release" --no-cache --json
+lsearch "Tokio runtime guide" \
   --limit 3 --with-content --content-chars 1200 --json
 ```
 
@@ -327,7 +328,7 @@ Progress and spinners go to stderr. Structured results go to stdout, so piping
 stays safe:
 
 ```bash
-lsearch search "query" | jq '.search.results[] | {rank, title, url}'
+lsearch "query" | jq '.search.results[] | {rank, title, url}'
 ```
 
 Most structured commands return an envelope that starts with `{"ok":true}`.

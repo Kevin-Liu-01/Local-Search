@@ -1,11 +1,10 @@
 use std::process::ExitCode;
 
-use clap::Parser;
 use local_search::{cli::Cli, output::render_error};
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = Cli::parse_or_search(std::env::args_os());
     let pretty = cli.pretty;
 
     match local_search::run(cli).await {

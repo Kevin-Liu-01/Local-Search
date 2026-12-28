@@ -84,9 +84,9 @@ On `site_blocked` or `tab_not_allowed`, stop and tell the user. Do not reach the
 ## Search examples
 
 ```sh
-lsearch "open source browser automation rust" --limit 3 --json
-lsearch search "site:docs.rs tokio Runtime" --limit 5 --json
-lsearch search "browser search for agents" --with-content --limit 3 --content-chars 1200 --json
+lsearch "open source browser automation rust" --json
+lsearch "site:docs.rs tokio Runtime" --limit 5 --json
+lsearch "browser search for agents" --with-content --limit 3 --content-chars 1200 --json
 ```
 
 ## Search engines

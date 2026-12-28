@@ -64,8 +64,11 @@ lsearch disconnect
 ## Use it
 
 ```sh
-# Search Google, Bing, Brave or DuckDuckGo
-lsearch "rust async cancellation" --engine google --limit 3 --json
+# Search the web
+lsearch rust async cancellation
+
+# Pick the engine and how many results you get
+lsearch "rust async cancellation" --engine duckduckgo --limit 3
 
 # Read a page as text or structured data
 lsearch read https://docs.rs/tokio/latest/tokio/ --format markdown
@@ -79,8 +82,8 @@ lsearch snapshot --limit 40
 
 | Task | Command |
 | --- | --- |
-| Search with ranked titles, URLs and snippets | `lsearch "query" --engine bing --json` |
-| Search in a temporary tab that closes after the search | `lsearch search "query" --new-tab` |
+| Search with ranked titles, URLs and snippets | `lsearch "query"` |
+| Search in a temporary tab that closes after the search | `lsearch "query" --new-tab` |
 | Read a page | `lsearch read URL --format json` |
 | Read in a temporary tab | `lsearch read URL --new-tab --format json` |
 | Keep a new tab and return its `targetId` | `lsearch read URL --new-tab --keep-tab --format json` |

@@ -71,3 +71,23 @@ fn read_tab_flags_require_a_url_and_keep_requires_a_new_tab() {
         .stdout(predicate::str::contains("--new-tab"))
         .stdout(predicate::str::contains("--keep-tab"));
 }
+
+#[test]
+fn a_bare_query_with_options_reaches_the_browser_like_search_does() {
+    for args in [
+        &["ferries"][..],
+        &["last", "ferry", "--limit", "3"],
+        &["last ferry", "--engine", "bing", "--json"],
+        &["search", "last ferry", "--engine", "bing", "--json"],
+    ] {
+        let config = tempfile::tempdir().unwrap();
+        Command::cargo_bin("lsearch")
+            .unwrap()
+            .env("LOCAL_SEARCH_CONFIG_DIR", config.path())
+            .args(["--cdp", "ws://127.0.0.1:1/devtools/browser/missing"])
+            .args(args)
+            .assert()
+            .code(1)
+            .stderr(predicate::str::contains("\"ok\":false"));
+    }
+}
