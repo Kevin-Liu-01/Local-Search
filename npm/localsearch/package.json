@@ -1,8 +1,8 @@
 {
   "name": "@kevinliu01/localsearch",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "config": {
-    "nativeVersion": "0.3.0"
+    "nativeVersion": "0.4.0"
   },
   "description": "A local browser API for agents: search the web, read pages and use signed-in sites through Chrome",
   "keywords": [

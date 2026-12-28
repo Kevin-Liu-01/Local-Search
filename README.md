@@ -23,9 +23,9 @@ Or install with npm, which needs Node.js 18+ and Rust with Cargo:
 npm install -g @kevinliu01/localsearch
 ```
 
-The current release is **0.3.0** on Cargo and npm. Its arm64 macOS binary is
-1,355,744 bytes, or 1.36 MB. The
-[0.3.0 release notes](https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.3.0.md)
+The current release is **0.4.0** on Cargo and npm. Its arm64 macOS binary is
+1,355,968 bytes, or 1.36 MB. The
+[0.4.0 release notes](https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.4.0.md)
 record how it was built and measured.
 
 Both install the same Rust CLI, and it needs Chrome or Chromium.

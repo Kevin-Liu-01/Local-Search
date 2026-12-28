@@ -18,7 +18,7 @@ network tunnel.
 For a walkthrough with screenshots, see
 [the illustrated agent guide](docs/agent-guide.md). Keeping everyday Chrome
 connected between commands needs local-search 0.2.0 or newer on macOS or
-Linux. The npm bridge 0.3.0 installs native release 0.3.0. Check
+Linux. The npm bridge 0.4.0 installs native release 0.4.0. Check
 `lsearch --version` before setup. A saved everyday-Chrome choice from an older
 version needs one explicit reconnect after upgrading.
 

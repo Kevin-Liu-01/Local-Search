@@ -32,7 +32,7 @@ Latest source:
 cargo install --git https://github.com/Kevin-Liu-01/Local-Search
 ```
 
-The current release is 0.3.0 on Cargo and npm. The npm bridge 0.3.0 installs native crate 0.3.0, and it needs Node.js 18+ and Rust with Cargo. Both install the same Rust CLI, which needs Chrome or Chromium.
+The current release is 0.4.0 on Cargo and npm. The npm bridge 0.4.0 installs native crate 0.4.0, and it needs Node.js 18+ and Rust with Cargo. Both install the same Rust CLI, which needs Chrome or Chromium.
 
 ## Recommended setup
 
@@ -172,7 +172,7 @@ The local median mixes cold searches and cache hits. The cold median is 384.5 ms
 
 ## Native size and startup
 
-Version 0.3.0 was measured on October 14, 2026, with Rust 1.98.1 on arm64 macOS. The `lsearch` executable is 1,355,744 bytes, or 1.36 MB. The published compressed crate is 99,678 bytes, or 97.3 KiB. Startup and search speed have not been measured again for 0.3.0. Release evidence: https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.3.0.md
+Version 0.4.0 was measured on December 28, 2026, with Rust 1.98.1 on arm64 macOS. The `lsearch` executable is 1,355,968 bytes, or 1.36 MB. The compressed crate is 103.7 KiB. Startup and search speed have not been measured again for 0.4.0. Release evidence: https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.4.0.md
 
 An earlier release audit was recorded on July 27, 2026, with Rust 1.97.1 on arm64 macOS, target `aarch64-apple-darwin`.
 
@@ -191,8 +191,8 @@ local-search has no hosted service. It controls the browser the user chose and r
 
 - Name: local-search
 - Command: lsearch
-- Cargo package version: 0.3.0
-- npm package version: 0.3.0
+- Cargo package version: 0.4.0
+- npm package version: 0.4.0
 - Programming language: Rust
 - License: MIT
 - Author: Kevin Liu
@@ -229,7 +229,7 @@ Your browser sends cookies to the sites you visit. local-search has no hosted se
 
 ### How small and fast is it?
 
-The 0.3.0 binary is 1.36 MB on arm64 macOS, measured on October 14, 2026. A July build started in 4.61 ms, the median of 200 warm launches. Startup has not been measured again for 0.3.0. Results vary by build and machine.
+The 0.4.0 binary is 1.36 MB on arm64 macOS, measured on December 28, 2026. A July build started in 4.61 ms, the median of 200 warm launches. Startup has not been measured again for 0.4.0. Results vary by build and machine.
 
 ### Is it free and open source?
 
