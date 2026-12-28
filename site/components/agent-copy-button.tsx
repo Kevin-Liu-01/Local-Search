@@ -17,7 +17,7 @@ npm install -g @kevinliu01/localsearch
 # After asking me, run ONE of:
 lsearch connect --existing
 lsearch connect --managed
-lsearch "<query>" --engine google --limit 5 --json
+lsearch "<query>" --json
 lsearch read "<url>" --format json
 
 Agent reference: https://localsearch.kevinliu.studio/docs-assets/skill.md

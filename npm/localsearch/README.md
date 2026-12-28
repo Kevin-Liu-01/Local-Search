@@ -9,7 +9,7 @@ approval, or through a separate profile.
 npm install -g @kevinliu01/localsearch
 lsearch connect --existing
 # Or choose a separate profile: lsearch connect --managed
-lsearch "rust browser automation" --engine google --limit 5 --json
+lsearch "rust browser automation"
 ```
 
 ## How it works

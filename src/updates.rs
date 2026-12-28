@@ -123,11 +123,10 @@ impl Cache {
 }
 
 pub(crate) fn automatic_check_allowed(cli: &Cli) -> bool {
-    let startup = match &cli.command {
-        None => cli.query.is_empty(),
-        Some(Command::Connect(_) | Command::Launch(_)) => true,
-        _ => false,
-    };
+    let startup = matches!(
+        cli.command,
+        None | Some(Command::Connect(_) | Command::Launch(_))
+    );
     startup
         && !cli.json
         && !cli.pretty

@@ -14,7 +14,7 @@ use crate::{
         BrowserKind, Cli, Command, ConnectArgs, CookiesCommand, LaunchArgs, MapArgs, OpenArgs,
         OptionalPathArgs, PathArgs, PolicyCommand, PolicyProfile, ProfileCommand,
         ProfileCreateArgs, ReadArgs, ReadFormat, RecordArgs, RequestArgs, ScreenshotArgs,
-        ScrollDirection, SearchArgs, SearchEngine, SearchFormat, TabsCommand, WaitArgs,
+        ScrollDirection, SearchArgs, TabsCommand, WaitArgs,
     },
     config::{self, Config, Connection},
     error::{Error, IoContext, Result},
@@ -30,25 +30,7 @@ use search::search_command;
 
 pub async fn run(cli: Cli) -> Result<()> {
     match &cli.command {
-        None => {
-            let query = cli.query.join(" ");
-            if query.trim().is_empty() {
-                return ui::print_welcome();
-            }
-            let args = SearchArgs {
-                query,
-                engine: SearchEngine::Google,
-                limit: 10,
-                snippet_chars: 120,
-                cache_ttl: 300,
-                no_cache: false,
-                with_content: false,
-                content_chars: 2_000,
-                new_tab: false,
-                format: SearchFormat::Auto,
-            };
-            search_command(&cli, &args).await
-        }
+        None => ui::print_welcome(),
         Some(Command::UpdateCheck) => crate::updates::print_check(cli.pretty).await,
         Some(Command::Doctor) => print_json(&discovery::doctor().await, cli.pretty),
         Some(Command::Connect(args)) => connect(&cli, args).await,

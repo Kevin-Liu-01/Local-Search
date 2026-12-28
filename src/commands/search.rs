@@ -62,7 +62,7 @@ async fn search(
     args: &SearchArgs,
     spinner: Spinner,
 ) -> Result<()> {
-    let url = search_engine_url(args.engine, &args.query);
+    let url = search_engine_url(args.engine, &args.query());
     // The engine is how search works, so only an explicit block stops it.
     boundary.policy.check_search_engine(&url)?;
     if !args.new_tab {
@@ -97,7 +97,7 @@ async fn search_in_tab(
     client.start_navigation(url).await?;
     let requested_results = args.limit.max(1);
     client
-        .wait_for_js(&scripts::search_ready(&args.query, requested_results))
+        .wait_for_js(&scripts::search_ready(&args.query(), requested_results))
         .await?;
     let mut value = client.evaluate(scripts::search_results(), true).await?;
     if args.engine == SearchEngine::Google && value["blocked"] == false {
@@ -152,7 +152,7 @@ fn prepare_search_results(value: &mut Value, args: &SearchArgs) {
 fn print_search(cli: &Cli, args: &SearchArgs, value: &Value) -> Result<()> {
     let machine_engine = format!("{:?}", args.engine).to_lowercase();
     let envelope =
-        json!({ "ok": true, "query": args.query, "engine": machine_engine, "search": value });
+        json!({ "ok": true, "query": args.query(), "engine": machine_engine, "search": value });
     let output = resolve_search_format(
         args.format,
         cli.json,
@@ -164,7 +164,7 @@ fn print_search(cli: &Cli, args: &SearchArgs, value: &Value) -> Result<()> {
         SearchFormat::Auto => unreachable!("search output format must be resolved"),
         SearchFormat::Json => print_json(&envelope, cli.pretty),
         SearchFormat::Table => {
-            ui::print_search_results(&args.query, search_engine_label(args.engine), value)
+            ui::print_search_results(&args.query(), search_engine_label(args.engine), value)
         }
     }
 }
@@ -203,7 +203,7 @@ async fn load_search_cache(args: &SearchArgs, scope: &str) -> Option<Value> {
     let record: Value = serde_json::from_slice(&tokio::fs::read(path).await.ok()?).ok()?;
     let engine = format!("{:?}", args.engine).to_lowercase();
     if record.get("scope").and_then(Value::as_str) != Some(scope)
-        || record.get("query").and_then(Value::as_str) != Some(args.query.as_str())
+        || record.get("query").and_then(Value::as_str) != Some(args.query().as_str())
         || record.get("engine").and_then(Value::as_str) != Some(engine.as_str())
     {
         return None;
@@ -236,7 +236,7 @@ async fn save_search_cache(args: &SearchArgs, search: &Value, scope: &str) {
     let record = json!({
         "scope": scope,
         "engine": format!("{:?}", args.engine).to_lowercase(),
-        "query": args.query,
+        "query": args.query(),
         "search": search,
     });
     if let Ok(bytes) = serde_json::to_vec(&record) {
@@ -257,7 +257,7 @@ fn search_cache_path(args: &SearchArgs, scope: &str) -> Result<PathBuf> {
         .chain([0])
         .chain(engine.bytes())
         .chain([0])
-        .chain(args.query.bytes())
+        .chain(args.query().bytes())
     {
         hash ^= u64::from(byte);
         hash = hash.wrapping_mul(0x0000_0100_0000_01b3);

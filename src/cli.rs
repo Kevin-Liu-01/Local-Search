@@ -1,10 +1,18 @@
-use std::path::PathBuf;
+use std::{ffi::OsString, path::PathBuf};
 
-use clap::{Args, Parser, Subcommand, ValueEnum};
+use clap::{
+    Args, CommandFactory, Parser, Subcommand, ValueEnum, builder::NonEmptyStringValueParser,
+};
 
 /// A local browser API for agents.
 #[derive(Debug, Parser)]
-#[command(name = "lsearch", version, about, long_about = None)]
+#[command(
+    name = "lsearch",
+    version,
+    about,
+    long_about = None,
+    override_usage = "lsearch [OPTIONS] <QUERY>... [SEARCH OPTIONS]\n       lsearch [OPTIONS] <COMMAND>"
+)]
 pub struct Cli {
     /// CDP port, HTTP endpoint or browser WebSocket URL.
     #[arg(long, global = true, env = "LOCAL_SEARCH_CDP")]
@@ -30,12 +38,44 @@ pub struct Cli {
     #[arg(long, global = true)]
     pub json: bool,
 
-    /// Search query to run when no command is given.
-    #[arg(value_name = "QUERY")]
-    pub query: Vec<String>,
-
     #[command(subcommand)]
     pub command: Option<Command>,
+}
+
+impl Cli {
+    /// Parses arguments, reading anything that does not start with a command as a search.
+    pub fn parse_or_search(args: impl IntoIterator<Item = OsString>) -> Self {
+        Self::parse_from(with_search_command(args.into_iter().collect()))
+    }
+}
+
+/// Puts `search` before the first argument that is neither a global option nor a command.
+fn with_search_command(mut args: Vec<OsString>) -> Vec<OsString> {
+    let mut cli = Cli::command();
+    cli.build();
+    let mut index = 1;
+    while let Some(arg) = args.get(index) {
+        let text = arg.to_string_lossy();
+        if matches!(&*text, "-h" | "--help" | "-V" | "--version")
+            || cli.find_subcommand(&*text).is_some()
+        {
+            return args;
+        }
+        let (flag, has_value) = match text.split_once('=') {
+            Some((flag, _)) => (flag, true),
+            None => (&*text, false),
+        };
+        let global = flag.strip_prefix("--").and_then(|name| {
+            cli.get_arguments()
+                .find(|option| option.get_long() == Some(name))
+        });
+        let Some(option) = global else {
+            args.insert(index, "search".into());
+            return args;
+        };
+        index += 1 + usize::from(option.get_action().takes_values() && !has_value);
+    }
+    args
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]
@@ -190,7 +230,9 @@ pub struct CleanupArgs {
 
 #[derive(Debug, Args)]
 pub struct SearchArgs {
-    pub query: String,
+    /// Words to search for. Quotes are optional.
+    #[arg(required = true, value_name = "QUERY", value_parser = NonEmptyStringValueParser::new())]
+    pub words: Vec<String>,
     #[arg(long, value_enum, default_value_t = SearchEngine::Google)]
     pub engine: SearchEngine,
     #[arg(long, default_value_t = 10)]
@@ -216,6 +258,12 @@ pub struct SearchArgs {
     /// Output format. Auto prints a colored list in a terminal and JSON in a pipe.
     #[arg(long, value_enum, default_value_t = SearchFormat::Auto)]
     pub format: SearchFormat,
+}
+
+impl SearchArgs {
+    pub fn query(&self) -> String {
+        self.words.join(" ")
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]
@@ -494,4 +542,114 @@ pub enum CookiesCommand {
         #[arg(long)]
         url: String,
     },
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parsed(line: &[&str]) -> Vec<String> {
+        let args = std::iter::once("lsearch").chain(line.iter().copied());
+        with_search_command(args.map(OsString::from).collect())
+            .into_iter()
+            .skip(1)
+            .map(|arg| arg.into_string().unwrap())
+            .collect()
+    }
+
+    fn search(line: &[&str]) -> (Cli, SearchArgs) {
+        let mut cli =
+            Cli::try_parse_from(std::iter::once("lsearch".to_owned()).chain(parsed(line))).unwrap();
+        let Some(Command::Search(args)) = cli.command.take() else {
+            panic!("{line:?} did not search")
+        };
+        (cli, args)
+    }
+
+    #[test]
+    fn a_bare_query_takes_every_search_option() {
+        let (cli, args) = search(&[
+            "rust async",
+            "--engine",
+            "bing",
+            "--limit",
+            "3",
+            "--snippet-chars",
+            "40",
+            "--cache-ttl",
+            "9",
+            "--no-cache",
+            "--with-content",
+            "--content-chars",
+            "50",
+            "--new-tab",
+            "--format",
+            "table",
+            "--json",
+        ]);
+        assert!(cli.json && args.no_cache && args.with_content && args.new_tab);
+        assert_eq!(args.query(), "rust async");
+        assert_eq!(args.engine, SearchEngine::Bing);
+        assert_eq!(args.format, SearchFormat::Table);
+        assert_eq!(
+            (
+                args.limit,
+                args.snippet_chars,
+                args.cache_ttl,
+                args.content_chars
+            ),
+            (3, 40, 9, 50)
+        );
+    }
+
+    #[test]
+    fn unquoted_words_search_even_when_a_later_word_is_a_command() {
+        assert_eq!(search(&["ferries"]).1.query(), "ferries");
+        assert_eq!(
+            search(&["how", "to", "read", "maps"]).1.query(),
+            "how to read maps"
+        );
+        assert_eq!(search(&["search", "read", "maps"]).1.query(), "read maps");
+    }
+
+    #[test]
+    fn options_may_come_before_the_query() {
+        let (cli, args) = search(&["--cdp", "9322", "--timeout=5", "--limit", "2", "ferries"]);
+        assert_eq!((cli.cdp.as_deref(), cli.timeout), (Some("9322"), 5));
+        assert_eq!((args.query().as_str(), args.limit), ("ferries", 2));
+        assert_eq!(search(&["--", "--limit"]).1.query(), "--limit");
+    }
+
+    #[test]
+    fn commands_help_and_a_bare_start_are_left_alone() {
+        for line in [
+            &[][..],
+            &["--json"],
+            &["--help"],
+            &["-V"],
+            &["help", "read"],
+            &["search", "ferries", "--limit", "3"],
+            &["read", "https://example.com", "--format", "markdown"],
+            &["--cdp", "read", "tabs", "list"],
+            &["__browser-session"],
+        ] {
+            let expected: Vec<_> = line.iter().map(ToString::to_string).collect();
+            assert_eq!(parsed(line), expected);
+        }
+    }
+
+    #[test]
+    fn every_command_name_wins_over_a_search() {
+        for command in Cli::command().get_subcommands() {
+            assert_eq!(parsed(&[command.get_name()]), [command.get_name()]);
+        }
+    }
+
+    #[test]
+    fn an_empty_query_is_an_error() {
+        for line in [&[""][..], &["search", ""], &["search"]] {
+            let args = std::iter::once("lsearch".to_owned()).chain(parsed(line));
+            assert!(Cli::try_parse_from(args).is_err(), "{line:?}");
+        }
+    }
 }
