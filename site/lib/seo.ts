@@ -1,7 +1,7 @@
 // The one origin every self-URL uses, as a literal: a deployment's env or host never moves the canonical URLs.
 export const SITE_URL = "https://localsearch.kevinliu.studio";
-export const SITE_LAST_UPDATED = "2026-12-08";
-export const RELEASE_VERSION = "0.3.0";
+export const SITE_LAST_UPDATED = "2026-12-28";
+export const RELEASE_VERSION = "0.4.0";
 export const SITE_NAME = "local-search";
 export const SITE_TITLE = "local-search: a local browser API for AI agents";
 export const SITE_DESCRIPTION = "Let your agent search, read pages and use signed-in sites through your browser. Use your everyday Chrome or a separate profile. Your logins stay in the browser.";
@@ -60,7 +60,7 @@ export const FAQS = [
   },
   {
     question: "How small and fast is it?",
-    answer: `The 0.3.0 binary is 1.36 MB on arm64 macOS, measured on October 14, 2026. A July build started in ${RELEASE_AUDIT.startupMedianMs.toFixed(2)} ms, the median of ${RELEASE_AUDIT.startupSamples} warm launches. Startup has not been measured again for 0.3.0. Results vary by build and machine.`,
+    answer: `The 0.4.0 binary is 1.36 MB on arm64 macOS, measured on December 28, 2026. A July build started in ${RELEASE_AUDIT.startupMedianMs.toFixed(2)} ms, the median of ${RELEASE_AUDIT.startupSamples} warm launches. Startup has not been measured again for 0.4.0. Results vary by build and machine.`,
   },
   {
     question: "Is it free and open source?",

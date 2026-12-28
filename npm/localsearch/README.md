@@ -14,7 +14,7 @@ lsearch "rust browser automation"
 
 ## How it works
 
-Version 0.3.0 installs native `local-search` 0.3.0. Using your everyday Chrome
+Version 0.4.0 installs native `local-search` 0.4.0. Using your everyday Chrome
 needs Chrome 144+ on macOS or Linux. Enable `chrome://inspect/#remote-debugging`,
 then approve the connection. Later commands reuse that approved connection until
 you run `lsearch disconnect` or the connection drops. An older existing-browser

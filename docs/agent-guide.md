@@ -9,8 +9,8 @@ This guide is for Claude Code, Codex, Cursor, OpenClaw and any other agent that
 can run shell commands. You choose the browser and approve access. The agent
 runs the commands your task needs.
 
-Use local-search 0.2.0 or newer. The npm bridge 0.3.0 installs native crate
-0.3.0. Keeping everyday Chrome connected between commands needs macOS or Linux.
+Use local-search 0.2.0 or newer. The npm bridge 0.4.0 installs native crate
+0.4.0. Keeping everyday Chrome connected between commands needs macOS or Linux.
 On Windows, use a separate profile. If you connected everyday Chrome with an
 older version, run `lsearch connect --existing` once after upgrading and
 approve again.
