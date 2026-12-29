@@ -94,3 +94,11 @@ They add named browser profiles, per-profile site allowlists and blocklists, and
 opt-in own-tabs-only mode. Both passed fresh registry installations, alias checks
 and isolated-config smoke checks. npm `latest` points to 0.3.0 and pins native
 0.3.0. See [the 0.3.0 release evidence](releases/0.3.0.md).
+
+## December 29, 2026 minor release
+
+Native `local-search` 0.4.0 and npm `@kevinliu01/localsearch` 0.4.0 are published.
+They add the unquoted `lsearch last ferry` search and `read --new-tab`. Both passed
+fresh registry installations, alias checks and a real search in a separate headless
+Chrome. npm `latest` points to 0.4.0 and pins native 0.4.0. See
+[the 0.4.0 release evidence](releases/0.4.0.md).
