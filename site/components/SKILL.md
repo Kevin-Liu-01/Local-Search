@@ -16,7 +16,7 @@ box places live parts on the rendered box; hero-box and browser-workflow use it.
 install-control is the one Cargo/npm/Agent control; install-panel and install-pill reuse it.
 browser-connection explains existing Chrome approval versus a persistent separate
 profile, with visible commands and native setup disclosures.
-solid turns headings and headline numbers into metal or glossy letters with SVG filters.
+solid turns the words agent and browser in the headings into metal letters with SVG filters.
 icons and brand-logo own iconography (the logo's shape is in lib/logo.json); questions maps a picture to each FAQ question.
 theme-toggle owns persisted light/dark selection and follows system changes only
 until the visitor chooses a theme. lib/theme.ts initializes it before first paint.

@@ -17,17 +17,17 @@ const pictures: Record<Question, ReactNode> = {
   "Can it use my logins?": <span className="answer-chain"><span><ChromeColorBrandIcon size={90} /></span><KeyIcon size={130} /></span>,
   "Which agents work with it?": marks(AGENTS),
   "Which search engines can I use?": marks(ENGINES),
-  "Does it bypass logins or CAPTCHAs?": <span className="answer-word solid solid--blue">No</span>,
+  "Does it bypass logins or CAPTCHAs?": <span className="answer-word">No</span>,
   "Where does my data go?": <NoCloudIcon size={230} />,
-  "How small and fast is it?": <span className="answer-word solid solid--aqua">1.36 MB</span>,
-  "Is it free and open source?": <span className="answer-word solid solid--green">$0</span>,
+  "How small and fast is it?": <span className="answer-word">1.36 MB</span>,
+  "Is it free and open source?": <span className="answer-word">$0</span>,
 };
 
 export function Questions() {
   const [open, setOpen] = useState<Question>(FAQS[0].question);
   return (
     <section className="questions" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title"><span className="solid solid--steel">Common questions</span></h2>
+      <h2 id="faq-title">Common questions</h2>
       <div className="questions__display" aria-hidden="true">
         {FAQS.map(({ question }) => <span key={question} data-on={open === question}>{pictures[question]}</span>)}
       </div>

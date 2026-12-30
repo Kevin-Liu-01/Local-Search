@@ -30,11 +30,11 @@ export function BenchmarkComparison() {
   return (
     <section className="bench" id="benchmarks" aria-labelledby="bench-title">
       <div className="bench__board" id="compare">
-        <h2 className="solid solid--silver" id="bench-title">Compared with paid search APIs</h2>
+        <h2 id="bench-title">Compared with paid search APIs</h2>
         <div className="bench-keys" role="group" aria-label="Choose what to compare">
           {keys.map((key) => (
             <button key={key} type="button" aria-pressed={metric === key} aria-controls="benchmark-chart" onClick={() => setMetric(key)}>
-              <span>{metrics[key].label}</span><strong className={`solid solid--${metric === key ? "aqua" : "silver"}`}>{metrics[key].value}</strong><span>{metrics[key].unit}</span>
+              <span>{metrics[key].label}</span><strong>{metrics[key].value}</strong><span>{metrics[key].unit}</span>
             </button>
           ))}
         </div>
@@ -54,7 +54,7 @@ export function BenchmarkComparison() {
       </div>
 
       <div className="context">
-        <div className="context__claim"><strong className="solid solid--aqua">{LOCAL.lessContext}</strong><h3>less for your agent to read</h3></div>
+        <div className="context__claim"><strong>{LOCAL.lessContext}</strong><h3>less for your agent to read</h3></div>
         <div className="context__picture" role="img" aria-label={`A snapshot of the search page is ${whole.format(LOCAL.snapshotTokens)} tokens. The lsearch command and its answer are ${LOCAL.searchTokens} tokens. The areas are to scale.`}>
           <div className="context__page">
             <p><b>{whole.format(LOCAL.snapshotTokens)}</b><span>tokens for the whole page</span></p>

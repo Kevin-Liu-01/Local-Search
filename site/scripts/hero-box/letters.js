@@ -117,8 +117,9 @@ function pillow(parts, [x0, y0, x1, y1], round) {
   return map;
 }
 
-// mark: whether the logo leads. text: the words after it, if any, where | starts a new line. width: the picture's width in pixels.
-window.letters = ({ metal, mark = true, text = "", tight = 0.052, width, lean = 0.16, depth = 9 }) => {
+// mark: whether the logo leads. text: the words after it, if any, where | starts a new line. solid: the words to
+// draw in metal, when the rest should stay flat. width: the picture's width in pixels.
+window.letters = ({ metal, mark = true, text = "", solid, tight = 0.052, width, lean = 0.16, depth = 9 }) => {
   const { room: env, color, side, glass } = METALS[metal];
   const parts = [];
   const big = text ? 1.12 : 1;
@@ -128,13 +129,15 @@ window.letters = ({ metal, mark = true, text = "", tight = 0.052, width, lean = 
     const size = 66;
     let x = mark ? logo.width * 1.42 : 0;
     let y = 0;
-    for (const letter of text) {
+    const metalAt = [...text].map(() => !solid);
+    for (const word of solid ?? []) metalAt.fill(true, text.indexOf(word), text.indexOf(word) + word.length);
+    for (const [index, letter] of [...text].entries()) {
       if (letter === "|") {
         x = 0;
         y -= size * EM * 0.98;
         continue;
       }
-      if (letter !== " ") parts.push({ letter, shapes: font.generateShapes(letter, 100), x, y, scale: size / 100, flip: 1 });
+      if (letter !== " ") parts.push({ letter, flat: !metalAt[index], shapes: font.generateShapes(letter, 100), x, y, scale: size / 100, flip: 1 });
       x += (font.data.glyphs[letter].ha * size) / font.data.resolution - size * tight;
     }
   }
@@ -151,7 +154,8 @@ window.letters = ({ metal, mark = true, text = "", tight = 0.052, width, lean = 
   const metalOf = (more) => new THREE.MeshPhysicalMaterial({ metalness: 1, envMap: env, side: THREE.DoubleSide, ...more });
   const front = metalOf({ color, roughness: 0.1, envMapIntensity: 1.2 });
   const wall = metalOf({ color: side, roughness: 0.28 });
-  const metals = parts.map((part) => add(part, depth, 0.7, [front, wall]));
+  const ink = new THREE.MeshBasicMaterial({ color: "#04201f", side: THREE.DoubleSide });
+  const metals = parts.map((part) => (part.flat ? add(part, 0.1, 0, ink) : add(part, depth, 0.7, [front, wall])));
   const lens = new THREE.MeshPhysicalMaterial({ color: glass, emissive: glass, emissiveIntensity: 0.5, roughness: 0.08, clearcoat: 1, envMap: env, envMapIntensity: 0.4, side: THREE.DoubleSide });
   if (mark) add({ shapes: shapesOf(logo.screen), x: 0, y: top, scale: big, flip: -1 }, depth * 0.5, 1.2, lens);
 

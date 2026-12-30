@@ -30,9 +30,10 @@ machine.
    panel.
 2. **One picture per plate.** Each section is a large solid plate with its own
    color and one large picture that explains it. Text supports the picture.
-3. **The box and the big words are solid, and the controls are flat.** The box,
-   the logo, headings and headline numbers have depth. Buttons, tabs, commands,
-   body text and disclosures never get bevels, screws, textures or fake depth.
+3. **The box is solid and the controls are flat.** Only the box, the metal logo
+   and the words agent and browser in a heading have depth. Buttons, tabs,
+   commands, other headings and disclosures never get bevels, screws, textures or
+   fake depth.
 4. **Show the real mechanism.** Commands, results, engines, sites and recorded
    measurements are the subject. Do not add abstract art.
 5. **Readability wins over density.** Remove words or simplify the picture
@@ -117,14 +118,12 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - Headings are large, 720 to 750 weight, tightly tracked and balanced. Body copy
   is 18px or larger. Nothing is below 16px, including demos, charts and
   footnotes. Never shrink text to make a layout fit.
-- **Solid letters** are for section headings and headline numbers. They are live
-  text with a filter from `components/solid.tsx`, which rounds the letters, lights
-  them from above and adds a side. `solid.css` picks the filter size nearest the
-  text. Steel is for headings on the ground and turns to silver on the dark page.
-  Silver is for dark plates, aqua for glass, blue and green for the two browser
-  plates and bronze for the amber plate. Never use orange for them, and never use
-  them for text below 22px or for sentences. High contrast mode and print show
-  plain text.
+- **Solid letters** are for the words agent and browser in the hero and in
+  "Choose your browser". They are live text with a filter from
+  `components/solid.tsx`, which rounds the letters, lights them from above and adds
+  a side: steel on the light page and silver on the dark one. `solid.css` picks the
+  filter size nearest the text. Every other heading and number is plain. High
+  contrast mode and print show plain text.
 - Commands turn ligatures off, because Manrope joins `--` into
   one dash.
 - Use tabular numerals for measurements, prices and ranks.
@@ -324,8 +323,8 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 ## Social images and README animation
 
 - `lib/social-image.tsx` draws the 1200x630 Open Graph and Twitter images: the
-  headline in solid steel, the install command and the turned box. It uses
-  `headline.png`, `logo-steel.png` and `box.png` from `public/hero/`, because its
+  headline with agent and browser in steel, the install command and the turned
+  box. It uses `headline.png`, `logo-steel.png` and `box.png` from `public/hero/`, because its
   renderer cannot read WebP. Keep its words and alt text equal to the page.
 - The README uses pictures of this site: the hero in both themes, the demo, the two
   browser plates, the speed chart and the reading comparison.
@@ -377,7 +376,7 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 - `components/questions.tsx`: questions and their pictures.
 - `components/theme-toggle.tsx` and `lib/theme.ts`: theme choice and storage.
 - `app/docs/`: the guide, its styles and its diagrams.
-- `components/solid.tsx` and `solid.css`: the solid letters.
+- `components/solid.tsx` and `solid.css`: the metal words.
 - `scripts/hero-box/`: the box, the metal lettering and their renderer.
   `scripts/icons.mjs`: the icons. `scripts/readme-images.mjs`: the README's pictures.
 

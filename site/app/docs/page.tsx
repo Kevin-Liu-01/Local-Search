@@ -64,7 +64,7 @@ export default function Docs() {
       <aside className="docs-sidebar"><nav aria-label="Documentation sections"><Contents /></nav><div className="docs-sidebar__resources"><a href={reference}>Full agent reference<ArrowUpRightIcon size={18} /></a><a href="/docs-assets/agent-guide.md" download>Download Markdown<DownloadIcon size={18} /></a></div></aside>
       <main id="docs-main" className="docs-main">
         <header className="docs-intro">
-          <h1 className="solid solid--steel">Set up local-search</h1>
+          <h1>Set up local-search</h1>
           <p className="docs-lead">Your agent can search and read pages with your browser’s logins.</p>
           <DocsCode label="Setup prompt for your agent" shown="Use local-search for browser work in this task…">{AGENT_PROMPT}</DocsCode>
           <BrowserBridge />

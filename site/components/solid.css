@@ -1,18 +1,7 @@
-/* The filters live in solid.tsx. A heading takes a material and the size nearest its text. */
+/* The filters live in solid.tsx. A word takes the size nearest its text: steel on the light page, silver on the dark one. */
 .solid-letters { position: absolute; }
-.solid { font-weight: 800; filter: var(--m); }
-.solid--steel { --s: url("#steel-s"); --m: url("#steel-m"); --l: url("#steel-l"); --xl: url("#steel-xl"); }
-.solid--silver, :root[data-theme="dark"] .solid--steel { --s: url("#silver-s"); --m: url("#silver-m"); --l: url("#silver-l"); --xl: url("#silver-xl"); }
-.solid--aqua { --s: url("#aqua-s"); --m: url("#aqua-m"); --l: url("#aqua-l"); --xl: url("#aqua-xl"); }
-.solid--blue { --s: url("#blue-s"); --m: url("#blue-m"); --l: url("#blue-l"); --xl: url("#blue-xl"); }
-.solid--green { --s: url("#green-s"); --m: url("#green-m"); --l: url("#green-l"); --xl: url("#green-xl"); }
-.solid--bronze { --s: url("#bronze-s"); --m: url("#bronze-m"); --l: url("#bronze-l"); --xl: url("#bronze-xl"); }
-.brand .solid, .bench-keys .solid { filter: var(--s); }
-.context__claim .solid, .answer-word { filter: var(--l); }
-@media (min-width: 700px) { .bench-keys .solid { font-weight: 800; filter: var(--m); } }
-@media (min-width: 1000px) {
-  .workflow-plate .solid, .browser-choice > h2 .solid, .questions h2 .solid, .bench-keys .solid { filter: var(--l); }
-  .context__claim .solid, .answer-word { filter: var(--xl); }
-}
-@media (min-width: 1190px) and (min-height: 670px) { .hero .solid, .closing .solid, .docs-main > .solid { filter: var(--l); } }
+.solid { --m: url("#steel-m"); --l: url("#steel-l"); display: inline-block; font-weight: 800; filter: var(--m); }
+:root[data-theme="dark"] .solid { --m: url("#silver-m"); --l: url("#silver-l"); }
+@media (min-width: 1000px) { .browser-choice .solid { filter: var(--l); } }
+@media (min-width: 1190px) and (min-height: 670px) { .hero .solid { filter: var(--l); } }
 @media (forced-colors: active), print { .solid.solid { filter: none; } }

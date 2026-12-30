@@ -28,7 +28,7 @@ const letters = {
   "logo-steel": { metal: "steel", width: 640 },
   "logo-silver": { metal: "silver", width: 640 },
   "name-silver": { metal: "silver", text: "local-search", width: 2400 },
-  headline: { metal: "steel", mark: false, text: HEADLINE, tight: 0.075, width: 1240 },
+  headline: { metal: "steel", mark: false, text: HEADLINE, solid: ["agent", "browser"], tight: 0.075, width: 1240 },
 };
 const PNG = ["logo-steel", "headline"]; // read by the social card and scripts/icons.mjs
 

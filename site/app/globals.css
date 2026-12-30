@@ -208,7 +208,7 @@ details[open] > summary svg { transform: rotate(45deg); }
   .install-pill code { flex: 1; font-size: 16px; letter-spacing: -.035em; }
   .install-pill .copy-key { min-width: 96px; padding-inline: 10px; font-size: 19px; }
 }
-@media (max-width: 379px) { .brand .solid { position: absolute; clip-path: inset(50%); } }
+@media (max-width: 379px) { .brand span:last-child { position: absolute; clip-path: inset(50%); } }
 @media (max-width: 359px) {
   :root { --pad: 14px; }
   .install-pill > .logo-metal { display: none; }

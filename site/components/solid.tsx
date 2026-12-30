@@ -1,19 +1,16 @@
+import type { ReactNode } from "react";
 import "./solid.css";
 
-// Turns live text into solid letters. Each filter rounds the outline of the words, lights it from above and reads a
+// Turns a word of live text into solid metal letters. Each filter rounds the outline of the words, lights it from above and reads a
 // color off the ramp: first the underside of a stroke, then its flat middle, then its top edge. A dark top edge
 // keeps the highlight inside the letter. The last color is the
-// side. solid.css picks the filter for a heading's size, and text without a filter is plain and readable.
+// side. solid.css picks the filter for the word's size, and text without a filter is plain and readable.
 const MATERIALS = {
   steel: ["#17696a", "#0a3f41", "#041b1c", "#062022", "#0c383a", "#8fdcd8", "#0f5557", "#063f41"],
   silver: ["#86c6c8", "#bfe4e4", "#eefaf9", "#dcedec", "#b9d5d5", "#ffffff", "#ffffff", "#2a7377"],
-  aqua: ["#035259", "#05666d", "#0a7c83", "#0b8990", "#109ba2", "#5ccfd1", "#c9fffb", "#023c42"],
-  blue: ["#0a2c80", "#0f389a", "#154bbb", "#1a55cd", "#2463dc", "#a9c8ff", "#2d6bdf", "#0a2c70"],
-  green: ["#203900", "#2b4b00", "#386000", "#416c00", "#4c7b02", "#cfef7f", "#548409", "#213a00"],
-  bronze: ["#3a1a00", "#542700", "#713900", "#7f4200", "#985307", "#d99435", "#ffe7ae", "#3a1a00"],
 };
-// How round and how deep the letters are, in pixels, for text near 24, 48, 80 and 160 pixels high.
-const SIZES = { s: 0.7, m: 1.8, l: 3.2, xl: 6.4 };
+// How round and how deep the letters are, in pixels, for text near 48 and 80 pixels high.
+const SIZES = { m: 1.8, l: 3.2 };
 
 const channel = (ramp: string[], at: number) => ramp.map((color) => (parseInt(color.slice(at, at + 2), 16) / 255).toFixed(3)).join(" ");
 const markup = Object.entries(MATERIALS).flatMap(([name, colors]) => {
@@ -34,3 +31,5 @@ const markup = Object.entries(MATERIALS).flatMap(([name, colors]) => {
 }).join("");
 
 export const SolidLetters = () => <svg className="solid-letters" aria-hidden="true" width="0" height="0" dangerouslySetInnerHTML={{ __html: markup }} />;
+
+export const Solid = ({ children }: { children: ReactNode }) => <span className="solid">{children}</span>;
