@@ -3,10 +3,19 @@
 import "./browser-workflow.css";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Box, plugSpot } from "@/components/box";
-import { AGENTS, ChromeColorBrandIcon, CheckIcon, DuckDuckGoBrandIcon, GlobeIcon, LockIcon, SearchIcon } from "@/components/icons";
+import { AGENTS, ChromeColorBrandIcon, CheckIcon, ENGINES, GlobeIcon, LockIcon, SearchIcon } from "@/components/icons";
 import { traces } from "@/lib/traces";
 
 const search = traces[0];
+// The value of --engine and the site it opens, in the order of ENGINES. The results were recorded on DuckDuckGo.
+const engines = [
+  { flag: "google", site: "google.com" },
+  { flag: "bing", site: "bing.com" },
+  { flag: "brave", site: "search.brave.com" },
+  { flag: "duckduckgo", site: "duckduckgo.com" },
+];
+const RECORDED = 3;
+const SEARCH = 0;
 const invoices = [
   { name: "Blue Harbor", amount: "$1,180", state: "Paid" },
   { name: "Juniper Studio", amount: "$420", state: "Overdue" },
@@ -15,22 +24,21 @@ const invoices = [
 ];
 const services = ["An I/O event loop, called the driver", "A scheduler to execute tasks", "A timer for scheduling work"];
 
-type Demo = { id: string; tab: string; agent: number; ask: string; command: string[]; engine: number; count: string; unit: string; does: string; address: string; page: ReactNode; answer: ReactNode };
+type Demo = { id: string; tab: string; agent: number; ask: string; command: string[]; count: string; unit: string; does: string; address: string; page: (engine: number) => ReactNode; answer: ReactNode };
 const demos: Demo[] = [
   {
     id: "search",
     tab: "Web search",
     agent: 0,
     ask: "Find me a Rust library that can drive a browser.",
-    command: ["lsearch", `"${search.query}"`, "--engine duckduckgo"],
-    engine: 3,
+    command: ["lsearch", `"${search.query}"`],
     count: "3",
     unit: "results",
     does: "Your Chrome searches",
-    address: "duckduckgo.com",
-    page: (
+    address: "",
+    page: (engine) => (
       <>
-        <p className="page-search"><DuckDuckGoBrandIcon size={30} /><span>{search.query}</span><SearchIcon size={22} /></p>
+        <p className="page-search">{ENGINES[engine].Icon({ size: 30 })}<span>{search.query}</span><SearchIcon size={22} /></p>
         <ol className="page-results">
           {search.results.map((result) => <li key={result.url} data-pick><span className="result-key" aria-hidden="true">{result.rank}</span><a href={result.url} target="_blank" rel="noreferrer"><strong>{result.title}</strong><span>{result.domain}</span></a></li>)}
         </ol>
@@ -44,12 +52,11 @@ const demos: Demo[] = [
     agent: 1,
     ask: "What does the Tokio runtime do?",
     command: ["lsearch read", "https://docs.rs/tokio/latest/tokio/runtime/"],
-    engine: -1,
     count: "1",
     unit: "page",
     does: "Your Chrome opens the page",
     address: "docs.rs/tokio/latest/tokio/runtime",
-    page: (
+    page: () => (
       <>
         <p className="page-title">tokio::runtime</p>
         <i className="page-line" />
@@ -65,12 +72,11 @@ const demos: Demo[] = [
     agent: 2,
     ask: "Which invoices are overdue?",
     command: ["lsearch read", "https://billing.example.com/invoices"],
-    engine: -1,
     count: "1",
     unit: "page",
     does: "Your Chrome is already signed in",
     address: "billing.example.com/invoices",
-    page: (
+    page: () => (
       <>
         <p className="page-title">Invoices<span><CheckIcon size={18} />Signed in</span></p>
         <ul className="page-rows">{invoices.map(({ name, amount, state }) => <li key={name} data-pick={state === "Overdue" || undefined}><b>{name}</b><span>{amount}</span><em>{state}</em></li>)}</ul>
@@ -100,11 +106,15 @@ export function BrowserWorkflow() {
   const [phase, setPhase] = useState(LAST);
   const [playing, setPlaying] = useState(false);
   const [touring, setTouring] = useState(true);
+  const [engine, setEngine] = useState(RECORDED);
   const reduceMotion = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => true);
   const demo = demos[active];
   const agent = AGENTS[demo.agent];
+  const searching = active === SEARCH;
+  const run = searching ? `${demo.id}-${engine}` : demo.id;
+  const command = searching ? [...demo.command, `--engine ${engines[engine].flag}`] : demo.command;
 
-  // The three examples play once when the demo is first seen. After that a tab plays its own example.
+  // The three examples play once when the demo is first seen. After that a tab plays its own example and an engine plays the search.
   useEffect(() => {
     if (!root.current || reduceMotion) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -134,6 +144,11 @@ export function BrowserWorkflow() {
     setActive(index);
     setPhase(reduceMotion ? LAST : 0);
     setPlaying(!reduceMotion);
+  }
+
+  function searchWith(index: number) {
+    setEngine(index);
+    choose(SEARCH);
   }
 
   return (
@@ -172,10 +187,16 @@ export function BrowserWorkflow() {
           <div className="demo-box">
             <Step n={2}>Your agent runs lsearch</Step>
             <Box
-              runs={phase >= 2 && demo.engine >= 0 && !reduceMotion ? active + 1 : 0}
-              lit={demo.engine}
-              plugs={<span className="plug" key={demo.id} style={plugSpot(demo.agent)}><agent.Icon size={30} /><span className="sr-only">{agent.name}</span></span>}
-              glass={<code key={demo.id}>{demo.command.map((part) => <Fragment key={part}><span>{part.split(/(?<=\/)/).map((piece, index) => <Fragment key={index}>{piece}<wbr /></Fragment>)}</span> </Fragment>)}</code>}
+              view="demo"
+              runs={phase >= 2 && searching && !reduceMotion ? 1 : 0}
+              lit={searching ? engine : undefined}
+              onEngine={searchWith}
+              plugs={
+                <ul aria-label="Agents">
+                  {AGENTS.map(({ name, Icon }, index) => <li className="plug" key={name} data-on={index === demo.agent || undefined} style={plugSpot("demo", index)}><Icon size={30} /><span className="sr-only">{name}{index === demo.agent && ", in use"}</span></li>)}
+                </ul>
+              }
+              glass={<code key={run}>{command.map((part) => <Fragment key={part}><span>{part.split(/(?<=\/)/).map((piece, index) => <Fragment key={index}>{piece}<wbr /></Fragment>)}</span> </Fragment>)}</code>}
               readout={<p><strong>{demo.count}</strong>{demo.unit}</p>}
             />
           </div>
@@ -185,8 +206,8 @@ export function BrowserWorkflow() {
           <div className="demo-chrome">
             <Step n={3}>{demo.does}</Step>
             <div className="demo-window">
-              <p className="demo-window__bar"><ChromeColorBrandIcon size={32} /><span>{demo.id === "signed-in" ? <LockIcon size={18} /> : <GlobeIcon size={18} />}<b>{demo.address}</b></span></p>
-              <div className="demo-page" key={demo.id}>{demo.page}</div>
+              <p className="demo-window__bar"><ChromeColorBrandIcon size={32} /><span>{demo.id === "signed-in" ? <LockIcon size={18} /> : <GlobeIcon size={18} />}<b>{searching ? engines[engine].site : demo.address}</b></span></p>
+              <div className="demo-page" key={run}>{demo.page(engine)}</div>
             </div>
           </div>
 
@@ -195,7 +216,7 @@ export function BrowserWorkflow() {
             <p className="demo-bubble demo-bubble--answer"><span className="demo-bubble__who"><agent.Icon size={30} /></span><span>{demo.answer}</span><i aria-hidden="true"><i /><i /><i /></i></p>
           </div>
         </div>
-        <p className="demo-note">This is a replay with its own timing. The search is from July 21, 2026 and the page from December 30, 2026. The invoices are made up.</p>
+        <p className="demo-note">This is a replay with its own timing. The search results were recorded on DuckDuckGo on July 21, 2026 and are the same for every engine. The page is from December 30, 2026. The invoices are made up.</p>
       </div>
     </div>
   );

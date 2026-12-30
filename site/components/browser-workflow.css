@@ -21,9 +21,10 @@
 .demo-bubble--answer > i > :nth-child(3) { animation-delay: .3s; }
 @keyframes dot { 30% { transform: translateY(-7px); } 60% { transform: none; } }
 
-.demo-box .box { margin-top: 50px; }
-.demo-box .plug { width: 56px; height: 56px; animation: plug .5s var(--spring); }
-@keyframes plug { from { transform: translate(-50%, -190%); } }
+.demo-box .box { margin-top: 60px; }
+.demo-box .plug { width: 56px; height: 56px; transition: box-shadow .3s; }
+.demo-box .plug[data-on] { box-shadow: 0 0 0 4px #16c5d6, 0 0 24px 4px #16c5d699; animation: plug .5s var(--spring); }
+@keyframes plug { from { transform: translate(-50%, -128%); } }
 .demo-box .box__glass { display: grid; align-content: center; padding: 3cqw 3.6cqw; }
 .demo-box code { font-size: clamp(16px, 5.1cqw, 31px); font-weight: 740; letter-spacing: -.045em; line-height: 1.16; }
 .demo-box code { overflow-wrap: anywhere; }
@@ -60,8 +61,8 @@
 
 /* Before its turn, each part shows how it waits. */
 .demo-stage [data-pick], .demo-page > *, .demo-box code, .demo-box .box__readout p, .demo-bubble--answer > * { transition: opacity .2s, transform .5s var(--spring), background-color .3s; }
-.demo-box code { transition: clip-path .8s linear; clip-path: inset(0); }
-[data-phase="0"] .demo-box code { transition: none; clip-path: inset(0 100% 0 0); }
+.demo-box code { transition: clip-path .8s linear; clip-path: inset(-.3em 0); }
+[data-phase="0"] .demo-box code { transition: none; clip-path: inset(-.3em 100% -.3em 0); }
 [data-phase="0"] .demo-ask .demo-bubble { animation: pop .5s var(--spring); transform-origin: 0 100%; }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 :is([data-phase="0"], [data-phase="1"]) :is(.demo-page > *, .demo-window__bar b) { opacity: 0; transform: translateY(26px); }
@@ -87,7 +88,7 @@
   .demo-window { border-radius: 32px; }
   .demo-page { border-radius: 23px; gap: 12px; }
   .demo-box .plug { width: 46px; height: 46px; border-radius: 15px; }
-  .demo-box .box { margin-top: 42px; }
+  .demo-box .box { margin-top: 54px; }
   .page-results li { gap: 12px; padding: 10px; }
   .page-results .result-key { width: 48px; height: 48px; font-size: 26px; }
   .page-results strong { font-size: 18px; }

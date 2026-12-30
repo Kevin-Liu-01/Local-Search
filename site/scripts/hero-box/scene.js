@@ -2,7 +2,7 @@
 // face stays a true rectangle while its top and side run back: the page can lay real controls on the glass. The third
 // view turns the box and is only a picture.
 import * as THREE from "three";
-import { box, drawMain, drawSide, TALL, WIDE } from "./device.js";
+import { box, DEMO, drawMain, drawSide, TALL, WIDE } from "./device.js";
 const MARKS = ["claude", "codex", "cursor-mono", "openclaw", "google", "bing", "brave", "duckduckgo"];
 document.fonts.add(await new FontFace("Manrope", "url(/font.ttf)").load());
 const marks = await Promise.all(
@@ -65,6 +65,7 @@ const ROOMS = {
 const Z = 57.6;
 const VIEWS = {
   wide: { layout: WIDE, eye: [0, 116, 430], frame: [-83, -5.5, 83, 92.5], scale: 15 },
+  demo: { layout: DEMO, eye: [0, 116, 430], frame: [-83, -5.5, 83, 92.5], scale: 15 },
   tall: { layout: TALL, eye: [0, 208, 430], frame: [-49, -5.5, 49, 162.5], scale: 12 },
   turned: { layout: WIDE, turn: { at: [250, 170, 400], to: [3, 74, 0], fov: 26 }, size: [1800, 1760] },
 };

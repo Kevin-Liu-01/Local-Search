@@ -1,5 +1,5 @@
-// Renders scene.js to public/hero/: the wide and tall front views for the light and dark page, the turned view for the
-// closing panel, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the metal logo, the
+// Renders scene.js to public/hero/: the wide and tall front views for the light and dark page, the demo's front view,
+// the turned view for the closing panel, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the metal logo, the
 // footer's name and the social card's headline. It also writes lib/box-views.json,
 // which tells the page where the glass, lamps and sockets sit. three and playwright-core are not site dependencies, so
 // name a folder whose node_modules has each, and have Chrome and cwebp installed:
@@ -20,6 +20,7 @@ const pictures = [
   ["wide", "dark"],
   ["tall", "light"],
   ["tall", "dark"],
+  ["demo", "light"],
   ["turned", "light"],
 ];
 
@@ -57,10 +58,10 @@ try {
     execFileSync("cwebp", ["-quiet", "-q", quality, "-alpha_q", "100", "-m", "6", raw, "-o", path.join(out, `${name}.webp`)]);
     return raw;
   };
-  const views = await tab.evaluate(() => ({ wide: window.places("wide"), tall: window.places("tall") }));
+  const views = await tab.evaluate(() => ({ wide: window.places("wide"), demo: window.places("demo"), tall: window.places("tall") }));
   writeFileSync(path.join(here, "../../lib/box-views.json"), `${JSON.stringify(views, null, 2)}\n`);
   for (const [view, theme] of pictures.filter(([name]) => !only || name === only)) {
-    const name = view === "turned" ? "box-turned" : `box-${view}-${theme}`;
+    const name = view === "turned" || view === "demo" ? `box-${view}` : `box-${view}-${theme}`;
     const png = await tab.evaluate(([v, t]) => window.picture(v, t), [view, theme]);
     const raw = save(name, png);
     if (name === "box-turned") execFileSync("sips", ["-Z", "1300", raw, "--out", path.join(out, "box.png")], { stdio: "ignore" });

@@ -1,23 +1,29 @@
 .box { container: box / inline-size; position: relative; aspect-ratio: var(--w-ratio); }
 .box::before { position: absolute; right: 3%; bottom: -3%; left: 3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, #02191a80, #02191a00); content: ""; }
 .box__picture { position: absolute; inset: 0; background: url("/hero/box-wide-light.webp") center / 100% 100% no-repeat; }
-:root[data-theme="dark"] .box__picture { background-image: url("/hero/box-wide-dark.webp"); }
+:root[data-theme="dark"] .box--hero .box__picture { background-image: url("/hero/box-wide-dark.webp"); }
+/* The demo's plate is light in both themes. */
+.box--demo .box__picture { background-image: url("/hero/box-demo.webp"); }
 .box__part { position: absolute; left: var(--w-left); top: var(--w-top); width: var(--w-width); height: var(--w-height); }
 .box__glass { container-type: size; color: #04201f; }
 .box__readout { container-type: size; color: #dffcf8; font-weight: 750; letter-spacing: -.03em; }
-.box__lamps li { position: absolute; left: var(--w-left); top: var(--w-top); display: grid; place-items: center; width: var(--w-width); aspect-ratio: 1; transform: translate(-50%, -50%); }
-.box__lamps .brand-asset { width: 62% !important; height: 62% !important; transition: opacity .3s; }
-.box__lamps [data-lit="false"] .brand-asset { opacity: .32; }
+.box__lamps li { position: absolute; left: var(--w-left); top: var(--w-top); display: grid; place-items: center; width: var(--w-width); aspect-ratio: 1; transform: translate(-50%, -50%); transition: box-shadow .3s; }
+.box__lamps .brand-asset { width: 62% !important; height: 62% !important; }
+.box__lamps [data-lit] { border-radius: 50%; box-shadow: 0 0 0 .7cqw var(--glow), 0 0 3cqw 1.2cqw var(--glow); }
+.box__lamps button { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: var(--glow); transition: transform .34s var(--spring); }
+.box__lamps button::after { position: absolute; inset: -60% -44%; content: ""; }
+.box__lamps button:active { transform: scale(.88); transition-duration: .08s; }
 .box__lamps i { position: absolute; inset: 0; border-radius: 50%; background: var(--glow); opacity: 0; animation: lamp .9s calc(var(--i) * 90ms) var(--ease); }
 @keyframes lamp { 0% { opacity: .95; transform: scale(.6); } 40% { opacity: .8; } 100% { opacity: 0; transform: scale(2.1); } }
 /* An agent plugged into the box. The tile rests on top of the spring, so the whole spring shows. */
 .plug { position: absolute; z-index: 1; left: var(--w-left); top: var(--w-top); display: flex; align-items: center; justify-content: center; border-radius: 18px; color: #04201f; background: linear-gradient(#fff, #e6faf7); box-shadow: inset 0 -3px 0 #04201f1f, 0 5px 14px #02191a33; transform: translate(-50%, -100%); }
 
 @media (max-width: 680px) {
-  .box--tall { aspect-ratio: var(--t-ratio); }
-  .box--tall .box__picture { background-image: url("/hero/box-tall-light.webp"); }
-  :root[data-theme="dark"] .box--tall .box__picture { background-image: url("/hero/box-tall-dark.webp"); }
-  .box--tall .box__part { left: var(--t-left); top: var(--t-top); width: var(--t-width); height: var(--t-height); }
-  .box--tall .plug { left: var(--t-left); top: var(--t-top); }
-  .box--tall .box__lamps li { left: var(--t-left); top: var(--t-top); width: var(--t-width); }
+  .box--hero { aspect-ratio: var(--t-ratio); }
+  .box--hero .box__picture { background-image: url("/hero/box-tall-light.webp"); }
+  :root[data-theme="dark"] .box--hero .box__picture { background-image: url("/hero/box-tall-dark.webp"); }
+  .box--hero .box__part { left: var(--t-left); top: var(--t-top); width: var(--t-width); height: var(--t-height); }
+  .box--hero .plug { left: var(--t-left); top: var(--t-top); }
+  .box--hero .box__lamps li { left: var(--t-left); top: var(--t-top); width: var(--t-width); }
 }
+@media (hover: hover) { .box__lamps li:not([data-lit]):has(button:hover) { box-shadow: 0 0 0 .5cqw var(--glow); } }

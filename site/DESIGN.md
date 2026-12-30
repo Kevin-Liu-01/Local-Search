@@ -91,7 +91,8 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
   profile, on the home page and in the docs.
 - Separate areas with tone and space. No borders, divider lines, rails,
   reticles, hatching, dot fields or decorative grids.
-- Shadows belong only under things that float: the pill and the box itself.
+- Shadows belong only under things that float: the pill and the box itself. A glow
+  marks only the agent and the engine in use on the box.
 - The only gradients are the ground, the light on glass and the shading of solid
   letters.
 - Text has at least 4.5:1 contrast on its own plate in both themes.
@@ -148,8 +149,9 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - `render.mjs` writes the pictures and `lib/box-views.json`, the position of the
   glass, readout, lamps and sockets as percentages. The page never hard-codes
   those positions.
-- There are three pictures: wide, tall for the hero at 680px and below, and
-  turned for the closing plate. Wide and tall come in light and dark.
+- There are four pictures: wide, tall for the hero at 680px and below, demo with
+  lamps large enough to press, and turned for the closing plate. Wide and tall
+  come in light and dark.
 - `components/box.tsx` draws the box with live parts. The hero and the demo both
   use it. The glass holds what is being done and the readout holds the outcome.
   The four lamps are Google, Bing, Brave and DuckDuckGo. The four sockets hold
@@ -202,12 +204,15 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 - The demo shows one request from start to end in four numbered steps: You ask,
   Your agent runs lsearch, Chrome does it, You get the answer. The box in step 2
   shows the command, the lit engine and the count.
+- All four agents stand on the box and the one in use glows. All four engine lamps
+  are buttons. Pressing one plays the search with that engine, and it glows while
+  the search example is shown.
 - There are three examples: a web search, a public page and a page behind a
   login. They play once when the demo is first seen. A tab replays its own.
 - It is a replay with its own timing and the page says so under the box. Never
   call it live and never use its timing as a claim.
-- The search is a recorded DuckDuckGo trace in `lib/traces.ts`. Never relabel it
-  as another engine. The page example quotes docs.rs and carries its date. The
+- The search is a recorded DuckDuckGo trace in `lib/traces.ts`. The other engines
+  replay the same results, and the note under the box must say so. The page example quotes docs.rs and carries its date. The
   invoices are invented and use example.com.
 - The initial HTML, keyboard selection and reduced motion show the finished
   example. Heights are reserved, so changing the example never moves the page.

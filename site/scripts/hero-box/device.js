@@ -119,7 +119,8 @@ const flat = (g) => {
   q.computeVertexNormals();
   return q;
 };
-// Where the parts sit. WIDE is the machine as it is; TALL is the same parts stacked for a phone.
+// Where the parts sit. WIDE is the machine as it is; DEMO has lamps large enough to press; TALL is the same parts stacked
+// for a phone.
 export const WIDE = {
   body: [160, 66],
   plate: { x: -18, y: 33.2, w: 120, h: 60 },
@@ -129,6 +130,11 @@ export const WIDE = {
   vents: { x: 9, y: 16.5, w: 58, n: 3 },
   top: { w: 134, buttons: [16, 33, 50] },
   plugs: [-60, -20, 20, 60],
+};
+export const DEMO = {
+  ...WIDE,
+  lamps: { x: -65, y: 11.6, step: 21, k: 1.5 },
+  vents: { x: 24.5, y: 15.7, w: 25, n: 3 },
 };
 export const TALL = {
   body: [90, 130],

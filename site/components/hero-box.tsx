@@ -13,13 +13,13 @@ export function HeroBox() {
   const copied = state === "copied";
   return (
     <Box
-      tall
+      view="hero"
       id="install"
       className="hero-box"
       runs={runs}
       plugs={
         <ul aria-label="Works with these agents">
-          {AGENTS.map(({ name, Icon }, index) => <li className="plug" key={name} style={plugSpot(index)}><Icon size={28} /><span>{name}</span></li>)}
+          {AGENTS.map(({ name, Icon }, index) => <li className="plug" key={name} style={plugSpot("hero", index)}><Icon size={28} /><span>{name}</span></li>)}
         </ul>
       }
       glass={<InstallControl state={state} runs={runs} copy={copy} />}
