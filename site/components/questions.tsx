@@ -7,6 +7,8 @@ import { AGENTS, ArrowRightIcon, ChromeColorBrandIcon, ClaudeBrandIcon, ENGINES,
 import { FAQS } from "@/lib/seo";
 
 type Question = (typeof FAQS)[number]["question"];
+// Every answer takes the space of the longest one, so all rows open to one height.
+const longest = FAQS.reduce((most, { answer }) => answer.length > most.length ? answer : most, "");
 const marks = (list: typeof AGENTS) => <span className="answer-marks">{list.map(({ name, Icon }) => <span key={name}><Icon size={64} /></span>)}</span>;
 
 // Keyed by question, so a new order never mixes up the pictures.
@@ -33,7 +35,7 @@ export function Questions() {
         {FAQS.map(({ question, answer }, index) => (
           <details key={question} name="faq" open={index === 0} onToggle={(event) => { if (event.currentTarget.open) setOpen(question); }}>
             <summary>{question}<PlusIcon size={24} /></summary>
-            <p>{answer.split(/(--\w+)/).map((part, at) => at % 2 ? <code key={part}>{part}</code> : part)}</p>
+            <div className="questions__answer" data-longest={longest}><p>{answer.split(/(--\w+)/).map((part, at) => at % 2 ? <code key={part}>{part}</code> : part)}</p></div>
           </details>
         ))}
       </div>
