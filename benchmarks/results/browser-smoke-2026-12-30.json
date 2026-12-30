@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-30T10:32:31.194184+00:00",
+  "binary_sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b",
+  "scope": "Synthetic localhost pages and an empty owned Chrome profile. No approval UI or signed-in-site test.",
+  "checks": [
+    {
+      "name": "connect_isolated_endpoint",
+      "ok": true,
+      "elapsed_ms": 151.926
+    },
+    {
+      "name": "delayed_navigation_never_reads_old_document",
+      "ok": true,
+      "elapsed_ms": 1346.415
+    },
+    {
+      "name": "promise_evaluation",
+      "ok": true,
+      "elapsed_ms": 17.374
+    },
+    {
+      "name": "delayed_dom_wait",
+      "ok": true,
+      "elapsed_ms": 1652.795
+    },
+    {
+      "name": "reload_waits_for_new_document",
+      "ok": true,
+      "elapsed_ms": 356.7
+    },
+    {
+      "name": "cross_and_same_document_history",
+      "ok": true,
+      "elapsed_ms": 1820.447
+    },
+    {
+      "name": "javascript_errors_propagate",
+      "ok": true,
+      "elapsed_ms": 25.04
+    },
+    {
+      "name": "missing_selector_has_bounded_timeout",
+      "ok": true,
+      "elapsed_ms": 324.634
+    },
+    {
+      "name": "cached_content_is_distinct_bounded_and_cleans_tab",
+      "ok": true,
+      "elapsed_ms": 504.343
+    },
+    {
+      "name": "connect_persistent_helper",
+      "ok": true,
+      "elapsed_ms": 51.558
+    },
+    {
+      "name": "helper_reused_across_commands",
+      "ok": true,
+      "elapsed_ms": 1217.529
+    },
+    {
+      "name": "helper_cached_content_and_target_cleanup",
+      "ok": true,
+      "elapsed_ms": 1763.481
+    },
+    {
+      "name": "disconnect_preserves_browser_and_prevents_fallback",
+      "ok": true,
+      "elapsed_ms": 50.337
+    }
+  ],
+  "browser_version": "Chrome/159.0.8154.113",
+  "cleanup_ok": true,
+  "ok": true
+}

@@ -1,0 +1,3994 @@
+{
+  "schema_version": 2,
+  "recorded_at": "2026-12-30T10:32:10.610673+00:00",
+  "started_at": "2026-12-30T10:31:46.798796+00:00",
+  "environment": {
+    "os": "Darwin",
+    "os_release": "25.4.0",
+    "machine": "arm64",
+    "python": "3.14.6"
+  },
+  "source_context": {
+    "checkout_head": "5b0909aea24d681a9d0f54c851d880774a3e8094",
+    "checkout_dirty": true,
+    "checkout_rust_source_sha256": "a37da675436186c5b528cbb6c5e4a587d8bca5e78845073e16d93dd202d7ab33",
+    "checkout_rust_source_sha256_end": "a37da675436186c5b528cbb6c5e4a587d8bca5e78845073e16d93dd202d7ab33",
+    "changed_during_run": false,
+    "note": "Binary hashes identify the measured builds; HEAD alone does not describe uncommitted candidates."
+  },
+  "binaries": {
+    "baseline": {
+      "sha256": "9fb42266af049de6f5effa06cb05f0c2da3b46cbbaacf3f449a05cfd02b16ad5",
+      "bytes": 1355744
+    },
+    "candidate": {
+      "sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b",
+      "bytes": 1355968
+    }
+  },
+  "binaries_end": {
+    "baseline": {
+      "sha256": "9fb42266af049de6f5effa06cb05f0c2da3b46cbbaacf3f449a05cfd02b16ad5",
+      "bytes": 1355744
+    },
+    "candidate": {
+      "sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b",
+      "bytes": 1355968
+    }
+  },
+  "method": {
+    "samples": 30,
+    "warmups": 3,
+    "order": "alternating A/B then B/A",
+    "tokenizer": "o200k_base",
+    "browser": "isolated headless managed profile per binary",
+    "local_fixture": "synthetic localhost HTML, not live web performance",
+    "delayed_dom_wait": "verified visible initial fixture tab; two CLI processes timed together: eval cancels old timer/removes marker and requests 75ms DOM insertion (browser delay not guaranteed); wait --selector requires the ready marker; prior work tab restored afterward",
+    "synthetic_cache_hit": "manually seeded three-result fixture in a live-browser-scoped cache; verifies connected browser but performs no live search; not a search quality/latency claim",
+    "blocked_policy": "first blocked public search stops further network attempts and cache priming for that binary; remaining planned samples are skipped, not failed attempts",
+    "search_engine": null,
+    "search_query": null,
+    "cold_definition": "--no-cache; browser and OS are warm",
+    "cached_definition": "same query/depth primed once, TTL 86400s; cache JSON presence and unchanged metadata checked; no browser/network cache flush",
+    "timing": "wall time including a new CLI process; warmups excluded; linear p95 interpolation",
+    "token_scope": "stdout only; not a hosted-provider normalized-token comparison"
+  },
+  "setup": {
+    "baseline": {
+      "elapsed_ms": 1147.785,
+      "stdout_bytes": 362,
+      "ok": true,
+      "browser_version": "Chrome/159.0.8154.113",
+      "protocol_version": "1.3"
+    },
+    "candidate": {
+      "elapsed_ms": 832.5,
+      "stdout_bytes": 363,
+      "ok": true,
+      "browser_version": "Chrome/159.0.8154.113",
+      "protocol_version": "1.3"
+    },
+    "baseline_wait_visible": {
+      "elapsed_ms": 16.902,
+      "stdout_bytes": 30,
+      "ok": true
+    },
+    "candidate_wait_visible": {
+      "elapsed_ms": 17.992,
+      "stdout_bytes": 30,
+      "ok": true
+    },
+    "baseline_wait_restore": {
+      "elapsed_ms": 28.899,
+      "stdout_bytes": 58,
+      "ok": true
+    },
+    "candidate_wait_restore": {
+      "elapsed_ms": 11.152,
+      "stdout_bytes": 58,
+      "ok": true
+    }
+  },
+  "cleanup": {
+    "baseline": {
+      "elapsed_ms": 611.005,
+      "stdout_bytes": 538,
+      "ok": true
+    },
+    "candidate": {
+      "elapsed_ms": 906.77,
+      "stdout_bytes": 551,
+      "ok": true
+    }
+  },
+  "warmup_summary": {
+    "cli_version": {
+      "baseline": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 33.905,
+          "median": 48.688,
+          "p95": 50.952,
+          "max": 51.204
+        },
+        "median_stdout_bytes": 14,
+        "median_response_tokens": 9
+      },
+      "candidate": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 10.267,
+          "median": 15.957,
+          "p95": 25.733,
+          "max": 26.819
+        },
+        "median_stdout_bytes": 14,
+        "median_response_tokens": 9
+      }
+    },
+    "local_eval": {
+      "baseline": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 18.793,
+          "median": 27.275,
+          "p95": 81.075,
+          "max": 87.053
+        },
+        "median_stdout_bytes": 23,
+        "median_response_tokens": 9
+      },
+      "candidate": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 16.957,
+          "median": 106.946,
+          "p95": 210.35,
+          "max": 221.839
+        },
+        "median_stdout_bytes": 23,
+        "median_response_tokens": 9
+      }
+    },
+    "local_read": {
+      "baseline": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 25.665,
+          "median": 29.946,
+          "p95": 39.267,
+          "max": 40.303
+        },
+        "median_stdout_bytes": 327,
+        "median_response_tokens": 92
+      },
+      "candidate": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 28.102,
+          "median": 36.173,
+          "p95": 36.938,
+          "max": 37.023
+        },
+        "median_stdout_bytes": 373,
+        "median_response_tokens": 114
+      }
+    },
+    "delayed_dom_wait": {
+      "baseline": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 89.132,
+          "median": 90.706,
+          "p95": 91.23,
+          "max": 91.288
+        },
+        "median_stdout_bytes": 61,
+        "median_response_tokens": 20
+      },
+      "candidate": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 88.909,
+          "median": 93.692,
+          "p95": 138.447,
+          "max": 143.42
+        },
+        "median_stdout_bytes": 61,
+        "median_response_tokens": 20
+      }
+    },
+    "synthetic_cache_hit": {
+      "baseline": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 9.779,
+          "median": 49.02,
+          "p95": 53.703,
+          "max": 54.223
+        },
+        "median_stdout_bytes": 636,
+        "median_response_tokens": 139
+      },
+      "candidate": {
+        "samples": 3,
+        "successes": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 12.349,
+          "median": 157.963,
+          "p95": 205.783,
+          "max": 211.096
+        },
+        "median_stdout_bytes": 636,
+        "median_response_tokens": 139
+      }
+    }
+  },
+  "summary": {
+    "cli_version": {
+      "baseline": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 9.023,
+          "median": 21.182000000000002,
+          "p95": 67.01,
+          "max": 161.659
+        },
+        "median_stdout_bytes": 14.0,
+        "median_response_tokens": 9.0
+      },
+      "candidate": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 9.997,
+          "median": 15.482500000000002,
+          "p95": 93.667,
+          "max": 119.91
+        },
+        "median_stdout_bytes": 14.0,
+        "median_response_tokens": 9.0
+      }
+    },
+    "local_eval": {
+      "baseline": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 11.315,
+          "median": 14.193999999999999,
+          "p95": 94.415,
+          "max": 153.697
+        },
+        "median_stdout_bytes": 23.0,
+        "median_response_tokens": 9.0
+      },
+      "candidate": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 12.167,
+          "median": 14.648,
+          "p95": 32.957,
+          "max": 125.751
+        },
+        "median_stdout_bytes": 23.0,
+        "median_response_tokens": 9.0
+      }
+    },
+    "local_read": {
+      "baseline": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 24.908,
+          "median": 40.759,
+          "p95": 165.158,
+          "max": 264.992
+        },
+        "median_stdout_bytes": 327.0,
+        "median_response_tokens": 92.0
+      },
+      "candidate": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 27.515,
+          "median": 47.5835,
+          "p95": 226.648,
+          "max": 242.199
+        },
+        "median_stdout_bytes": 373.0,
+        "median_response_tokens": 114.0
+      }
+    },
+    "delayed_dom_wait": {
+      "baseline": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 86.512,
+          "median": 98.469,
+          "p95": 322.574,
+          "max": 481.721
+        },
+        "median_stdout_bytes": 61.0,
+        "median_response_tokens": 20.0
+      },
+      "candidate": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 86.791,
+          "median": 97.53399999999999,
+          "p95": 231.623,
+          "max": 257.869
+        },
+        "median_stdout_bytes": 61.0,
+        "median_response_tokens": 20.0
+      }
+    },
+    "synthetic_cache_hit": {
+      "baseline": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 9.661,
+          "median": 14.6195,
+          "p95": 50.939,
+          "max": 71.299
+        },
+        "median_stdout_bytes": 636.0,
+        "median_response_tokens": 139.0
+      },
+      "candidate": {
+        "samples": 30,
+        "successes": 30,
+        "attempted": 30,
+        "skipped": 0,
+        "failures": 0,
+        "latency_ms": {
+          "min": 9.839,
+          "median": 13.532499999999999,
+          "p95": 133.016,
+          "max": 166.458
+        },
+        "median_stdout_bytes": 636.0,
+        "median_response_tokens": 139.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 48.688,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 10.267,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 15.957,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 51.204,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 33.905,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 26.819,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 35.128,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 61.055,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 10.079,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 9.997,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 13.342,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 20.51,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 19.829,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 99.607,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 19.341,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 21.006,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 10.56,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 13.673,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 11.457,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 10.341,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 10.577,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 51.317,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 13.968,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 38.889,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 21.358,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 16.664,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 29.593,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 24.734,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 26.451,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 19.88,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 34.212,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 33.448,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 43.525,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 63.603,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 10.156,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 38.169,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 30.768,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 86.408,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 13.518,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 14.989,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 11.27,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 44.382,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 14.301,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 10.459,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 9.023,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 13.565,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 12.475,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 14.983,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 9.207,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 119.91,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 80.323,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 22.655,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 18.728,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 13.299,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 39.982,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 37.925,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 13.221,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 11.388,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 13.788,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 71.883,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 161.659,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 12.158,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 71.208,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 23.02,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "cli_version",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 23.972,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "cli_version",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 11.174,
+      "stdout_bytes": 14,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 27.275,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 221.839,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 106.946,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 18.793,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 87.053,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 16.957,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 35.003,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 153.697,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 17.102,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 16.943,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 13.583,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 18.917,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 27.71,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 30.457,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 17.168,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 17.404,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 12.495,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 13.778,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 14.41,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 12.516,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 12.948,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 13.16,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 13.705,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 14.065,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 15.687,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 14.603,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 13.577,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 12.264,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 11.39,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 14.207,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 13.071,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 11.514,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 11.315,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 14.693,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 15.415,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 12.478,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 12.344,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 12.167,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 14.159,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 14.873,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 13.498,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 21.411,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 16.673,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 14.193,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 12.811,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 125.751,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 29.262,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 14.195,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 15.536,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 16.89,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 13.467,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 14.526,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 12.804,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 13.999,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 17.812,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 17.265,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 16.921,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 14.021,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 27.988,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 19.759,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 148.991,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 30.295,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 17.017,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 17.296,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_eval",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 13.321,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_eval",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 13.632,
+      "stdout_bytes": 23,
+      "ok": true,
+      "response_tokens": 9
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 40.303,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 37.023,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 28.102,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 25.665,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 29.946,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 36.173,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 27.515,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 25.856,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 25.039,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 31.605,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 52.473,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 47.046,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 28.237,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 31.236,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 34.653,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 31.381,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 36.317,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 33.385,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 167.032,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 41.164,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 32.848,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 32.523,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 242.199,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 28.751,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 124.657,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 241.881,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 68.295,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 88.39,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 35.235,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 36.174,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 107.215,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 58.3,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 264.992,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 51.576,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 66.491,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 104.789,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 126.326,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 60.234,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 41.808,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 48.726,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 32.748,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 37.616,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 208.029,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 180.126,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 65.798,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 43.553,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 31.629,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 57.794,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 28.7,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 45.007,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 43.708,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 40.421,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 37.055,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 66.033,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 43.697,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 39.427,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 41.097,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 62.414,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 194.124,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 67.833,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 146.863,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 198.97,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 42.446,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 24.908,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "baseline",
+      "scenario": "local_read",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 26.237,
+      "stdout_bytes": 327,
+      "ok": true,
+      "response_tokens": 92
+    },
+    {
+      "binary": "candidate",
+      "scenario": "local_read",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 50.16,
+      "stdout_bytes": 373,
+      "ok": true,
+      "response_tokens": 114
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": -3,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 91.288,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.747,
+      "wait_ms": 77.844,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": -3,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 143.42,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 66.558,
+      "wait_ms": 75.886,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": -2,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 93.692,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 18.605,
+      "wait_ms": 74.462,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": -2,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 90.706,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 13.191,
+      "wait_ms": 77.08,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": -1,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 89.132,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.744,
+      "wait_ms": 75.922,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": -1,
+      "warmup": true,
+      "ok": true,
+      "elapsed_ms": 88.909,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.072,
+      "wait_ms": 76.37,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 0,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 93.244,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 14.47,
+      "wait_ms": 77.925,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 0,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 124.219,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 72.438,
+      "wait_ms": 46.859,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 1,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 88.947,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.046,
+      "wait_ms": 76.439,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 1,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 92.732,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 14.508,
+      "wait_ms": 77.505,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 2,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 124.169,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 23.17,
+      "wait_ms": 100.295,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 2,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.203,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 21.639,
+      "wait_ms": 75.125,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 3,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 87.488,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.775,
+      "wait_ms": 76.25,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 3,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 94.618,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 14.264,
+      "wait_ms": 79.934,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 4,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 199.33,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 122.047,
+      "wait_ms": 76.827,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 4,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 88.178,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 11.306,
+      "wait_ms": 76.419,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 5,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 89.138,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 11.767,
+      "wait_ms": 76.937,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 5,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.466,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 21.069,
+      "wait_ms": 75.322,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 6,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.684,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 20.672,
+      "wait_ms": 76.46,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 6,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.638,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.212,
+      "wait_ms": 84.708,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 7,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 195.128,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 114.876,
+      "wait_ms": 79.625,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 7,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 94.217,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 17.768,
+      "wait_ms": 75.831,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 8,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.602,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 15.498,
+      "wait_ms": 80.623,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 8,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 311.301,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 189.658,
+      "wait_ms": 121.164,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 9,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 299.572,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 214.115,
+      "wait_ms": 84.883,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 9,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 226.833,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 205.738,
+      "wait_ms": 20.509,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 10,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 96.156,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 19.973,
+      "wait_ms": 75.348,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 10,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 331.798,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 134.519,
+      "wait_ms": 196.803,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 11,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 481.721,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 387.386,
+      "wait_ms": 93.364,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 11,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 106.061,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 13.447,
+      "wait_ms": 92.177,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 12,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 235.542,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 137.924,
+      "wait_ms": 96.522,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 12,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 257.255,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 175.145,
+      "wait_ms": 81.389,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 13,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 135.687,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 60.405,
+      "wait_ms": 74.787,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 13,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 91.726,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.056,
+      "wait_ms": 79.246,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 14,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 117.069,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 33.956,
+      "wait_ms": 82.472,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 14,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 96.469,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 19.275,
+      "wait_ms": 76.781,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 15,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 92.507,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.015,
+      "wait_ms": 82.108,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 15,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 103.373,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 37.901,
+      "wait_ms": 65.091,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 16,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 88.658,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 9.53,
+      "wait_ms": 78.716,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 16,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 95.63,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.36,
+      "wait_ms": 82.909,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 17,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 99.3,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 22.411,
+      "wait_ms": 76.427,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 17,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 96.399,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.048,
+      "wait_ms": 83.91,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 18,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 128.396,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 52.363,
+      "wait_ms": 75.552,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 18,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.556,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 21.492,
+      "wait_ms": 75.593,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 19,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 106.151,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 28.543,
+      "wait_ms": 77.062,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 19,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 87.876,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.05,
+      "wait_ms": 75.367,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 20,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 91.859,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.289,
+      "wait_ms": 80.715,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 20,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 113.13,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 28.951,
+      "wait_ms": 83.718,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 21,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.078,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 20.141,
+      "wait_ms": 76.576,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 21,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 97.374,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 20.767,
+      "wait_ms": 76.232,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 22,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 88.756,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 12.44,
+      "wait_ms": 75.633,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 22,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 87.135,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.474,
+      "wait_ms": 76.306,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 23,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 87.114,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.527,
+      "wait_ms": 76.209,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 23,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 86.791,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 11.449,
+      "wait_ms": 74.967,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 24,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 116.247,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 9.533,
+      "wait_ms": 106.169,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 24,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 141.309,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 64.035,
+      "wait_ms": 76.887,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 25,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 89.482,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 11.525,
+      "wait_ms": 77.23,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 25,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 257.869,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 181.599,
+      "wait_ms": 75.857,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 26,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 151.981,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 43.014,
+      "wait_ms": 108.462,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 26,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 86.512,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.316,
+      "wait_ms": 75.741,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 27,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 109.584,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 10.127,
+      "wait_ms": 99.101,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 27,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 95.029,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 18.488,
+      "wait_ms": 76.148,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 28,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 150.473,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 73.372,
+      "wait_ms": 76.694,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 28,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 109.243,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 31.722,
+      "wait_ms": 77.124,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "delayed_dom_wait",
+      "sample": 29,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 153.371,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 77.116,
+      "wait_ms": 75.734,
+      "response_tokens": 20
+    },
+    {
+      "binary": "candidate",
+      "scenario": "delayed_dom_wait",
+      "sample": 29,
+      "warmup": false,
+      "ok": true,
+      "elapsed_ms": 106.641,
+      "stdout_bytes": 61,
+      "command_count": 2,
+      "arm_ms": 29.765,
+      "wait_ms": 76.313,
+      "response_tokens": 20
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 9.779,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": -3,
+      "warmup": true,
+      "elapsed_ms": 12.349,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 157.963,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": -2,
+      "warmup": true,
+      "elapsed_ms": 54.223,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 49.02,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": -1,
+      "warmup": true,
+      "elapsed_ms": 211.096,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 141.696,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 0,
+      "warmup": false,
+      "elapsed_ms": 35.361,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 15.427,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 1,
+      "warmup": false,
+      "elapsed_ms": 11.349,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 10.056,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 2,
+      "warmup": false,
+      "elapsed_ms": 9.771,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 9.661,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 3,
+      "warmup": false,
+      "elapsed_ms": 12.073,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 16.163,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 4,
+      "warmup": false,
+      "elapsed_ms": 23.267,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 11.185,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 5,
+      "warmup": false,
+      "elapsed_ms": 14.349,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 12.844,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 6,
+      "warmup": false,
+      "elapsed_ms": 10.848,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 17.329,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 7,
+      "warmup": false,
+      "elapsed_ms": 9.839,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 11.745,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 8,
+      "warmup": false,
+      "elapsed_ms": 11.795,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 13.573,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 9,
+      "warmup": false,
+      "elapsed_ms": 166.458,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 11.324,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 10,
+      "warmup": false,
+      "elapsed_ms": 12.669,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 15.959,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 11,
+      "warmup": false,
+      "elapsed_ms": 11.618,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 12.176,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 12,
+      "warmup": false,
+      "elapsed_ms": 15.154,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 24.495,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 13,
+      "warmup": false,
+      "elapsed_ms": 83.742,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 12.905,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 14,
+      "warmup": false,
+      "elapsed_ms": 26.211,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 13.22,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 15,
+      "warmup": false,
+      "elapsed_ms": 16.025,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 20.761,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 16,
+      "warmup": false,
+      "elapsed_ms": 17.28,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 14.085,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 17,
+      "warmup": false,
+      "elapsed_ms": 66.252,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 122.408,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 18,
+      "warmup": false,
+      "elapsed_ms": 58.572,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 34.394,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 19,
+      "warmup": false,
+      "elapsed_ms": 15.344,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 13.897,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 20,
+      "warmup": false,
+      "elapsed_ms": 10.789,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 11.274,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 21,
+      "warmup": false,
+      "elapsed_ms": 10.469,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 11.784,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 22,
+      "warmup": false,
+      "elapsed_ms": 12.523,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 16.101,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 23,
+      "warmup": false,
+      "elapsed_ms": 12.289,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 16.058,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 24,
+      "warmup": false,
+      "elapsed_ms": 12.409,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 16.074,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 25,
+      "warmup": false,
+      "elapsed_ms": 14.053,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 15.993,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 26,
+      "warmup": false,
+      "elapsed_ms": 41.61,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 71.299,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 27,
+      "warmup": false,
+      "elapsed_ms": 13.168,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 11.763,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 28,
+      "warmup": false,
+      "elapsed_ms": 12.837,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "baseline",
+      "scenario": "synthetic_cache_hit",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 10.417,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    },
+    {
+      "binary": "candidate",
+      "scenario": "synthetic_cache_hit",
+      "sample": 29,
+      "warmup": false,
+      "elapsed_ms": 14.816,
+      "stdout_bytes": 636,
+      "ok": true,
+      "response_tokens": 139,
+      "primed_cache_unchanged": true
+    }
+  ]
+}

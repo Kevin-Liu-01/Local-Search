@@ -1,0 +1,289 @@
+{
+  "recorded_at": "2026-12-30T10:32:30.341775+00:00",
+  "binary": {
+    "version": "lsearch 0.4.0",
+    "sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b"
+  },
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "load_average_end": [
+      31.59326171875,
+      31.611328125,
+      28.80224609375
+    ]
+  },
+  "method": {
+    "tokenizer": "o200k_base",
+    "engine": "bing",
+    "planned": 24,
+    "search": "visible command plus compact JSON stdout",
+    "snapshot": "lsearch snapshot of the same loaded results page at its default limit of 250 interactive elements",
+    "excluded": "screenshot image tokens",
+    "blocked_policy": "stop after the first blocked request; no retries or bypass",
+    "profile": "fresh isolated headless Chrome; no personal logins"
+  },
+  "setup": {
+    "ok": true,
+    "elapsed_ms": 842.99
+  },
+  "cleanup": {
+    "ok": true,
+    "elapsed_ms": 1311.274
+  },
+  "summary": {
+    "3": {
+      "attempted": 12,
+      "usable": 12,
+      "median_search_tokens": 264.5,
+      "median_snapshot_tokens": 6500.0,
+      "median_paired_reduction_percent": 96.0
+    },
+    "10": {
+      "attempted": 12,
+      "usable": 11,
+      "median_search_tokens": 621,
+      "median_snapshot_tokens": 6466,
+      "median_paired_reduction_percent": 90.0
+    }
+  },
+  "rows": [
+    {
+      "engine": "bing",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 279,
+      "snapshot_tokens": 6475
+    },
+    {
+      "engine": "bing",
+      "query": "chrome devtools protocol remote debugging",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 44,
+      "search_tokens": 289,
+      "snapshot_tokens": 6913
+    },
+    {
+      "engine": "bing",
+      "query": "tokio runtime docs.rs",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 44,
+      "search_tokens": 286,
+      "snapshot_tokens": 6661
+    },
+    {
+      "engine": "bing",
+      "query": "firecrawl alternatives",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 227,
+      "snapshot_tokens": 6371
+    },
+    {
+      "engine": "bing",
+      "query": "github agent browser",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 44,
+      "search_tokens": 249,
+      "snapshot_tokens": 6363
+    },
+    {
+      "engine": "bing",
+      "query": "openai responses api docs",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 231,
+      "snapshot_tokens": 6217
+    },
+    {
+      "engine": "bing",
+      "query": "best static site generator",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 281,
+      "snapshot_tokens": 6591
+    },
+    {
+      "engine": "bing",
+      "query": "local first software",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 233,
+      "snapshot_tokens": 6427
+    },
+    {
+      "engine": "bing",
+      "query": "princeton computer science curriculum",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 236,
+      "snapshot_tokens": 6525
+    },
+    {
+      "engine": "bing",
+      "query": "coffee shops san francisco",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 258,
+      "snapshot_tokens": 6743
+    },
+    {
+      "engine": "bing",
+      "query": "weather los angeles tomorrow",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 44,
+      "search_tokens": 299,
+      "snapshot_tokens": 7369
+    },
+    {
+      "engine": "bing",
+      "query": "latest sqlite release",
+      "limit": 3,
+      "ok": true,
+      "result_count": 3,
+      "snapshot_elements": 43,
+      "search_tokens": 271,
+      "snapshot_tokens": 6409
+    },
+    {
+      "engine": "bing",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 698,
+      "snapshot_tokens": 6466
+    },
+    {
+      "engine": "bing",
+      "query": "chrome devtools protocol remote debugging",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 44,
+      "search_tokens": 621,
+      "snapshot_tokens": 6916
+    },
+    {
+      "engine": "bing",
+      "query": "tokio runtime docs.rs",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 44,
+      "search_tokens": 686,
+      "snapshot_tokens": 6664
+    },
+    {
+      "engine": "bing",
+      "query": "firecrawl alternatives",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 571,
+      "snapshot_tokens": 6353
+    },
+    {
+      "engine": "bing",
+      "query": "github agent browser",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 44,
+      "search_tokens": 493,
+      "snapshot_tokens": 6354
+    },
+    {
+      "engine": "bing",
+      "query": "openai responses api docs",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 19,
+      "search_tokens": 522,
+      "snapshot_tokens": 2111
+    },
+    {
+      "engine": "bing",
+      "query": "best static site generator",
+      "limit": 10,
+      "ok": false,
+      "error": "protocol_error"
+    },
+    {
+      "engine": "bing",
+      "query": "local first software",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 640,
+      "snapshot_tokens": 6427
+    },
+    {
+      "engine": "bing",
+      "query": "princeton computer science curriculum",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 578,
+      "snapshot_tokens": 6504
+    },
+    {
+      "engine": "bing",
+      "query": "coffee shops san francisco",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 681,
+      "snapshot_tokens": 6731
+    },
+    {
+      "engine": "bing",
+      "query": "weather los angeles tomorrow",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 44,
+      "search_tokens": 757,
+      "snapshot_tokens": 7339
+    },
+    {
+      "engine": "bing",
+      "query": "latest sqlite release",
+      "limit": 10,
+      "ok": true,
+      "result_count": 10,
+      "snapshot_elements": 43,
+      "search_tokens": 620,
+      "snapshot_tokens": 6391
+    }
+  ]
+}

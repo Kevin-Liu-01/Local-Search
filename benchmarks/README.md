@@ -2,13 +2,17 @@
 
 ## Search measurements
 
-Start with the [September 29 search benchmark](search-2026-09-29.md): published
-local-search, live Bing searches, and freshly measured hosted providers. The
-context chart joins successful samples on both query and result depth. It does
+Start with the [December 30 benchmark](search-2026-12-30.md) of local-search
+0.4.0, which the site cites. It covers search time, startup, output size and the
+0.3.0 comparison, and called no hosted API.
+
+The [September 29 search benchmark](search-2026-09-29.md) has the latest hosted
+provider run, with one snippet cap for every provider. Its context chart joins successful samples on both query and result depth. It does
 not compare different provider subsets or mix cached and uncached latency.
 
 `search.py` owns fresh-profile local engine measurements and verified cache
-reuse. `comparison.py` builds the shared-success context comparison. The A/B
+reuse. `context.py` compares the tokens of a search with a snapshot of the same
+results page. `comparison.py` builds the shared-success context comparison. The A/B
 runner below is for engineering investigations, not the public product summary.
 
 ## Baseline versus candidate

@@ -1,0 +1,234 @@
+{
+  "recorded_at": "2026-12-30T10:32:41.880824+00:00",
+  "binary": {
+    "version": "lsearch 0.4.0",
+    "sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b",
+    "bytes": 1355968,
+    "unchanged": true
+  },
+  "environment": {
+    "os": "Darwin",
+    "os_release": "25.4.0",
+    "machine": "arm64",
+    "load_average_start": [
+      39.0810546875,
+      33.28955078125,
+      29.451171875
+    ],
+    "load_average_end": [
+      44.93212890625,
+      34.85986328125,
+      30.07763671875
+    ]
+  },
+  "method": {
+    "queries": [
+      "rust async cancellation"
+    ],
+    "limits": [
+      3,
+      10
+    ],
+    "uncached": "empty local-search cache for each query/depth; browser and OS caches not flushed",
+    "cached": "immediate identical repeat; results equal, cache files present and unchanged",
+    "latency": "CLI wall time including process startup; browser launch excluded; one sample per query/depth",
+    "order": "engines sequential; depth 3 then 10; uncached then cached for each query",
+    "tokenizer": "o200k_base",
+    "equal_budget_tokens": "common query/limit request plus rank/title/url/snippet JSON; max 120 snippet characters",
+    "blocked_policy": "stop an engine after its first blocked request; no retries or bypass",
+    "profile": "fresh isolated headless Chrome per engine; no personal logins"
+  },
+  "engines": {
+    "google": {
+      "setup": {
+        "ok": true,
+        "elapsed_ms": 588.363
+      },
+      "browser": "Chrome/159.0.8154.113",
+      "cleanup": {
+        "ok": true,
+        "elapsed_ms": 414.212
+      },
+      "uncached": {
+        "planned": 2,
+        "attempted": 2,
+        "usable": 0,
+        "failed": 2,
+        "skipped": 0,
+        "depth_fulfilled": 0
+      },
+      "cached": {
+        "planned": 2,
+        "attempted": 0,
+        "usable": 0,
+        "failed": 0,
+        "skipped": 2,
+        "depth_fulfilled": 0
+      }
+    },
+    "brave": {
+      "setup": {
+        "ok": true,
+        "elapsed_ms": 1117.852
+      },
+      "browser": "Chrome/159.0.8154.113",
+      "cleanup": {
+        "ok": true,
+        "elapsed_ms": 3218.521
+      },
+      "uncached": {
+        "planned": 2,
+        "attempted": 1,
+        "usable": 0,
+        "failed": 1,
+        "skipped": 1,
+        "depth_fulfilled": 0
+      },
+      "cached": {
+        "planned": 2,
+        "attempted": 0,
+        "usable": 0,
+        "failed": 0,
+        "skipped": 2,
+        "depth_fulfilled": 0
+      }
+    },
+    "duckduckgo": {
+      "setup": {
+        "ok": true,
+        "elapsed_ms": 833.612
+      },
+      "browser": "Chrome/159.0.8154.113",
+      "cleanup": {
+        "ok": true,
+        "elapsed_ms": 480.893
+      },
+      "uncached": {
+        "planned": 2,
+        "attempted": 1,
+        "usable": 0,
+        "failed": 1,
+        "skipped": 1,
+        "depth_fulfilled": 0
+      },
+      "cached": {
+        "planned": 2,
+        "attempted": 0,
+        "usable": 0,
+        "failed": 0,
+        "skipped": 2,
+        "depth_fulfilled": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "engine": "google",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "uncached",
+      "ok": false,
+      "elapsed_ms": 702.403,
+      "error": "protocol_error"
+    },
+    {
+      "engine": "google",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "uncached_failed"
+    },
+    {
+      "engine": "google",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "uncached",
+      "ok": false,
+      "elapsed_ms": 508.193,
+      "error": "protocol_error"
+    },
+    {
+      "engine": "google",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "uncached_failed"
+    },
+    {
+      "engine": "brave",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "uncached",
+      "ok": false,
+      "elapsed_ms": 10296.076,
+      "error": "blocked_or_missing_blocked_flag"
+    },
+    {
+      "engine": "brave",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "uncached_failed"
+    },
+    {
+      "engine": "brave",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "uncached",
+      "ok": false,
+      "skipped": true,
+      "reason": "blocked"
+    },
+    {
+      "engine": "brave",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "blocked"
+    },
+    {
+      "engine": "duckduckgo",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "uncached",
+      "ok": false,
+      "elapsed_ms": 338.003,
+      "error": "blocked_or_missing_blocked_flag"
+    },
+    {
+      "engine": "duckduckgo",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "uncached_failed"
+    },
+    {
+      "engine": "duckduckgo",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "uncached",
+      "ok": false,
+      "skipped": true,
+      "reason": "blocked"
+    },
+    {
+      "engine": "duckduckgo",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "mode": "cached",
+      "ok": false,
+      "skipped": true,
+      "reason": "blocked"
+    }
+  ]
+}

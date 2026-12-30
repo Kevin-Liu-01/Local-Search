@@ -1,0 +1,664 @@
+{
+  "method": {
+    "date": "2026-12-30",
+    "binary_sha256": "470777dec6e1a2dd9aa39dfe6ff19d7b18cb404d2f560b94b6bdc32c659d130b",
+    "engine": "bing",
+    "local_cache": "disabled for every request with --no-cache; not mixed cold/cache latency",
+    "provider_order": "sequential; not randomized; provider/order/network effects remain",
+    "encoding": "o200k_base",
+    "queries": [
+      "rust async cancellation",
+      "chrome devtools protocol remote debugging",
+      "tokio runtime docs.rs",
+      "firecrawl alternatives",
+      "github agent browser",
+      "openai responses api docs",
+      "best static site generator",
+      "local first software",
+      "princeton computer science curriculum",
+      "coffee shops san francisco",
+      "weather los angeles tomorrow",
+      "latest sqlite release"
+    ],
+    "limits": [
+      3,
+      10
+    ],
+    "token_scope": "serialized request shape plus raw or normalized JSON response",
+    "native_tokens": "actual provider request object once plus native snippets/highlights; different content budgets",
+    "equal_budget_tokens": "common {query,limit} request once plus normalized results with each snippet truncated to the same maximum",
+    "equal_snippet_chars": 120,
+    "equal_budget_caveat": "Equal maximum length does not equalize relevance, source ranking, or actual content length.",
+    "content": {
+      "lsearch": "search snippets",
+      "exa": "highlights",
+      "brave": "descriptions",
+      "tavily": "basic-search content",
+      "firecrawl": "descriptions without scrapeOptions"
+    }
+  },
+  "active_providers": [
+    "lsearch"
+  ],
+  "missing_credentials": {},
+  "pricing": {
+    "lsearch": {
+      "usd_per_request": 0.0
+    }
+  },
+  "pricing_date": "2026-07-21",
+  "pricing_note": "Historical estimates, not verified current prices or an actual invoice. Failed requests may incur charges.",
+  "summary": {
+    "lsearch": {
+      "runs": 24,
+      "successful": 24,
+      "fulfilled_requested_depth": 24,
+      "result_count": {
+        "min": 3.0,
+        "median": 6.5,
+        "mean": 6.5,
+        "max": 10.0
+      },
+      "raw_total_tokens": {
+        "min": 225.0,
+        "median": 410.0,
+        "mean": 452.21,
+        "max": 764.0
+      },
+      "raw_tokens_per_result": {
+        "min": 52.3,
+        "median": 75.66499999999999,
+        "mean": 75.52,
+        "max": 99.0
+      },
+      "normalized_total_tokens": {
+        "min": 156.0,
+        "median": 316.0,
+        "mean": 359.12,
+        "max": 648.0
+      },
+      "normalized_tokens_per_result": {
+        "min": 40.8,
+        "median": 56.75,
+        "mean": 58.04,
+        "max": 74.67
+      },
+      "latency_ms": {
+        "min": 133.6,
+        "median": 187.0,
+        "mean": 261.77,
+        "max": 1355.6
+      },
+      "equal_budget_total_tokens": {
+        "min": 152.0,
+        "median": 312.0,
+        "mean": 355.12,
+        "max": 644.0
+      },
+      "equal_budget_tokens_per_result": {
+        "min": 40.4,
+        "median": 56.35,
+        "mean": 57.17,
+        "max": 73.33
+      },
+      "estimated_attempt_cost_total": {
+        "usd": 0.0
+      }
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "provider": "lsearch",
+      "query": "rust async cancellation",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 15,
+      "raw_response_tokens": 262,
+      "raw_total_tokens": 277,
+      "raw_tokens_per_result": 92.33,
+      "normalized_response_tokens": 195,
+      "normalized_total_tokens": 210,
+      "normalized_tokens_per_result": 70.0,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 206,
+      "equal_budget_tokens_per_result": 68.67,
+      "latency_ms": 1355.6,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "chrome devtools protocol remote debugging",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 18,
+      "raw_response_tokens": 269,
+      "raw_total_tokens": 287,
+      "raw_tokens_per_result": 95.67,
+      "normalized_response_tokens": 193,
+      "normalized_total_tokens": 211,
+      "normalized_tokens_per_result": 70.33,
+      "common_request_tokens": 14,
+      "equal_budget_total_tokens": 207,
+      "equal_budget_tokens_per_result": 69.0,
+      "latency_ms": 279.3,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "tokio runtime docs.rs",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 17,
+      "raw_response_tokens": 267,
+      "raw_total_tokens": 284,
+      "raw_tokens_per_result": 94.67,
+      "normalized_response_tokens": 195,
+      "normalized_total_tokens": 212,
+      "normalized_tokens_per_result": 70.67,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 208,
+      "equal_budget_tokens_per_result": 69.33,
+      "latency_ms": 167.2,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "firecrawl alternatives",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 15,
+      "raw_response_tokens": 210,
+      "raw_total_tokens": 225,
+      "raw_tokens_per_result": 75.0,
+      "normalized_response_tokens": 146,
+      "normalized_total_tokens": 161,
+      "normalized_tokens_per_result": 53.67,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 157,
+      "equal_budget_tokens_per_result": 52.33,
+      "latency_ms": 181.8,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "github agent browser",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 15,
+      "raw_response_tokens": 232,
+      "raw_total_tokens": 247,
+      "raw_tokens_per_result": 82.33,
+      "normalized_response_tokens": 169,
+      "normalized_total_tokens": 184,
+      "normalized_tokens_per_result": 61.33,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 180,
+      "equal_budget_tokens_per_result": 60.0,
+      "latency_ms": 174.4,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "openai responses api docs",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 17,
+      "raw_response_tokens": 212,
+      "raw_total_tokens": 229,
+      "raw_tokens_per_result": 76.33,
+      "normalized_response_tokens": 139,
+      "normalized_total_tokens": 156,
+      "normalized_tokens_per_result": 52.0,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 152,
+      "equal_budget_tokens_per_result": 50.67,
+      "latency_ms": 398.3,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "best static site generator",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 16,
+      "raw_response_tokens": 263,
+      "raw_total_tokens": 279,
+      "raw_tokens_per_result": 93.0,
+      "normalized_response_tokens": 190,
+      "normalized_total_tokens": 206,
+      "normalized_tokens_per_result": 68.67,
+      "common_request_tokens": 12,
+      "equal_budget_total_tokens": 202,
+      "equal_budget_tokens_per_result": 67.33,
+      "latency_ms": 196.5,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "local first software",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 15,
+      "raw_response_tokens": 216,
+      "raw_total_tokens": 231,
+      "raw_tokens_per_result": 77.0,
+      "normalized_response_tokens": 146,
+      "normalized_total_tokens": 161,
+      "normalized_tokens_per_result": 53.67,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 157,
+      "equal_budget_tokens_per_result": 52.33,
+      "latency_ms": 216.9,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "princeton computer science curriculum",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 17,
+      "raw_response_tokens": 217,
+      "raw_total_tokens": 234,
+      "raw_tokens_per_result": 78.0,
+      "normalized_response_tokens": 144,
+      "normalized_total_tokens": 161,
+      "normalized_tokens_per_result": 53.67,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 157,
+      "equal_budget_tokens_per_result": 52.33,
+      "latency_ms": 177.2,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "coffee shops san francisco",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 17,
+      "raw_response_tokens": 239,
+      "raw_total_tokens": 256,
+      "raw_tokens_per_result": 85.33,
+      "normalized_response_tokens": 167,
+      "normalized_total_tokens": 184,
+      "normalized_tokens_per_result": 61.33,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 180,
+      "equal_budget_tokens_per_result": 60.0,
+      "latency_ms": 305.2,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "weather los angeles tomorrow",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 16,
+      "raw_response_tokens": 281,
+      "raw_total_tokens": 297,
+      "raw_tokens_per_result": 99.0,
+      "normalized_response_tokens": 208,
+      "normalized_total_tokens": 224,
+      "normalized_tokens_per_result": 74.67,
+      "common_request_tokens": 12,
+      "equal_budget_total_tokens": 220,
+      "equal_budget_tokens_per_result": 73.33,
+      "latency_ms": 412.9,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "latest sqlite release",
+      "limit": 3,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 3,
+      "request_tokens": 15,
+      "raw_response_tokens": 255,
+      "raw_total_tokens": 270,
+      "raw_tokens_per_result": 90.0,
+      "normalized_response_tokens": 191,
+      "normalized_total_tokens": 206,
+      "normalized_tokens_per_result": 68.67,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 202,
+      "equal_budget_tokens_per_result": 67.33,
+      "latency_ms": 222.3,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "rust async cancellation",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 15,
+      "raw_response_tokens": 681,
+      "raw_total_tokens": 696,
+      "raw_tokens_per_result": 69.6,
+      "normalized_response_tokens": 565,
+      "normalized_total_tokens": 580,
+      "normalized_tokens_per_result": 58.0,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 576,
+      "equal_budget_tokens_per_result": 57.6,
+      "latency_ms": 136.9,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "chrome devtools protocol remote debugging",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 18,
+      "raw_response_tokens": 624,
+      "raw_total_tokens": 642,
+      "raw_tokens_per_result": 64.2,
+      "normalized_response_tokens": 502,
+      "normalized_total_tokens": 520,
+      "normalized_tokens_per_result": 52.0,
+      "common_request_tokens": 14,
+      "equal_budget_total_tokens": 516,
+      "equal_budget_tokens_per_result": 51.6,
+      "latency_ms": 188.0,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "tokio runtime docs.rs",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 17,
+      "raw_response_tokens": 717,
+      "raw_total_tokens": 734,
+      "raw_tokens_per_result": 73.4,
+      "normalized_response_tokens": 599,
+      "normalized_total_tokens": 616,
+      "normalized_tokens_per_result": 61.6,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 612,
+      "equal_budget_tokens_per_result": 61.2,
+      "latency_ms": 328.0,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "firecrawl alternatives",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 15,
+      "raw_response_tokens": 567,
+      "raw_total_tokens": 582,
+      "raw_tokens_per_result": 58.2,
+      "normalized_response_tokens": 458,
+      "normalized_total_tokens": 473,
+      "normalized_tokens_per_result": 47.3,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 469,
+      "equal_budget_tokens_per_result": 46.9,
+      "latency_ms": 156.6,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "github agent browser",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 15,
+      "raw_response_tokens": 508,
+      "raw_total_tokens": 523,
+      "raw_tokens_per_result": 52.3,
+      "normalized_response_tokens": 408,
+      "normalized_total_tokens": 423,
+      "normalized_tokens_per_result": 42.3,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 419,
+      "equal_budget_tokens_per_result": 41.9,
+      "latency_ms": 214.6,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "openai responses api docs",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 17,
+      "raw_response_tokens": 510,
+      "raw_total_tokens": 527,
+      "raw_tokens_per_result": 52.7,
+      "normalized_response_tokens": 391,
+      "normalized_total_tokens": 408,
+      "normalized_tokens_per_result": 40.8,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 404,
+      "equal_budget_tokens_per_result": 40.4,
+      "latency_ms": 180.6,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "best static site generator",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 16,
+      "raw_response_tokens": 668,
+      "raw_total_tokens": 684,
+      "raw_tokens_per_result": 68.4,
+      "normalized_response_tokens": 539,
+      "normalized_total_tokens": 555,
+      "normalized_tokens_per_result": 55.5,
+      "common_request_tokens": 12,
+      "equal_budget_total_tokens": 551,
+      "equal_budget_tokens_per_result": 55.1,
+      "latency_ms": 137.9,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "local first software",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 15,
+      "raw_response_tokens": 631,
+      "raw_total_tokens": 646,
+      "raw_tokens_per_result": 64.6,
+      "normalized_response_tokens": 515,
+      "normalized_total_tokens": 530,
+      "normalized_tokens_per_result": 53.0,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 526,
+      "equal_budget_tokens_per_result": 52.6,
+      "latency_ms": 176.9,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "princeton computer science curriculum",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 17,
+      "raw_response_tokens": 570,
+      "raw_total_tokens": 587,
+      "raw_tokens_per_result": 58.7,
+      "normalized_response_tokens": 445,
+      "normalized_total_tokens": 462,
+      "normalized_tokens_per_result": 46.2,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 458,
+      "equal_budget_tokens_per_result": 45.8,
+      "latency_ms": 209.0,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "coffee shops san francisco",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 17,
+      "raw_response_tokens": 688,
+      "raw_total_tokens": 705,
+      "raw_tokens_per_result": 70.5,
+      "normalized_response_tokens": 570,
+      "normalized_total_tokens": 587,
+      "normalized_tokens_per_result": 58.7,
+      "common_request_tokens": 13,
+      "equal_budget_total_tokens": 583,
+      "equal_budget_tokens_per_result": 58.3,
+      "latency_ms": 146.7,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "weather los angeles tomorrow",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 16,
+      "raw_response_tokens": 748,
+      "raw_total_tokens": 764,
+      "raw_tokens_per_result": 76.4,
+      "normalized_response_tokens": 632,
+      "normalized_total_tokens": 648,
+      "normalized_tokens_per_result": 64.8,
+      "common_request_tokens": 12,
+      "equal_budget_total_tokens": 644,
+      "equal_budget_tokens_per_result": 64.4,
+      "latency_ms": 186.0,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    },
+    {
+      "provider": "lsearch",
+      "query": "latest sqlite release",
+      "limit": 10,
+      "ok": true,
+      "fulfilled_requested_depth": true,
+      "result_count": 10,
+      "request_tokens": 15,
+      "raw_response_tokens": 632,
+      "raw_total_tokens": 647,
+      "raw_tokens_per_result": 64.7,
+      "normalized_response_tokens": 526,
+      "normalized_total_tokens": 541,
+      "normalized_tokens_per_result": 54.1,
+      "common_request_tokens": 11,
+      "equal_budget_total_tokens": 537,
+      "equal_budget_tokens_per_result": 53.7,
+      "latency_ms": 133.6,
+      "usage": null,
+      "estimated_cost": {
+        "usd": 0.0
+      }
+    }
+  ]
+}
