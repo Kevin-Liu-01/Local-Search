@@ -4,6 +4,7 @@ import "./browser-workflow.css";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Box, plugSpot } from "@/components/box";
 import { AGENTS, ChromeColorBrandIcon, CheckIcon, ENGINES, GlobeIcon, LockIcon, SearchIcon } from "@/components/icons";
+import { Plug } from "@/components/plug";
 import { traces } from "@/lib/traces";
 
 const search = traces[0];
@@ -193,7 +194,7 @@ export function BrowserWorkflow() {
               onEngine={searchWith}
               plugs={
                 <ul aria-label="Agents">
-                  {AGENTS.map(({ name, Icon }, index) => <li className="plug" key={name} data-on={index === demo.agent || undefined} style={plugSpot("demo", index)}><Icon size={30} /><span className="sr-only">{name}{index === demo.agent && ", in use"}</span></li>)}
+                  {AGENTS.map(({ name, Icon }, index) => <Plug key={name} on={index === demo.agent} spot={plugSpot("demo", index)}><Icon size={30} /><span className="sr-only">{name}{index === demo.agent && ", in use"}</span></Plug>)}
                 </ul>
               }
               glass={<code key={run}>{command.map((part) => <Fragment key={part}><span>{part.split(/(?<=\/)/).map((piece, index) => <Fragment key={index}>{piece}<wbr /></Fragment>)}</span> </Fragment>)}</code>}

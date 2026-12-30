@@ -132,8 +132,11 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 
 ## Shape and spacing
 
+- On a laptop each section fits on one screen. Measure a change at 1440x900 and
+  1440x790. Pictures take their height from the window with `svh`, and section
+  headings use `--display`.
 - Plates run to `--gap` (12px, 8px on phones) from the window edge and from each
-  other, and have `--plate` corners (32 to 56px). Areas inside a plate use
+  other, and have `--plate` corners (32 to 48px). Areas inside a plate use
   `--panel` corners. Controls are pills or large rounded keys.
 - One level of area inside a plate is enough. Do not stack cards in cards.
 - Every target is at least 42px, and 44px or more outside the box's glass.
@@ -150,7 +153,13 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - `render.mjs` writes the pictures and `lib/box-views.json`, the position of the
   glass, readout, lamps and sockets as percentages. The page never hard-codes
   those positions.
-- There are four pictures: wide, tall for the hero at 680px and below, demo with
+- The four springs are a picture of their own, `box-spring`. `components/plug.tsx`
+  cuts it into slices and leans each one more than the last, so a pressed agent
+  swings on its spring and settles in about two seconds. It is only play, so it
+  is not a button. Reduced motion turns it off.
+- No shadow falls on the glass of the front views, because it would draw a line
+  across the live controls.
+- There are four pictures of the box: wide, tall for the hero at 680px and below, demo with
   lamps large enough to press, and turned for the closing plate. Wide and tall
   come in light and dark.
 - `components/box.tsx` draws the box with live parts. The hero and the demo both
@@ -161,8 +170,8 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
   tiles on the sockets. The turned view has four cables, each plugged into an
   agent block. The turned box faces left, toward the install panel.
 - Copying starts at the pressed key: a wave of light crosses the glass, the
-  lamps light in turn, the readout says Copied and moves on to Paste. The box is
-  still at all other times.
+  lamps light in turn, the readout says Copied and moves on to Paste. Apart from a
+  pressed agent, the box is still at all other times.
 
 ## Page sections
 
@@ -202,6 +211,7 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 ### Workflow
 
+- On a wide screen the example tabs sit beside the heading.
 - The demo shows one request from start to end in four numbered steps: You ask,
   Your agent runs lsearch, Chrome does it, You get the answer. The box in step 2
   shows the command, the lit engine and the count.

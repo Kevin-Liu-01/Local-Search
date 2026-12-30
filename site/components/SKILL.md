@@ -13,6 +13,7 @@ Show the CLI-to-browser-to-output relationship using recognizable, readable UI.
 <!-- agent-docs:fill:model -->
 browser-workflow plays three examples in four steps: request, command, browser, answer.
 box places live parts on the rendered box; hero-box and browser-workflow use it.
+plug is one agent on its spring, which swings when pressed.
 install-control is the one Cargo/npm/Agent control; install-panel and install-pill reuse it.
 browser-connection explains existing Chrome approval versus a persistent separate
 profile, with visible commands and native setup disclosures.

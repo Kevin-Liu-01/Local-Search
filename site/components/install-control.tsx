@@ -28,7 +28,7 @@ export function InstallControl({ state, runs, copy }: { state: CopyState; runs: 
   const { shown, copied, paste } = INSTALLERS[installer];
   return (
     <div className="install" data-installer={installer}>
-      {runs > 0 && <span className="install__wave" key={runs} aria-hidden="true" />}
+      {runs > 0 && <span className="install__glow" key={runs} aria-hidden="true"><span className="install__wave" /></span>}
       <div className="install__choice" role="group" aria-label="Choose how to install">
         <span className="install__thumb" aria-hidden="true" />
         {managers.map(({ id, name, Icon }) => (

@@ -1,6 +1,6 @@
 .site-footer { container: footer / inline-size; margin: 0 var(--gap) var(--gap); padding: var(--gap) var(--gap) 30px; border-radius: var(--plate); color: #d6faf5; background: #03191b; overflow: hidden; }
 .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
-.footer-links a { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: clamp(180px, 17vw, 250px); padding: clamp(20px, 2.2vw, 34px); border-radius: calc(var(--plate) - var(--gap)); color: #04201f; font-size: clamp(24px, 2.6vw, 42px); font-weight: 750; letter-spacing: -.045em; line-height: 1; text-decoration: none; }
+.footer-links a { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: clamp(130px, 10.5vw, 170px); padding: clamp(18px, 1.6vw, 26px); border-radius: calc(var(--plate) - var(--gap)); color: #04201f; font-size: clamp(23px, 2vw, 32px); font-weight: 750; letter-spacing: -.045em; line-height: 1; text-decoration: none; }
 .footer-links a:nth-child(1) { background: #6fe6f0; }
 .footer-links a:nth-child(2) { background: #f3fffd; }
 .footer-links a:nth-child(3) { background: #ffc4bf; }
@@ -8,7 +8,7 @@
 .footer-links a > :first-child { transform-origin: 0 100%; transition: transform .5s var(--spring); }
 .footer-links a > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .footer-links a > span:last-child svg { transition: transform .5s var(--spring); }
-.footer-name { display: block; margin: clamp(30px, 5cqw, 80px) 1.4cqw clamp(24px, 3.4cqw, 54px); }
+.footer-name { display: block; margin: clamp(24px, 2.6cqw, 48px) auto clamp(18px, 1.8cqw, 32px); width: min(97cqw, 150svh); }
 .footer-name img { display: block; width: 100%; height: auto; transition: transform .6s var(--spring); }
 .footer-small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding: 0 clamp(12px, 2vw, 34px); color: #9cc9c5; font-size: 16px; }
 .footer-small a { color: #d6faf5; }
@@ -19,6 +19,6 @@
 }
 @media (max-width: 900px) {
   .footer-links { grid-template-columns: 1fr 1fr; }
-  .footer-links a { min-height: 164px; border-radius: 26px; }
+  .footer-links a { min-height: 124px; border-radius: 26px; }
   .footer-small { flex-direction: column; }
 }

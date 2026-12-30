@@ -24,6 +24,8 @@ const decimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maxim
 const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const shown = (provider: (typeof providers)[number], metric: Metric) => metric === "cost" ? provider.costLabel : metric === "latency" ? `${(provider.latency / 1000).toFixed(2)} s` : whole.format(provider.tokens);
 
+const note = (metric: Metric) => `${metrics[metric].description} local-search was measured on ${LOCAL_DATE} and the paid APIs on ${HOSTED_DATE}.`;
+
 export function BenchmarkComparison() {
   const [metric, setMetric] = useState<Metric>("cost");
   const selected = metrics[metric];
@@ -50,7 +52,7 @@ export function BenchmarkComparison() {
             );
           })}
         </ol>
-        <p className="bench-note">{selected.description} local-search was measured on {LOCAL_DATE} and the paid APIs on {HOSTED_DATE}.</p>
+        <p className="bench-note" data-longest={note("tokens")}><span>{note(metric)}</span></p>
       </div>
 
       <div className="context">

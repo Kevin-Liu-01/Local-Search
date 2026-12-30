@@ -1,6 +1,6 @@
 /* The box takes the height that the header, the headline and four beats leave, so the whole hero fits on one screen. */
 .hero-box { width: min(100%, 1180px, (100svh - var(--hero-rest)) * var(--w-ratio)); min-width: min(100%, 580px); margin: calc(var(--beat) + 36px) auto 0; }
-.hero-box .plug { gap: 8px; width: 17.4cqw; height: 50px; font-size: 16px; font-weight: 740; letter-spacing: -.035em; white-space: nowrap; }
+.hero-box .plug__tile { gap: 8px; width: 17.4cqw; height: 50px; font-size: 16px; font-weight: 740; letter-spacing: -.035em; white-space: nowrap; }
 .hero-box .box__glass { padding: 2.4% 2.2%; }
 .hero-box .box__glass .install__command { font-size: clamp(20px, 5.9cqw, 46px); }
 .hero-box .box__glass .install:not([data-installer="cargo"]) .install__command { font-size: clamp(18px, 4.9cqw, 40px); }
@@ -18,8 +18,8 @@
 
 /* Under this width the plugs are too close together for names. */
 @container box (max-width: 819px) {
-  .hero-box .plug { width: 56px; height: 56px; }
-  .hero-box .plug > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero-box .plug__tile { width: 56px; height: 56px; }
+  .hero-box .plug__tile > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @container box (max-width: 719px) {
   .hero-box .box__readout ol { padding-inline: 6cqw; }
@@ -46,6 +46,6 @@
   .hero-box .box__readout .result-key { width: 34px; height: 34px; border-radius: 10px; font-size: 19px; }
 }
 @media (max-width: 359px) {
-  .hero-box .plug { width: 48px; height: 48px; border-radius: 16px; }
+  .hero-box .plug__tile { width: 48px; height: 48px; border-radius: 16px; }
   .hero-box .box__readout li:not([data-state="next"]) > span:last-child { position: absolute; clip-path: inset(50%); }
 }

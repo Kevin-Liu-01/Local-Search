@@ -1,5 +1,5 @@
 // Renders scene.js to public/hero/: the wide and tall front views for the light and dark page, the demo's front view,
-// the turned view for the closing panel, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the metal logo, the
+// the turned view for the closing panel, a spring for the page to bend, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the metal logo, the
 // footer's name, the words agent and browser, and the social card's headline. It also writes lib/box-views.json,
 // which tells the page where the glass, lamps and sockets sit. three and playwright-core are not site dependencies, so
 // name a folder whose node_modules has each, and have Chrome and cwebp installed:
@@ -22,6 +22,8 @@ const pictures = [
   ["tall", "dark"],
   ["demo", "light"],
   ["turned", "light"],
+  ["spring", "light"],
+  ["spring", "dark"],
 ];
 
 const HEADLINE = "Let your agent|use your|browser."; // the page's h1, one line after another

@@ -31,12 +31,12 @@
   --amber: #ffc651;
   --plate-ink: #0a1a2b;
   --page: 28px;
-  --pad: clamp(24px, 3.4vw, 56px);
-  --plate: clamp(32px, 3.6vw, 56px);
+  --pad: clamp(24px, 2.8vw, 48px);
+  --plate: clamp(32px, 3vw, 48px);
   --panel: clamp(20px, 2vw, 30px);
   --gap: 12px;
-  --between: clamp(72px, 9vw, 140px);
-  --display: clamp(44px, 7.4vw, 116px);
+  --between: clamp(48px, 5vw, 88px);
+  --display: clamp(38px, 4.6vw, 76px);
   --ease: cubic-bezier(.2, .9, .25, 1);
   --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077 20.5%, 1.1 24%, 1.105 27%, 1.09 32%, 1.04 39.6%, 1.012 43%, .993 48%, .985 54%, .99 62%, 1.002 77%, 1);
   color-scheme: light;
@@ -133,7 +133,7 @@ details[open] > summary svg { transform: rotate(45deg); }
 @media (hover: hover) { .copy-key:hover { background: var(--key-press); } }
 
 /* The install control, on the box's glass and on the closing panel */
-.install { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 10px 20px; width: 100%; height: 100%; color: #04201f; overflow: hidden; }
+.install { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 10px 20px; width: 100%; height: 100%; color: #04201f; }
 .install__choice { position: relative; z-index: 1; display: inline-grid; grid-template-columns: repeat(3, 1fr); align-self: start; justify-self: start; padding: 4px; border-radius: 99px; background: #04201f1a; }
 .install__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: #04201f; transition: transform .5s var(--spring); }
 .install[data-installer="npm"] .install__thumb { transform: translateX(100%); }
@@ -144,7 +144,8 @@ details[open] > summary svg { transform: rotate(45deg); }
 .install__command span { white-space: nowrap; }
 .install .copy-key { z-index: 1; grid-area: 1 / 2 / 3 / 3; flex-direction: column; }
 .install__failed { position: absolute; z-index: 1; bottom: 0; left: 0; font-size: 16px; }
-.install__wave { position: absolute; top: 50%; right: 70px; width: 200%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffffff00 55%, #fff 80%, #ffffff00); transform: translate(50%, -50%) scale(0); animation: wave .7s var(--ease); pointer-events: none; }
+.install__glow { position: absolute; inset: -10px; border-radius: 12px; overflow: hidden; pointer-events: none; }
+.install__wave { position: absolute; top: 50%; right: 70px; width: 200%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffffff00 55%, #fff 80%, #ffffff00); transform: translate(50%, -50%) scale(0); animation: wave .7s var(--ease); }
 @keyframes wave { from { opacity: 1; transform: translate(50%, -50%) scale(0); } to { opacity: 0; transform: translate(50%, -50%) scale(1); } }
 
 .install-pill { position: fixed; z-index: 40; bottom: 20px; left: 50%; display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 22px; border-radius: 28px; color: #d6faf5; background: #0c2224; box-shadow: 0 12px 40px #0214155c; transform: translate(-50%, 0); transition: transform .5s var(--spring), visibility 0s; }
@@ -166,20 +167,20 @@ details[open] > summary svg { transform: rotate(45deg); }
 /* Plates */
 .workflow-plate, .bench, .questions, .closing { margin: 0 var(--gap) var(--gap); }
 .workflow-plate { padding: var(--pad); border-radius: var(--plate); color: #04201f; background: var(--glass); }
-.workflow-plate h2 { margin-bottom: 26px; font-size: clamp(40px, 6vw, 96px); }
+.workflow-plate h2 { font-size: var(--display); }
 
 .closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); overflow: hidden; border-radius: var(--plate); color: #04201f; background: var(--amber); }
 .closing__copy { align-self: center; padding: var(--pad); padding-right: 0; }
-.closing h2 { font-size: clamp(40px, 5.8vw, 96px); }
+.closing h2 { font-size: var(--display); }
 .closing h2 span { white-space: nowrap; }
-.closing__copy > p { text-wrap: balance; margin: 18px 0 32px; font-size: clamp(18px, 1.6vw, 24px); }
+.closing__copy > p { text-wrap: balance; margin: 10px 0 22px; font-size: clamp(18px, 1.5vw, 22px); }
 .closing__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .closing .button { background: #ffffff66; }
-.closing__picture { min-height: 700px; background: url("/hero/box-turned.webp") 50% 50% / auto 94% no-repeat; }
+.closing__picture { min-height: clamp(400px, 54svh, 560px); background: url("/hero/box-turned.webp") 50% 50% / auto 94% no-repeat; }
 .install-panel { container-type: inline-size; padding: clamp(18px, 2vw, 28px); border-radius: var(--panel); background: var(--glass); }
-.install-panel .install { gap: 24px 20px; }
-.install-panel .install__command { font-size: clamp(22px, 5.4cqw, 40px); min-height: 2.24em; align-content: center; }
-.install-panel .copy-key { min-width: 150px; min-height: 160px; border-radius: 24px; font-size: 24px; }
+.install-panel .install { gap: 12px 20px; }
+.install-panel .install__command { font-size: clamp(22px, 5cqw, 34px); min-height: 2.24em; align-content: center; }
+.install-panel .copy-key { min-width: 140px; min-height: 136px; border-radius: 24px; font-size: 24px; }
 
 @media (max-width: 900px) {
   :root { --page: 16px; --pad: 22px; --gap: 8px; }
@@ -187,7 +188,7 @@ details[open] > summary svg { transform: rotate(45deg); }
   .site-header nav a:not([href="/docs"]) { display: none; }
   .closing { grid-template-columns: 1fr; }
   .closing__copy { padding-right: var(--pad); }
-  .closing__picture { min-height: 0; aspect-ratio: 1; margin: -10px 10px 0; background-size: contain; }
+  .closing__picture { min-height: 0; height: min(92vw, 420px); margin: -10px 10px 0; background-size: contain; }
 }
 @media (max-width: 560px) {
   .round--crates { display: none; }

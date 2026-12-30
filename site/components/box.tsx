@@ -17,7 +17,11 @@ function place(wide: Spot, tall: Spot) {
 const pictures = { hero: [views.wide, views.tall], demo: [views.demo, views.demo] } as const;
 type View = keyof typeof pictures;
 const spots = (view: View, find: (picture: typeof views.wide) => Spot) => place(find(pictures[view][0]), find(pictures[view][1]));
-export const plugSpot = (view: View, index: number) => spots(view, ({ plugs }) => plugs[index]);
+// --w-unit and --t-unit are one unit of the box's model at that plug, which is 18 units wide.
+export function plugSpot(view: View, index: number) {
+  const [wide, tall] = pictures[view].map(({ plugs }) => `${plugs[index].width / 18}cqw`);
+  return { ...spots(view, ({ plugs }) => plugs[index]), "--w-unit": wide, "--t-unit": tall } as CSSProperties;
+}
 
 // The picture of the box with live parts on its glass, readout and lamps. With `onEngine` the lamps are buttons.
 export function Box({ view, runs = 0, lit, onEngine, plugs, glass, readout, className = "", id }: {

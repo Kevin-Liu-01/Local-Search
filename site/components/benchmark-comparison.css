@@ -1,35 +1,38 @@
 .bench { padding-bottom: var(--between); }
 .bench__board { padding: var(--pad); border-radius: var(--plate); color: var(--lit); background: var(--screen); }
 .bench__board h2 { max-width: 15em; }
-.bench-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: clamp(28px, 3vw, 48px) 0; }
-.bench-keys button { display: grid; align-content: start; justify-items: start; padding: clamp(16px, 2vw, 30px); border-radius: var(--panel); background: var(--casing-raised); text-align: left; transition: background-color .2s, color .2s, transform .34s var(--spring); }
+.bench-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: clamp(18px, 1.7vw, 28px) 0; }
+.bench-keys button { display: grid; align-content: start; justify-items: start; padding: clamp(14px, 1.3vw, 22px) clamp(16px, 1.8vw, 28px); border-radius: var(--panel); background: var(--casing-raised); text-align: left; transition: background-color .2s, color .2s, transform .34s var(--spring); }
 .bench-keys button:active { transform: scale(.97); }
 .bench-keys button[aria-pressed="true"] { color: #04201f; background: var(--glass); }
-.bench-keys strong { margin: 6px 0 4px; font-size: clamp(34px, 6.4vw, 104px); font-weight: 740; letter-spacing: -.06em; line-height: 1; }
-.bench-keys span:first-child { font-size: clamp(17px, 1.6vw, 24px); font-weight: 720; }
-.bench-keys span:last-child { font-size: clamp(16px, 1.3vw, 20px); }
+.bench-keys strong { margin: 2px 0; font-size: clamp(34px, 4.2vw, 70px); font-weight: 740; letter-spacing: -.06em; line-height: 1; }
+.bench-keys span:first-child { font-size: clamp(17px, 1.4vw, 21px); font-weight: 720; }
+.bench-keys span:last-child { font-size: clamp(16px, 1.2vw, 18px); }
 @media (hover: hover) { .bench-keys button[aria-pressed="false"]:hover { background: #22494b; } }
-.bench-bars { display: grid; gap: 12px; }
-.bench-bars li { display: grid; grid-template-columns: 250px minmax(0, 1fr) 150px; align-items: center; gap: 24px; min-height: 72px; }
-.bench-bars__name { display: flex; align-items: center; gap: 16px; font-size: 22px; letter-spacing: -.035em; white-space: nowrap; }
-.bench-bars__name > span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 19px; background: #fff; }
+.bench-bars { display: grid; gap: 8px; }
+.bench-bars li { display: grid; grid-template-columns: 220px minmax(0, 1fr) 130px; align-items: center; gap: 24px; }
+.bench-bars__name { display: flex; align-items: center; gap: 14px; font-size: 20px; letter-spacing: -.035em; white-space: nowrap; }
+.bench-bars__name > span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: #fff; }
 .bench-bars [data-local="true"] .bench-bars__name > span { color: #04201f; background: var(--glow); }
-.bench-bars__name svg { width: 38px; height: 33px; }
-.bench-bars__track { height: 60px; border-radius: 20px; background: #0f2c2e; overflow: hidden; }
-.bench-bars__track i { display: block; height: 100%; border-radius: 20px; background: #4f8f92; transition: transform .7s var(--spring); }
+.bench-bars__name svg { width: 31px; height: 27px; }
+.bench-bars__track { height: 48px; border-radius: 16px; background: #0f2c2e; overflow: hidden; }
+.bench-bars__track i { display: block; height: 100%; border-radius: 16px; background: #4f8f92; transition: transform .7s var(--spring); }
 .bench-bars [data-local="true"] i { background: var(--glow); }
-.bench-bars li > strong { font-size: clamp(24px, 2.3vw, 34px); font-weight: 760; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.bench-bars li > strong { font-size: clamp(22px, 1.9vw, 29px); font-weight: 760; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .bench-bars [data-local="true"] > strong { color: var(--glow); }
-.bench-note { margin-top: 30px; color: var(--lit-soft); font-size: 17px; }
+/* The note takes the space of the longest one, so a new metric never moves the page. */
+.bench-note > span, .bench-note::after { grid-area: 1 / 1; }
+.bench-note::after { content: attr(data-longest); visibility: hidden; }
+.bench-note { display: grid; margin-top: 20px; color: var(--lit-soft); font-size: 17px; }
 
 /* Tokens as areas. The small square's side is the square root of 264.5 / 6,500, which is 20.2% of the large one. */
 .context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; margin-top: var(--gap); padding: var(--pad); border-radius: var(--plate); color: #04201f; background: var(--glass); }
 .context__claim { align-self: center; }
-.context__claim strong { display: block; margin-left: -.03em; font-size: clamp(84px, 14.5vw, 240px); font-weight: 760; letter-spacing: -.075em; line-height: .86; }
-.context__claim h3 { margin-top: 24px; font-size: clamp(32px, 3.7vw, 58px); }
-.context__picture { container-type: inline-size; position: relative; justify-self: end; width: min(100%, 600px); aspect-ratio: 1; }
+.context__claim strong { display: block; margin-left: -.03em; font-size: clamp(84px, 11.5vw, 190px); font-weight: 760; letter-spacing: -.075em; line-height: .86; }
+.context__claim h3 { margin-top: 18px; font-size: clamp(28px, 2.9vw, 46px); }
+.context__picture { container-type: inline-size; position: relative; justify-self: end; width: min(100%, clamp(340px, 52svh, 500px)); aspect-ratio: 1; }
 .context__page { position: absolute; inset: 0; padding: 6cqw; border-radius: var(--plate); color: var(--lit); background: #0c2224; overflow: hidden; }
-.context__picture b { display: block; font-size: clamp(38px, 11cqw, 68px); font-weight: 760; letter-spacing: -.055em; line-height: 1; }
+.context__picture b { display: block; font-size: clamp(36px, 11cqw, 60px); font-weight: 760; letter-spacing: -.055em; line-height: 1; }
 .context__picture span { font-size: clamp(18px, 3.6cqw, 22px); font-weight: 650; letter-spacing: -.02em; }
 .context__lines { columns: 3; column-gap: 3cqw; margin-top: 5cqw; }
 .context__lines i { display: block; height: 1.3cqw; margin-bottom: 1.15cqw; border-radius: 9px; background: #2a5558; }
@@ -37,7 +40,7 @@
 .context__json i { flex: none; width: 20.2cqw; aspect-ratio: 1; border-radius: 4.4cqw; background: var(--key); }
 
 .bench-method { margin-top: var(--gap); border-radius: var(--plate); background: var(--chip); }
-.bench-method summary { display: flex; align-items: center; justify-content: space-between; min-height: 88px; padding: 0 var(--pad); font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -.02em; }
+.bench-method summary { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0 var(--pad); font-size: clamp(19px, 1.5vw, 23px); font-weight: 700; letter-spacing: -.02em; }
 .bench-method > div { padding: 0 var(--pad) var(--pad); }
 .bench-method p { max-width: 900px; margin-bottom: 14px; }
 .bench-table { margin: 26px 0; border-radius: var(--panel); padding: 18px 24px; color: var(--paper-ink); background: var(--paper); overflow-x: auto; }
@@ -54,15 +57,14 @@
   .bench-keys { gap: 6px; }
   .bench-keys button { padding: 14px 12px; border-radius: 22px; }
   .bench-keys span:last-child { line-height: 1.25; }
-  .bench-bars { gap: 18px; }
-  .bench-bars__name { gap: 12px; font-size: 20px; }
-  .bench-bars__name > span { width: 48px; height: 48px; border-radius: 15px; }
-  .bench-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; min-height: 0; }
-  .bench-bars__track { grid-area: 2 / 1 / 3 / 3; height: 40px; border-radius: 14px; }
-  .bench-bars__track i { border-radius: 14px; }
+  .bench-bars { gap: 14px; }
+  .bench-bars__name { gap: 12px; }
+  .bench-bars__name > span { width: 42px; height: 42px; border-radius: 13px; }
+  .bench-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .bench-bars__track { grid-area: 2 / 1 / 3 / 3; height: 30px; border-radius: 11px; }
+  .bench-bars__track i { border-radius: 11px; }
   .context { grid-template-columns: 1fr; }
-  .context__picture { justify-self: stretch; width: 100%; margin-top: 32px; }
-  .bench-method summary { min-height: 72px; }
+  .context__picture { justify-self: stretch; width: 100%; margin-top: 24px; }
 }
 @media (max-width: 420px) { .bench-keys strong { font-size: 30px; } }
 @media (max-width: 359px) { .bench-keys button { padding: 12px 8px; } .bench-keys strong { font-size: 26px; } .bench-keys span:first-child { font-size: 16px; } }

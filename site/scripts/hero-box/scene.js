@@ -97,8 +97,11 @@ window.places = (name) => {
     plugs: L.plugs.map((x) => spot(x, L.body[1] + 16, -44.5, 9)),
   };
 };
+// One spring of the wide view by itself. components/box.tsx cuts it into slices and bends them.
+const SPRING = { w: 10.4, h: 11, foot: 6.8 }; // its frame, and where that starts above the body
 window.picture = (name, theme) => {
-  const view = VIEWS[name],
+  const spring = name === "spring",
+    view = VIEWS[spring ? "wide" : name],
     live = !view.turn,
     L = view.layout,
     env = studio(ROOMS[theme]),
@@ -182,9 +185,14 @@ window.picture = (name, theme) => {
         1.3,
       )),
   );
+  // In the box's own picture a spring only casts its shadow.
+  M.spring = spring ? M.steel : new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   for (const { kind, g } of box({ cables: live ? "none" : "agents", layout: L })) {
+    if (spring && kind !== "spring") continue;
     const m = new THREE.Mesh(g, M[kind]);
-    m.castShadow = m.receiveShadow = kind !== "glow" && !/^(agent|engine)/.test(kind);
+    m.castShadow = kind !== "glow" && !/^(agent|engine)/.test(kind);
+    // The frame's shadow would draw a line across the live controls.
+    m.receiveShadow = m.castShadow && !(live && kind.startsWith("screen"));
     group.add(m);
   }
   scene.add(new THREE.HemisphereLight("#ffffff", "#2f5553", theme === "light" ? 0.7 : 0.35));
@@ -211,12 +219,16 @@ window.picture = (name, theme) => {
     cam.position.set(...view.turn.at);
     cam.lookAt(...view.turn.to);
   } else {
-    const [x0, y0, x1, y1] = view.frame,
+    const x = L.plugs[1],
+      y = L.body[1] + SPRING.foot,
+      corner = (a, b) => project(view.eye, [a, b, -44.5]).slice(0, 2),
+      [x0, y0, x1, y1] = spring ? [...corner(x - SPRING.w / 2, y), ...corner(x + SPRING.w / 2, y + SPRING.h)] : view.frame,
+      scale = spring ? 24 : view.scale,
       [ex, ey, ez] = view.eye,
       near = 10,
       k = near / (ez - Z);
-    W = (x1 - x0) * view.scale;
-    H = (y1 - y0) * view.scale;
+    W = Math.round((x1 - x0) * scale);
+    H = Math.round((y1 - y0) * scale);
     cam = new THREE.Camera();
     cam.position.set(ex, ey, ez);
     cam.projectionMatrix.makePerspective((x0 - ex) * k, (x1 - ex) * k, (y1 - ey) * k, (y0 - ey) * k, near, 3000);

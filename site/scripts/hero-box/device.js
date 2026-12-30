@@ -147,7 +147,7 @@ export const TALL = {
   plugs: [-33, -11, 11, 33],
 };
 
-// cables: 'agents' plugs each one into the block of an agent, 'none' leaves the four sockets open for the page to fill
+// cables: 'agents' plugs each one into the block of an agent, 'none' leaves the four springs for the page to fill
 export const AGENT = { size: 35, depth: 11, at: [[-71, 140, -34], [-24, 152, -34], [24, 140, -34], [71, 152, -34]] };
 export function box({ cables = "agents", layout = WIDE } = {}) {
   const { screen: SCREEN, side: SIDE, plate: PLATE, lamps: LAMPS, vents: VENTS, top: TOP } = layout,
@@ -433,7 +433,9 @@ export function box({ cables = "agents", layout = WIDE } = {}) {
     for (let k = 0; k < 7; k++)
       sleeve.push([4.9, 8 + k * 1.3], [4.45, 8.35 + k * 1.3], [4.45, 8.75 + k * 1.3], [4.9, 9.1 + k * 1.3]);
     sleeve.push([4.9, 17.4], [4.4, 18], [3.4, 18.2]);
-    P("steel", lathe(sleeve, 32));
+    // The page bends the springs itself, so they are a part of their own there and only the foot stays with the box.
+    P(cables === "none" ? "spring" : "steel", lathe(sleeve, 32));
+    if (cables === "none") P("steel", lathe(sleeve.slice(0, 4), 32));
   };
   layout.plugs.forEach((x, i) => {
     plug([x, BH - 0.6, -44.5]);

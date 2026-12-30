@@ -4,6 +4,7 @@ import "./hero-box.css";
 import { Box, plugSpot } from "@/components/box";
 import { AGENTS, CheckIcon } from "@/components/icons";
 import { InstallControl } from "@/components/install-control";
+import { Plug } from "@/components/plug";
 import { useCopy } from "@/lib/use-copy";
 
 const steps = ["Copy", "Paste", "Connect"];
@@ -19,7 +20,7 @@ export function HeroBox() {
       runs={runs}
       plugs={
         <ul aria-label="Works with these agents">
-          {AGENTS.map(({ name, Icon }, index) => <li className="plug" key={name} style={plugSpot("hero", index)}><Icon size={28} /><span>{name}</span></li>)}
+          {AGENTS.map(({ name, Icon }, index) => <Plug key={name} spot={plugSpot("hero", index)}><Icon size={28} /><span>{name}</span></Plug>)}
         </ul>
       }
       glass={<InstallControl state={state} runs={runs} copy={copy} />}
