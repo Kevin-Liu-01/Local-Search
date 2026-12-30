@@ -23,7 +23,7 @@ export function brandAsset(name: string) {
     : dataUri(`brand/${name}`, "image/svg+xml");
 }
 
-// Inner-to-outer routing, as in the hero: the top box port feeds the lowest engine.
+// Inner-to-outer routing, as in the hero: the highest wire at the box feeds the lowest engine.
 const connections = [
   "M306 351L350 376.4L350 384L450 441.7L566 374.8L566 357.8L549 348",
   "M306 369L344 390.9L344 402L444 459.7L576 383.5L576 275.6L549 260",
@@ -99,7 +99,7 @@ function isometricScene() {
     </g>
     ${[...engines].reverse().map((engine) => engineTile(engine, engines.indexOf(engine))).join("")}
     <g>
-      <image href="${dataUri("hero/box.png", "image/png")}" x="76" y="276" width="240" height="220"/>
+      <image href="${dataUri("hero/box.png", "image/png")}" x="64" y="236" width="264" height="256"/>
       <image href="${brandAsset("claude.svg")}" width="64" height="64" transform="matrix(.866 .5 -.866 .5 190 319)"/>
     </g>
     <g>
@@ -107,10 +107,6 @@ function isometricScene() {
       ${port("549,166 554,169 554,175 549,178 544,175 544,169")}
       ${port("549,254 554,257 554,263 549,266 544,263 544,257")}
       ${port("549,342 554,345 554,351 549,354 544,351 544,345")}
-      ${port("306,345 311,348 311,354 306,357 301,354 301,348")}
-      ${port("306,363 311,366 311,372 306,375 301,372 301,366")}
-      ${port("306,381 311,384 311,390 306,393 301,390 301,384")}
-      ${port("306,399 311,402 311,408 306,411 301,408 301,402")}
     </g>
   </g>`;
 }

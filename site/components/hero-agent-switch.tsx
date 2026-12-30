@@ -31,9 +31,9 @@ export function HeroAgentSwitch({ children }: { children: ReactNode }) {
             />
           ))}
         </g>
-        <polygon className="hero-iso-agent__focus" points="84,357 211,284 306,339 306,411 179,484 84,429" />
+        <polygon className="hero-iso-agent__focus" points="84,357 211,284 306,339 316,345 316,421 284,440 179,486 84,431" />
       </g>
-      <foreignObject x="84" y="284" width="222" height="200">
+      <foreignObject x="84" y="284" width="232" height="202">
         <button
           className="hero-agent-switch"
           type="button"

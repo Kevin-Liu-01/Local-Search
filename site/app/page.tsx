@@ -124,8 +124,51 @@ function ReticleSpacer() {
   );
 }
 
+const BOX_PICTURE = { x: 64, y: 236, width: 264, height: 256 };
+// The two displays lie in the plane of the box's front. Each matrix starts at a display's top left corner.
+const MAIN_DISPLAY = "matrix(.866 -.5 0 1 188.2 416.3)";
+const READOUT = "matrix(.866 -.5 0 1 285.7 367.1)";
+const BOX_LIGHTS = [
+  ...[0, 1, 2, 3].map((index) => ({ part: "lamp", at: index, x: -5.2, y: -5.2, width: 10.4, height: 10.4, transform: `matrix(.866 -.5 0 1 ${194.9 + index * 9} ${459 - index * 5.2})` })),
+  { part: "logo", at: 0, x: 0, y: 0, width: 96, height: 34, transform: MAIN_DISPLAY },
+  { part: "time", at: 0, x: 0, y: 0, width: 27.4, height: 20.5, transform: READOUT },
+  ...[0, 1, 2].map((index) => ({ part: "result", at: index, x: 0, y: 21.6 + index * 13, width: 27.4, height: 12.6, transform: READOUT })),
+];
+
+// The box repeats one search: pages pass the reader on the main display, each lights a result, then the time appears.
+// The lit parts are cut from box.webp and laid over box-idle.webp, so both states come from one model.
+function HeroBox() {
+  return (
+    <g className="hero-box">
+      <defs>
+        {BOX_LIGHTS.map(({ part, at, transform, ...area }) => (
+          <clipPath key={`${part}-${at}`} id={`hero-box-${part}-${at}`}><rect {...area} transform={transform} /></clipPath>
+        ))}
+        <clipPath id="hero-box-glass"><rect x="5.6" y="5.6" width="90.4" height="28.4" /></clipPath>
+      </defs>
+      <image className="hero-iso-agent__box" href="/hero/box-idle.webp" {...BOX_PICTURE} />
+      <g className="hero-box__pages" transform={MAIN_DISPLAY} clipPath="url(#hero-box-glass)">
+        <g className="hero-box__row">
+          {[0, 1, 2].map((index) => (
+            <g key={index} transform={`translate(${43.5 + index * 24} 10.8)`}>
+              <rect className="hero-box__page" width="15" height="18" rx="1.4" />
+              <path className="hero-box__lines" d={`M3 5h${9 - index}M3 9h${6 + index}M3 13h${8 - index * 2}`} />
+            </g>
+          ))}
+        </g>
+        <path className="hero-box__reader" d="M45.5 8.4h-4.4v4.4M56.5 8.4h4.4v4.4M45.5 31.2h-4.4v-4.4M56.5 31.2h4.4v-4.4" />
+      </g>
+      {BOX_LIGHTS.map(({ part, at }) => (
+        <g key={`${part}-${at}`} clipPath={`url(#hero-box-${part}-${at})`}>
+          <image className={`hero-box__light hero-box__light--${part}-${at}`} href="/hero/box.webp" {...BOX_PICTURE} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 function HeroIsometricArtwork() {
-  // Inner-to-outer routing pairs the top box port with the lowest engine.
+  // Inner-to-outer routing pairs the highest wire at the box with the lowest engine.
   // The static wires and moving signals share these paths so they cannot drift.
   const connections = [
     { engine: "duckduckgo", path: "M306 351L350 376.4L350 384L450 441.7L566 374.8L566 357.8L549 348" },
@@ -195,8 +238,8 @@ function HeroIsometricArtwork() {
         </g>
 
         <HeroAgentSwitch>
-          <image className="hero-iso-agent__box" href="/hero/box.webp" x="76" y="276" width="240" height="220" />
-          <path className="hero-iso-agent__groove" d="M111.9 356.8 210.6 299.8 278.2 338.8 179.4 395.8z" />
+          <HeroBox />
+          <path className="hero-iso-agent__groove" d="M114.5 359.5 216.7 300.8 282.5 338.8 180.3 397.8z" />
         </HeroAgentSwitch>
 
         <g className="hero-iso-ports">
@@ -204,10 +247,6 @@ function HeroIsometricArtwork() {
           <polygon points="549,166 554,169 554,175 549,178 544,175 544,169" />
           <polygon points="549,254 554,257 554,263 549,266 544,263 544,257" />
           <polygon points="549,342 554,345 554,351 549,354 544,351 544,345" />
-          <polygon points="306,345 311,348 311,354 306,357 301,354 301,348" />
-          <polygon points="306,363 311,366 311,372 306,375 301,372 301,366" />
-          <polygon points="306,381 311,384 311,390 306,393 301,390 301,384" />
-          <polygon points="306,399 311,402 311,408 306,411 301,408 301,402" />
         </g>
       </svg>
     </div>

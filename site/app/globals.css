@@ -134,8 +134,33 @@ svg { flex-shrink: 0; }
 .hero-iso-router__left { fill: color-mix(in srgb, var(--accent) 24%, var(--accent-soft)); }
 .hero-iso-router__right { fill: color-mix(in srgb, var(--accent) 38%, var(--accent-soft)); }
 .hero-iso-router__core { fill: var(--accent); stroke: white; stroke-width: 1; }
+.hero-box__pages { opacity: 0; animation: hero-box-pages 10s -5.6s linear infinite; }
+.hero-box__row { animation: hero-box-row 10s -5.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+.hero-box__page { fill: #0f1616; }
+.hero-box__lines { fill: none; stroke: #b6ebe7; stroke-width: 1.8; }
+.hero-box__reader { fill: none; stroke: #0d8186; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero-box__light--lamp-0 { animation: hero-box-lamp-0 10s -5.6s linear infinite; }
+.hero-box__light--lamp-1 { animation: hero-box-lamp-1 10s -5.6s linear infinite; }
+.hero-box__light--lamp-2 { animation: hero-box-lamp-2 10s -5.6s linear infinite; }
+.hero-box__light--lamp-3 { animation: hero-box-lamp-3 10s -5.6s linear infinite; }
+.hero-box__light--result-0 { animation: hero-box-result-0 10s -5.6s linear infinite; }
+.hero-box__light--result-1 { animation: hero-box-result-1 10s -5.6s linear infinite; }
+.hero-box__light--result-2 { animation: hero-box-result-2 10s -5.6s linear infinite; }
+.hero-box__light--time-0 { animation: hero-box-time 10s -5.6s linear infinite; }
+.hero-box__light--logo-0 { animation: hero-box-logo 10s -5.6s linear infinite; }
+@keyframes hero-box-lamp-0 { 0%, 3% { opacity: 0; } 4%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-lamp-1 { 0%, 5% { opacity: 0; } 6%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-lamp-2 { 0%, 7% { opacity: 0; } 8%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-lamp-3 { 0%, 9% { opacity: 0; } 10%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-result-0 { 0%, 20% { opacity: 0; } 22%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-result-1 { 0%, 31% { opacity: 0; } 33%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-result-2 { 0%, 42% { opacity: 0; } 44%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-time { 0%, 46% { opacity: 0; } 48%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-logo { 0%, 50% { opacity: 0; } 53%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-box-pages { 0%, 8% { opacity: 0; } 11%, 48% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes hero-box-row { 0%, 10% { transform: translateX(54px); } 16%, 21% { transform: translateX(0); } 27%, 32% { transform: translateX(-24px); } 38%, 43% { transform: translateX(-48px); } 49%, 100% { transform: translateX(-110px); } }
 .hero-iso-agent__groove { fill: none; stroke: transparent; stroke-width: 2; stroke-linejoin: round; }
-.hero-agent-switch { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: pointer; touch-action: manipulation; clip-path: polygon(0 36.5%, 57.21% 0, 100% 27.5%, 100% 63.5%, 42.79% 100%, 0 72.5%); }
+.hero-agent-switch { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: pointer; touch-action: manipulation; clip-path: polygon(0 36.1%, 54.7% 0, 100% 30.2%, 100% 67.8%, 86.2% 77.2%, 40.9% 100%, 0 72.8%); }
 .hero-agent-switch:focus-visible { outline: none; }
 .hero-iso-agent__mark { transition: opacity 180ms cubic-bezier(.22, 1, .36, 1); }
 .hero-iso-agent__mark--light { filter: brightness(0) invert(1); }
@@ -148,6 +173,7 @@ svg { flex-shrink: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-iso-agent__mark { transition: none; }
+  .hero-box :is(.hero-box__pages, .hero-box__row, .hero-box__light) { animation: none; }
 }
 
 /* Installation stays readable even when the npm command wraps. */

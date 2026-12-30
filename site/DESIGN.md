@@ -223,25 +223,30 @@ The hero is one integrated composition inside the rails:
   slabs. The plates should read as a coherent stack, not four unrelated cards.
 - The Local Search box sits below and to the left. It is the glossy black device
   from the portfolio's Local Search card: a lit `/LS` screen, a 0.73s readout with
-  three results, four engine lamps and teal vents. `public/hero/box.webp` is a
-  render of `scripts/hero-box/scene.js`. Edit that model and run
+  three results, four engine lamps, teal vents and four plugs along the back edge.
+  `scripts/hero-box/device.js` is the model. Edit it and run
   `scripts/hero-box/render.mjs`; do not redraw the box in SVG. The social card
   uses the same picture.
+- The box repeats one search every ten seconds: the lamps light, three pages pass
+  the reader on the main display, each lights a result, then the time and the logo
+  appear. The lit parts are cut from `box.webp` and laid over `box-idle.webp`.
+  Reduced motion shows the finished state.
 - The box's top-face mark starts with Claude Code. Clicking or tapping the box
   cycles through Claude Code, Codex, Cursor, and OpenClaw. Keep each mark on the
   same isometric plane, inside the perimeter groove and clear of the lights.
   Use a native button with an accessible current/next-agent label, a box-shaped
   focus ring, and Enter/Space support. Crossfade marks on pointer input; keyboard
-  and reduced-motion changes are immediate. The rest of the diagram stays still.
+  and reduced-motion changes are immediate. Apart from the box's displays and the
+  wire signals, the diagram stays still.
 - Four parallel isometric wires exit the box, travel below it, turn as one
   configuration, and connect to the right side of their corresponding slabs.
   Wires must be evenly spaced, avoid accidental crossings, and remain inside the
   artwork bounds.
-- From top to bottom, box ports connect to DuckDuckGo, Brave, Bing, then Google.
+- From top to bottom, the wires that leave the box connect to DuckDuckGo, Brave, Bing, then Google.
   Route the lowest engine along the innermost return path and Google along the
   outermost path. Validate intersections; do not hide crossed wires with masks.
 - Base strokes and animated signals use one shared set of path coordinates.
-- Ports, device lights, and hexagon clusters share the same isometric axes. The
+- Engine ports, device lights, and hexagon clusters share the same isometric axes. The
   bottom hexagons must clear the wire bundle.
 - A faint dither field integrates the artwork with the hero. There is no generic
   “agent” node and no decorative diagram label competing with the headline.

@@ -1,4 +1,4 @@
-// Renders scene.js to public/hero/box.webp for the page and box.png for the
+// Renders scene.js to public/hero/box.webp and box-idle.webp for the page, and box.png for the
 // social card, whose renderer cannot read WebP. three and playwright-core are not site
 // dependencies, so name a folder whose node_modules has each, and have Chrome, cwebp and dwebp installed:
 //   THREE_FROM=<folder> PLAYWRIGHT_FROM=<folder> node scripts/hero-box/render.mjs
@@ -24,12 +24,14 @@ try {
   });
   await tab.goto(`http://box.localhost/`);
   await tab.waitForFunction(() => window.picture, null, { timeout: 60_000 });
-  const png = Buffer.from((await tab.evaluate(() => window.picture)).split(",")[1], "base64");
   const out = path.join(here, "../../public/hero");
   mkdirSync(out, { recursive: true });
-  writeFileSync(`${out}/box.png`, png);
-  execFileSync("cwebp", ["-quiet", "-q", "88", "-alpha_q", "100", "-resize", "960", "0", `${out}/box.png`, "-o", `${out}/box.webp`]);
-  execFileSync("dwebp", ["-quiet", `${out}/box.webp`, "-resize", "480", "440", "-o", `${out}/box.png`]);
+  for (const [name, idle] of [["box", false], ["box-idle", true]]) {
+    const png = Buffer.from((await tab.evaluate((bare) => window.picture(bare), idle)).split(",")[1], "base64");
+    writeFileSync(`${out}/box.png`, png);
+    execFileSync("cwebp", ["-quiet", "-q", "88", "-alpha_q", "100", "-resize", "1056", "0", `${out}/box.png`, "-o", `${out}/${name}.webp`]);
+  }
+  execFileSync("dwebp", ["-quiet", `${out}/box.webp`, "-resize", "528", "512", "-o", `${out}/box.png`]);
 } finally {
   await browser.close();
 }
