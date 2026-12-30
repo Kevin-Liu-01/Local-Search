@@ -115,21 +115,29 @@ in the selected browser. Unresolved links keep their original URL.
 
 ## Benchmarks
 
-![July 21, 2026 median latency: local-search 148.7 ms, Exa 501.9 ms, Brave Search 322.0 ms, Tavily 1184.4 ms, Firecrawl 1520.8 ms. Local median mixes cold searches and cache hits. Cold median 384.5 ms, cached median 6.5 ms.](https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-09/benchmark-july-speed.png?v=2026-09-30)
+local-search 0.4.0 was measured on December 30, 2026, with Bing and a
+signed-out test Chrome on a busy Mac. The search APIs were measured on
+July 21, 2026, and their prices are from that day.
 
-In the July 21 run, local-search had a **148.7 ms median** across cold searches
-and cache hits. Cold searches alone had a median of **384.5 ms**, and cached
-searches **6.5 ms**.
+| Tool | Measured | Median search | Tokens per result | API cost, 24 searches |
+| --- | --- | ---: | ---: | ---: |
+| **local-search 0.4.0** | December 30 | **211.7 ms** | **56.8** | **$0** |
+| Exa | July 21 | 501.9 ms | 881.2 | $0.324 |
+| Brave Search | July 21 | 322.0 ms | 108.6 | $0.120 |
+| Tavily | July 21 | 1,184.4 ms | 259.5 | $0.192 |
+| Firecrawl | July 21 | 1,520.8 ms | 74.8 | about $0.154 |
 
-![July 21, 2026 context comparison: local-search 53.4, Exa 881.2, Brave Search 108.6, Tavily 259.5 and Firecrawl 74.8 median normalized tokens per result. Provider snippet lengths differ.](https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-09/benchmark-july.png?v=2026-09-30)
+- The local time is for searches with an empty cache. Two more runs gave
+  149.5 ms and 350.8 ms. A cached search took 28.2 ms.
+- For three results, the command and its JSON were 264.5 tokens. A snapshot of
+  the same page was 6,500 tokens, so that is 96.0% less for the agent to read.
+- 0.4.0 starts in 10.5 ms. 0.3.0 took 9.9 ms in the same test.
+- Some APIs send longer snippets, which adds to their token counts. These runs
+  do not score results, and some Bing results did not match the query.
 
-The same run sent 12 queries at depths of 3 and 10 results, 24 requests per
-provider. local-search used a median of **53.4 normalized tokens per result**.
-Providers return different amounts of snippet or highlight text, so this chart
-compares output size. It does not rank search quality.
-
-[July results and settings](https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/hosted-search-2026-07-21.md)
-· [September comparison with a shared 120-character snippet cap](https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/search-2026-09-29.md)
+[December results and method](https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/search-2026-12-30.md)
+· [July API results](https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/hosted-search-2026-07-21.md)
+· [September comparison with equal snippet lengths](https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/search-2026-09-29.md)
 
 ## Profiles and boundaries
 

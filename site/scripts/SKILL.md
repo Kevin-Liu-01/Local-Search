@@ -14,6 +14,7 @@ runtime dependency or a second copy of screenshots in Git.
   authored screenshots and rewrites relative Markdown links for the web.
 - hero-box/ models and renders the box. render.mjs writes public/hero/ and
   lib/box-views.json; its header says how to run it.
+- icons.mjs writes the favicon and app icons from lib/logo.json.
 - check-docs.mjs checks the finished static export. Run pnpm test:docs after build.
 
 ## Boundaries

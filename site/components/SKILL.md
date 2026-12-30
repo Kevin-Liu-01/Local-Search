@@ -11,14 +11,12 @@ Show the CLI-to-browser-to-output relationship using recognizable, readable UI.
 
 ## Mental model & key files
 <!-- agent-docs:fill:model -->
-browser-workflow owns one synchronized agent/browser demo and its shared timeline.
-agent-playground-interactive presents the selected agent without owning a timer.
-Both panes use the same recorded trace.
-hero-box places the live install control, agents, lamps and readout on the rendered box.
-install-control is the one Cargo/npm control; install-panel and install-pill reuse it.
+browser-workflow plays three examples in four steps: request, command, browser, answer.
+box places live parts on the rendered box; hero-box and browser-workflow use it.
+install-control is the one Cargo/npm/Agent control; install-panel and install-pill reuse it.
 browser-connection explains existing Chrome approval versus a persistent separate
 profile, with visible commands and native setup disclosures.
-icons and brand-logo own iconography; questions maps a picture to each FAQ question.
+icons and brand-logo own iconography (the logo's shape is in lib/logo.json); questions maps a picture to each FAQ question.
 theme-toggle owns persisted light/dark selection and follows system changes only
 until the visitor chooses a theme. lib/theme.ts initializes it before first paint.
 site-header is shared by the homepage and docs, with Docs visible on mobile.
@@ -29,13 +27,13 @@ google-analytics loads GA4 with Consent Mode defaults, only on the production ho
 ## Patterns to follow / invariants
 <!-- agent-docs:fill:patterns -->
 Preserve keyboard semantics, reduced motion, readable states, fixed demo heights,
-and completed server previews. The demo loops continuously without pause controls
-or interaction-triggered stops. Stop timers offscreen and resume automatically.
+and completed server previews. The demo plays its examples once and says that it
+is a replay. A tab plays its own example again.
 Illustrations never access a visitor's browser credentials.
 
 ## Common tasks → first action
 <!-- agent-docs:fill:tasks -->
-When browser setup changes, update agent-copy-button and browser-connection together.
+When browser setup changes, update AGENT_PROMPT in lib/install-commands.ts and browser-connection together.
 Test copied command text, state feedback, and mobile wrapping.
 For theme changes, check both palettes, keyboard activation, reload persistence,
 cross-tab sync, blocked storage, and the header at 320px. Run pnpm test.

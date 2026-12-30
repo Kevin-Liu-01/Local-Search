@@ -24,9 +24,10 @@ install control on its glass. Every section below is another panel of the same
 machine.
 
 1. **Installing comes first.** The Copy key on the glass is the largest and
-   brightest control on the page. Copy Agent Prompt is second and Documentation
-   is third. An install control is always in reach: the hero, then the floating
-   pill, then the closing panel.
+   brightest control on the page. Cargo, npm and Agent are the three ways to
+   install and all sit on the glass, so the hero has no other buttons. An install
+   control is always in reach: the hero, then the floating pill, then the closing
+   panel.
 2. **One picture per plate.** Each section is a large solid plate with its own
    color and one large picture that explains it. Text supports the picture.
 3. **The box is a picture and the controls are flat.** Only the box is drawn in
@@ -72,9 +73,9 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 | Token | Light | Role |
 | --- | --- | --- |
 | `--ground` | aqua gradient | the page behind every plate |
-| `--casing` | `#0c2224` | the workflow plate and code blocks |
-| `--screen` | `#041415` | agent pane, readout and benchmark plate |
-| `--glass` | `#d6faf5` | glass, selected tabs, context plate, install panel |
+| `--casing` | `#0c2224` | code blocks |
+| `--screen` | `#041415` | readout and benchmark plate |
+| `--glass` | `#d6faf5` | glass, demo plate, context plate, install panel |
 | `--glow` | `#6fe6f0` | lamps, vents and local-search's bars |
 | `--key` | `#ff7d42` | the orange key |
 | `--blue` | `#86b8ff` | the user's own Chrome |
@@ -83,7 +84,7 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 | `--paper` | `#f3fffd` | question rows and the docs sheet |
 
 - **Orange marks two things:** copying an install command, and search results
-  with their count (the numbered keys and the 309-token square). Nothing else is
+  with their count (the numbered keys and the 264.5-token square). Nothing else is
   orange, so the eye goes to the Copy key.
 - Blue always means the user's own Chrome and lime always means the separate
   profile, on the home page and in the docs.
@@ -100,22 +101,22 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - On first visit follow the device preference. Persist explicit choices locally,
   apply them before first paint and synchronize other tabs. Storage failures
   must not break the page or the toggle. Do not animate the whole page's color.
-- The toggle comes immediately before GitHub and crates.io. It shows the current
+- The toggle comes immediately before GitHub, npm and crates.io. It shows the current
   theme as a sun or moon, its accessible label names the action, and its target
   is 48px. Initial load and reduced motion settle immediately.
-- The simulated browser follows the page theme. The agent pane stays dark and
-  Cursor keeps its light window. Social images do not depend on the theme.
+- The demo plate keeps its light glass in both themes. Social images do not
+  depend on the theme.
 - The box has a separate light and dark render, so its edges reflect the ground
   it sits on.
 
 ## Typography
 
-- Manrope is the only typeface, including commands, charts and agent panes. Load
+- Manrope is the only typeface, including commands and charts. Load
   one Latin variable font through `next/font`.
 - Headings are large, 720 to 750 weight, tightly tracked and balanced. Body copy
   is 18px or larger. Nothing is below 16px, including demos, charts and
   footnotes. Never shrink text to make a layout fit.
-- Commands and agent panes turn ligatures off, because Manrope joins `--` into
+- Commands turn ligatures off, because Manrope joins `--` into
   one dash.
 - Use tabular numerals for measurements, prices and ranks.
 
@@ -125,7 +126,7 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
   other, and have `--plate` corners (32 to 56px). Areas inside a plate use
   `--panel` corners. Controls are pills or large rounded keys.
 - One level of area inside a plate is enough. Do not stack cards in cards.
-- Every target is at least 44px.
+- Every target is at least 42px, and 44px or more outside the box's glass.
 - Reserve space for anything that changes. Switching a tab, metric, installer or
   copy state never moves other content.
 
@@ -139,12 +140,15 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - `render.mjs` writes the pictures and `lib/box-views.json`, the position of the
   glass, readout, lamps and sockets as percentages. The page never hard-codes
   those positions.
-- There are three pictures: wide for desktop, tall at 900px and below, and
+- There are three pictures: wide, tall for the hero at 680px and below, and
   turned for the closing plate. Wide and tall come in light and dark.
-- The glass holds the Cargo/npm choice, the command and the Copy key. The
-  readout holds the steps Copy, Paste and Connect. The four lamps are Google,
-  Bing, Brave and DuckDuckGo. The four sockets hold Claude Code, Codex, Cursor
-  and OpenClaw, with names where they fit and always for screen readers.
+- `components/box.tsx` draws the box with live parts. The hero and the demo both
+  use it. The glass holds what is being done and the readout holds the outcome.
+  The four lamps are Google, Bing, Brave and DuckDuckGo. The four sockets hold
+  Claude Code, Codex, Cursor and OpenClaw.
+- Anything that comes out of a socket ends in something. A front view has agent
+  tiles on the sockets. The turned view has four cables, each plugged into an
+  agent block. The turned box faces left, toward the install panel.
 - Copying starts at the pressed key: a wave of light crosses the glass, the
   lamps light in turn, the readout says Copied and moves on to Paste. The box is
   still at all other times.
@@ -157,17 +161,29 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 ### Header and footer
 
-- They sit on the ground without a bar. The header has the `/ls` mark, Demo,
-  Benchmarks, FAQ and Docs, then the theme toggle, GitHub and crates.io. Phones
-  keep the mark, Docs, the toggle and GitHub.
-- The footer has real links for GitHub, npm and Kevin Liu, and the Rust
+- The header sits on the ground without a bar. It has the logo, Demo, Benchmarks,
+  FAQ and Docs, then the theme toggle, GitHub, npm and crates.io. Phones keep the
+  logo, Docs, the toggle, GitHub and npm.
+- The footer is a dark plate with four large link plates (Docs, GitHub, npm and
+  crates.io), the logo and name across the page, a link to Kevin Liu and the Rust
   trademark sentence.
+
+### Hero
+
+- `--beat` is the one spacing unit, taken from the window's height. It sets the
+  space from the header to the headline, to the box and to the fold. The box takes
+  the height that is left, so the whole hero fits on one screen from 1000x617 up.
+- Agent tiles are equal in size, centered on their sockets and rest on top of the
+  springs. Every spring shows in full. They show names
+  when the box is at least 820px wide. The box's three top buttons stay in front
+  of the sockets and never under a tile.
 
 ### Install controls
 
-- Cargo is the default. The Cargo/npm choice is shared by every install control
+- Cargo is the default. The choice between Cargo, npm and Agent is shared by every install control
   on the page.
-- The control copies the exact command, shows Copied in place, announces it to
+- Agent copies the setup prompt for a coding agent. The other two copy the exact
+  command. The control shows Copied in place, announces it to
   screen readers and reports a failed copy.
 - The floating pill appears after the hero's control has scrolled away and
   leaves when the closing one arrives. It is inert while hidden and does not
@@ -175,27 +191,19 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 ### Workflow
 
-- The dark plate joins three parts: the agent, the readout tower with the time
-  and three results, and the simulated Chrome window. They stack at 1000px and
-  below.
-- One controller owns the query and timeline for all three: command at 180ms,
-  navigation at 380ms, browser results at 750ms and agent results at 1100ms,
-  with the next agent at 6 seconds. These are presentation timings and not
-  performance claims.
-- Use the three recorded DuckDuckGo traces in `lib/traces.ts` and the syntax
-  `lsearch "<query>" --engine duckduckgo --limit 3 --json`. Never relabel the
-  recorded results as another engine. Agent and browser show identical titles
-  and URLs.
-- Claude Code and Codex use the MIT-licensed `theswerd/brainless` message and
-  tool primitives. Cursor uses the maintained light recreation. Tool disclosures
-  open the full JSON.
-- The initial HTML holds a complete example. Heights are fixed and output
-  scrolls inside, so the page never grows. Timers stop offscreen and in hidden
-  tabs. Reading, focus or an open disclosure never stops the loop for good.
-- Tabs support arrow keys, Home, End, Enter and Space. Keyboard selection and
-  reduced motion show the finished example.
-- Show "Simulation" in the agent footer, and the recorded date and the brainless
-  attribution below the plate. The engine marks there are not buttons.
+- The demo shows one request from start to end in four numbered steps: You ask,
+  Your agent runs lsearch, Chrome does it, You get the answer. The box in step 2
+  shows the command, the lit engine and the count.
+- There are three examples: a web search, a public page and a page behind a
+  login. They play once when the demo is first seen. A tab replays its own.
+- It is a replay with its own timing and the page says so under the box. Never
+  call it live and never use its timing as a claim.
+- The search is a recorded DuckDuckGo trace in `lib/traces.ts`. Never relabel it
+  as another engine. The page example quotes docs.rs and carries its date. The
+  invoices are invented and use example.com.
+- The initial HTML, keyboard selection and reduced motion show the finished
+  example. Heights are reserved, so changing the example never moves the page.
+- Tabs support arrow keys, Home, End, Enter and Space.
 
 ### Browser choice
 
@@ -203,9 +211,10 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
   a separate persistent profile (`lsearch connect --managed`) in lime. Both
   commands are visible and copyable, with setup in a native disclosure: Chrome
   144 or later, remote debugging and explicit approval.
-- The blue picture shows example sites in Communities, Docs and Work apps. It
-  must not imply a verified integration with any of them. It also shows that
-  Chrome asks for approval.
+- The blue picture shows logos of example sites, the agent's pointer and
+  Chrome's approval prompt. It must not imply a verified integration with any of
+  the sites. The lime picture shows the agent in its own window with yours locked
+  behind it.
 - State the guarantee once: lsearch saves the choice, reports a disconnected
   browser and never switches to another one. On macOS and Linux one approved
   connection is reused, `lsearch disconnect` ends it without closing Chrome and
@@ -217,18 +226,22 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 - Use only committed results from `benchmarks/` and wording supported by
   `benchmarks/README.md`.
-- Three large keys select API cost, Speed or Context, in that order, with API
-  cost first. Each key shows local-search's own number. The chart below shows
-  all five providers on one shared scale starting at zero, and local-search uses
-  `--glow`. A zero cost has no bar. Each metric's description says that lower is
-  better.
-- Keep the cache caveat visible: 148.7 ms combines cold and cached searches. The
-  disclosure gives 384.5 ms cold and 6.5 ms cached.
-- The 96.5% comparison has its own glass plate. It draws 309 and 8,760.5 visible
+- Three large keys select Cost, Speed or Reading, in that order. Each key shows
+  local-search's own number. The chart below shows all five providers on one
+  shared scale starting at zero, and local-search uses `--glow`. A zero cost has
+  no bar. The line under the chart says what is measured and gives both dates.
+- local-search and the paid APIs were measured on different days. Keep both dates
+  under the chart, in the table and in the disclosure until all five are measured
+  together.
+- `lib/benchmarks.ts` holds the local numbers and `lib/benchmarks.test.mjs`
+  checks them against the recorded run. The speed is for searches with an empty
+  cache. The disclosure gives the cached time and the other two runs.
+- The 96.0% comparison has its own glass plate. It draws 264.5 and 6,500 visible
   tokens as two squares whose areas are to scale. It compares command and output
-  with interactive page snapshots and does not count screenshot image tokens.
-- The "How we measured" disclosure keeps the workload, token accounting, cache
-  state, pricing date, full table, footnotes and links to the runner and data.
+  with a snapshot of the same page and does not count screenshot image tokens.
+- The "How we measured" disclosure keeps the workload, cache state, machine load,
+  snippet lengths, the limits on result quality, the full table and links to the
+  method and data.
 - Label prices with their recorded date. New price claims need a dated source.
 
 ### Questions
@@ -242,7 +255,7 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 ### Closing install
 
 - The amber plate repeats the install control beside the turned box, with links
-  to the docs and the agent skill.
+  to the docs and the agent skill. The box faces the control.
 
 ## Documentation at /docs
 
@@ -265,14 +278,14 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 ## Motion
 
-- Motion answers an input or explains the search. Nothing moves on page load and
+- Motion answers an input or plays the demo. Nothing moves on page load and
   sections have no entrance animations.
 - Start from the control that was pressed. Color changes in 130ms, presses scale
   to 94%, and movement uses `--spring` or `--ease` for 220 to 500ms.
 - Animate transform and opacity. Disclosures are the exception and all share one
   height transition.
-- `prefers-reduced-motion: reduce` removes every duration and stops the demo
-  loop. All content stays visible and usable.
+- `prefers-reduced-motion: reduce` removes every duration and shows the
+  finished demo. All content stays visible and usable.
 
 ## Accessibility
 
@@ -288,8 +301,10 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 
 - `components/icons.tsx` is one set of solid 24px icons with rounded corners. Add
   to it before considering a dependency. Do not mix in outline icons.
-- `components/brand-logo.tsx` is the `/ls` mark: a jagged block with the letters
-  cut out.
+- The logo is a search glass. Its lens is the box's screen and its handle is the
+  slash of `/ls`. `lib/logo.json` holds its shape, which `components/brand-logo.tsx`,
+  the box's displays and the icons all read. `scripts/icons.mjs` writes the
+  favicon and app icons. `--logo-screen` fills the lens.
 - Third-party marks live in `public/brand/` with their correct proportions and
   colors. Do not hotlink or redraw them.
 
@@ -333,20 +348,21 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 ## Ownership map
 
 - `app/page.tsx`: section order and the closing plate.
-- `app/globals.css`: tokens, base type, header, footer, buttons, install
+- `app/globals.css`: tokens, base type, header, buttons, install
   controls, hero and plates. Section styles sit beside their component.
-- `components/hero-box.tsx`: the box with its live parts.
+- `components/box.tsx`: the box with its live parts. `hero-box.tsx` is the hero's.
 - `components/install-control.tsx`, `install-panel.tsx`, `install-pill.tsx`: the
   shared control and where it appears. `lib/install-commands.ts` owns the
   commands, `lib/install.ts` the shared choice and `lib/use-copy.ts` copying.
-- `components/browser-workflow.tsx`: the workflow timeline, readout and browser.
-- `components/agent-playground-interactive.tsx`: the agent panes.
+- `components/browser-workflow.tsx`: the three examples and their timeline.
 - `components/browser-connection.tsx`: the two browser plates.
 - `components/benchmark-comparison.tsx`: charts, context plate and methodology.
+- `lib/benchmarks.ts`: the local numbers and both dates.
+- `components/site-footer.tsx`: the footer.
 - `components/questions.tsx`: questions and their pictures.
 - `components/theme-toggle.tsx` and `lib/theme.ts`: theme choice and storage.
 - `app/docs/`: the guide, its styles and its diagrams.
-- `scripts/hero-box/`: the box model and renderer.
+- `scripts/hero-box/`: the box model and renderer. `scripts/icons.mjs`: the icons.
 
 Replace what a change makes obsolete. Do not layer overrides on old styles.
 
@@ -356,7 +372,7 @@ Replace what a change makes obsolete. Do not layer overrides on old styles.
    `pnpm test:docs` from `site/`.
 2. Look at every section in both themes at 1440x900 and 390x844. Check 320, 360,
    430, 768, 1024 and 1920px for overflow and collisions.
-3. Use both installers in all three install controls and read the clipboard.
+3. Use all three installers in all three install controls and read the clipboard.
    Check the pill while scrolling down and back up.
 4. Use every agent tab, metric, question and disclosure with pointer and
    keyboard, and repeat with reduced motion.

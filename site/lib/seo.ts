@@ -1,6 +1,6 @@
 // The one origin every self-URL uses, as a literal: a deployment's env or host never moves the canonical URLs.
 export const SITE_URL = "https://localsearch.kevinliu.studio";
-export const SITE_LAST_UPDATED = "2026-12-28";
+export const SITE_LAST_UPDATED = "2026-12-30";
 export const RELEASE_VERSION = "0.4.0";
 export const SITE_NAME = "local-search";
 export const SITE_TITLE = "local-search: a local browser API for AI agents";
@@ -20,16 +20,10 @@ export const AUTHOR_X_URL = "https://x.com/kevskgs";
 export const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/kevin-liu-princeton";
 
 export const RELEASE_AUDIT = {
-  date: "2026-07-27",
+  date: "2026-12-30",
   platform: "arm64 macOS (aarch64-apple-darwin)",
-  rustVersion: "1.97.1",
-  binaryBytes: 1_055_072,
-  binarySize: "1.06 MB",
-  baselineBinaryBytes: 4_623_984,
-  sizeReduction: "77.2%",
-  startupMedianMs: 4.61,
-  baselineStartupMedianMs: 7.20,
-  startupReduction: "36%",
+  binaryBytes: 1_355_968,
+  startupMedianMs: 10.48,
   startupSamples: 200,
 } as const;
 
@@ -40,7 +34,7 @@ export const FAQS = [
   },
   {
     question: "Can it use my logins?",
-    answer: "Yes. On macOS or Linux, connect your everyday Chrome and approve the connection once. Later commands reuse it until you run lsearch disconnect, and reconnecting asks for approval again. You can also sign in to a separate profile that only your agent uses.",
+    answer: "Yes. Connect your everyday Chrome once on macOS or Linux and approve it in Chrome. Later commands reuse that connection until you run lsearch disconnect. You can also sign in to a separate profile that only your agent uses.",
   },
   {
     question: "Which agents work with it?",
@@ -60,7 +54,7 @@ export const FAQS = [
   },
   {
     question: "How small and fast is it?",
-    answer: `The 0.4.0 binary is 1.36 MB on arm64 macOS, measured on December 28, 2026. A July build started in ${RELEASE_AUDIT.startupMedianMs.toFixed(2)} ms, the median of ${RELEASE_AUDIT.startupSamples} warm launches. Startup has not been measured again for 0.4.0. Results vary by build and machine.`,
+    answer: "The 0.4.0 binary is 1.36 MB on arm64 macOS. It starts in 10.5 ms, the median of 200 launches on a busy Mac on December 30, 2026. Version 0.3.0 took 9.9 ms in the same test.",
   },
   {
     question: "Is it free and open source?",
@@ -178,7 +172,7 @@ export const STRUCTURED_DATA = {
         "Existing Chrome with approval or a separate persistent local profile",
         "Optional page content extraction",
         "No hosted search API key or metered search bill",
-        "1.06 MB arm64 macOS release binary in the July 27, 2026 audit",
+        "1.36 MB arm64 macOS release binary",
       ],
       additionalProperty: [
         {

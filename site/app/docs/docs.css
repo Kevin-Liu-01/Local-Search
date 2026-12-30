@@ -7,7 +7,7 @@
 .docs-sidebar__resources svg { margin-left: auto; }
 .docs-main { min-width: 0; padding: clamp(32px, 6vw, 96px) clamp(20px, 7vw, 120px); border-radius: var(--plate); color: var(--paper-ink); background: var(--paper); --chip: var(--paper-tone); --chip-hover: var(--paper-tone-hover); }
 .docs-main > * { max-width: 860px; margin-inline: auto; }
-.docs-lead { max-width: 640px; margin: 18px 0 28px; color: var(--paper-soft); font-size: clamp(19px, 1.7vw, 24px); }
+.docs-lead { text-wrap: balance; max-width: 640px; margin: 18px 0 28px; color: var(--paper-soft); font-size: clamp(19px, 1.7vw, 24px); }
 .docs-section { padding-top: clamp(72px, 7vw, 112px); }
 .docs-section__heading { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
 .docs-section__heading h2 { font-size: clamp(32px, 3.4vw, 50px); }
@@ -43,7 +43,7 @@
 .docs-bridge__node--core { color: #04201f; background: #c9f6f1; }
 .docs-bridge__node strong, .docs-action-flow strong, .docs-disconnect-diagram strong { margin-top: 12px; font-size: 20px; letter-spacing: -.02em; }
 .docs-bridge__node strong { color: inherit; }
-.docs-bridge__logo { width: 84px; height: 58px; }
+.docs-bridge__logo { --logo-screen: #fff; width: 84px; height: 72px; }
 .docs-agent-marks { display: flex; gap: 10px; }
 .docs-return { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 8px; font-weight: 650; }
 .docs-browser-options, .docs-output-contract { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

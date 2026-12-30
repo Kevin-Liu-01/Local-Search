@@ -1,17 +1,89 @@
 "use client";
 
 import "./browser-workflow.css";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AgentSearchPanel, type DemoAgent } from "@/components/agent-playground-interactive";
-import { ArrowLeftIcon, ChromeColorBrandIcon, ClaudeBrandIcon, CodexBrandIcon, CursorBrandIcon, DuckDuckGoBrandIcon, ENGINES, GlobeIcon, SearchIcon } from "@/components/icons";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Box, plugSpot } from "@/components/box";
+import { AGENTS, ChromeColorBrandIcon, CheckIcon, DuckDuckGoBrandIcon, GlobeIcon, LockIcon, SearchIcon } from "@/components/icons";
 import { traces } from "@/lib/traces";
 
-const agents: { id: DemoAgent; label: string; icon: typeof ClaudeBrandIcon }[] = [
-  { id: "claude", label: "Claude Code", icon: ClaudeBrandIcon },
-  { id: "codex", label: "Codex", icon: CodexBrandIcon },
-  { id: "cursor", label: "Cursor", icon: CursorBrandIcon },
+const search = traces[0];
+const invoices = [
+  { name: "Blue Harbor", amount: "$1,180", state: "Paid" },
+  { name: "Juniper Studio", amount: "$420", state: "Overdue" },
+  { name: "Pine & Co", amount: "$96", state: "Overdue" },
+  { name: "Maple Street", amount: "$260", state: "Paid" },
 ];
-const steps = ["Your agent gets the prompt", "Your agent runs lsearch", "Your browser searches", "lsearch returns JSON", "Your agent answers"];
+const services = ["An I/O event loop, called the driver", "A scheduler to execute tasks", "A timer for scheduling work"];
+
+type Demo = { id: string; tab: string; agent: number; ask: string; command: string[]; engine: number; count: string; unit: string; does: string; address: string; page: ReactNode; answer: ReactNode };
+const demos: Demo[] = [
+  {
+    id: "search",
+    tab: "Web search",
+    agent: 0,
+    ask: "Find me a Rust library that can drive a browser.",
+    command: ["lsearch", `"${search.query}"`, "--engine duckduckgo"],
+    engine: 3,
+    count: "3",
+    unit: "results",
+    does: "Your Chrome searches",
+    address: "duckduckgo.com",
+    page: (
+      <>
+        <p className="page-search"><DuckDuckGoBrandIcon size={30} /><span>{search.query}</span><SearchIcon size={22} /></p>
+        <ol className="page-results">
+          {search.results.map((result) => <li key={result.url} data-pick><span className="result-key" aria-hidden="true">{result.rank}</span><a href={result.url} target="_blank" rel="noreferrer"><strong>{result.title}</strong><span>{result.domain}</span></a></li>)}
+        </ol>
+      </>
+    ),
+    answer: <>Try <b>browser_automation</b>, <b>browser-use-rs</b> or <b>rustwright</b>.</>,
+  },
+  {
+    id: "read",
+    tab: "Read a page",
+    agent: 1,
+    ask: "What does the Tokio runtime do?",
+    command: ["lsearch read", "https://docs.rs/tokio/latest/tokio/runtime/"],
+    engine: -1,
+    count: "1",
+    unit: "page",
+    does: "Your Chrome opens the page",
+    address: "docs.rs/tokio/latest/tokio/runtime",
+    page: (
+      <>
+        <p className="page-title">tokio::runtime</p>
+        <i className="page-line" />
+        <ul className="page-marked">{services.map((service) => <li key={service} data-pick>{service}</li>)}</ul>
+        <i className="page-line page-line--short" />
+      </>
+    ),
+    answer: <>It runs async Rust programs. You get an <b>I/O driver</b>, a <b>task scheduler</b> and a <b>timer</b>.</>,
+  },
+  {
+    id: "signed-in",
+    tab: "Your logins",
+    agent: 2,
+    ask: "Which invoices are overdue?",
+    command: ["lsearch read", "https://billing.example.com/invoices"],
+    engine: -1,
+    count: "1",
+    unit: "page",
+    does: "Your Chrome is already signed in",
+    address: "billing.example.com/invoices",
+    page: (
+      <>
+        <p className="page-title">Invoices<span><CheckIcon size={18} />Signed in</span></p>
+        <ul className="page-rows">{invoices.map(({ name, amount, state }) => <li key={name} data-pick={state === "Overdue" || undefined}><b>{name}</b><span>{amount}</span><em>{state}</em></li>)}</ul>
+      </>
+    ),
+    answer: <>Two are overdue: <b>Juniper Studio</b> for $420 and <b>Pine &amp; Co</b> for $96.</>,
+  },
+];
+
+// Asked, command on the glass, page in the browser, result in the box, answer. Presentation timing, not measured speed.
+const beats = [700, 1000, 1200, 800];
+const HOLD = 4600;
+const LAST = beats.length;
 
 function subscribeMotion(callback: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,117 +92,110 @@ function subscribeMotion(callback: () => void) {
 }
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const Step = ({ n, children }: { n: number; children: ReactNode }) => <p className="demo-step"><span aria-hidden="true">{n}</span>{children}</p>;
+
 export function BrowserWorkflow() {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [phase, setPhase] = useState(4);
-  const [run, setRun] = useState(0);
-  const [instant, setInstant] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [foreground, setForeground] = useState(true);
+  const [phase, setPhase] = useState(LAST);
+  const [playing, setPlaying] = useState(false);
+  const [touring, setTouring] = useState(true);
   const reduceMotion = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => true);
-  const stage = reduceMotion ? 4 : phase;
-  const agent = agents[active];
-  const trace = traces[active];
-  const command = `lsearch "${trace.query}" --engine duckduckgo --limit 3 --json`;
+  const demo = demos[active];
+  const agent = AGENTS[demo.agent];
 
+  // The three examples play once when the demo is first seen. After that a tab plays its own example.
   useEffect(() => {
-    const element = root.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.1 });
-    observer.observe(element);
-    const onVisibility = () => setForeground(!document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", onVisibility); };
-  }, []);
-
-  useEffect(() => {
-    if (!visible || !foreground || reduceMotion) return;
-    // Keyboard selections show the answer immediately, then rejoin the loop.
-    const timers = instant ? [] : [
-      window.setTimeout(() => setPhase(0), 0),
-      window.setTimeout(() => setPhase(1), 180),
-      window.setTimeout(() => setPhase(2), 380),
-      window.setTimeout(() => setPhase(3), 750),
-      window.setTimeout(() => setPhase(4), 1100),
-    ];
-    timers.push(window.setTimeout(() => {
+    if (!root.current || reduceMotion) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
       setPhase(0);
-      setInstant(false);
-      setActive((index) => (index + 1) % agents.length);
-    }, 6000));
-    return () => timers.forEach(window.clearTimeout);
-  }, [active, run, visible, foreground, instant, reduceMotion]);
+      setPlaying(true);
+    }, { threshold: 0.35 });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
 
-  function chooseAgent(index: number, keyboard = false) {
+  useEffect(() => {
+    if (!playing || reduceMotion) return;
+    const timer = window.setTimeout(() => {
+      if (phase < LAST) setPhase(phase + 1);
+      else if (touring && active < demos.length - 1) {
+        setActive(active + 1);
+        setPhase(0);
+      } else setPlaying(false);
+    }, phase < LAST ? beats[phase] : HOLD);
+    return () => window.clearTimeout(timer);
+  }, [playing, phase, active, touring, reduceMotion]);
+
+  function choose(index: number) {
+    setTouring(false);
     setActive(index);
-    setPhase(keyboard || reduceMotion ? 4 : 0);
-    setInstant(keyboard || reduceMotion);
-    setRun((value) => value + 1);
+    setPhase(reduceMotion ? LAST : 0);
+    setPlaying(!reduceMotion);
   }
 
-  const done = stage >= 4;
   return (
-    <div className="workflow" id="demo" ref={root} data-running={visible && foreground && !reduceMotion} aria-label="Simulated coding agent and local browser using recorded search results">
-      <div className="workflow__machine" id="output" data-phase={stage} data-agent={agent.id} data-instant={instant || reduceMotion}>
-        <div className={`agent agent--${agent.id}`}>
-          <div className="agent-tabs" role="tablist" aria-label="Choose a coding agent">
-            <span className="agent-tabs__thumb" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />
-            {agents.map((item, index) => {
-              const Icon = item.icon;
-              return <button
-                key={item.id}
-                type="button"
-                role="tab"
-                id={`agent-tab-${item.id}`}
-                aria-controls="agent-panel"
-                aria-label={item.label}
-                aria-selected={active === index}
-                tabIndex={active === index ? 0 : -1}
-                onClick={(event) => chooseAgent(index, event.detail === 0)}
-                onKeyDown={(event) => {
-                  const next = event.key === "ArrowRight" ? (index + 1) % agents.length
-                    : event.key === "ArrowLeft" ? (index + agents.length - 1) % agents.length
-                    : event.key === "Home" ? 0 : event.key === "End" ? agents.length - 1 : null;
-                  if (next === null) return;
-                  event.preventDefault();
-                  chooseAgent(next, true);
-                  document.getElementById(`agent-tab-${agents[next].id}`)?.focus();
-                }}
-              ><Icon size={22} /><span>{item.id === "claude" ? <>Claude<span className="agent-tabs__more"> Code</span></> : item.label}</span></button>;
-            })}
+    <div className="demo" id="demo" ref={root}>
+      <div className="demo-tabs" role="tablist" aria-label="Choose an example">
+        <span className="demo-tabs__thumb" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />
+        {demos.map((item, index) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            id={`demo-tab-${item.id}`}
+            aria-controls="output"
+            aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => choose(index)}
+            onKeyDown={(event) => {
+              const move = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: demos.length - 1 }[event.key];
+              if (move === undefined) return;
+              event.preventDefault();
+              const next = (move + demos.length) % demos.length;
+              choose(next);
+              document.getElementById(`demo-tab-${demos[next].id}`)?.focus();
+            }}
+          >{item.tab}</button>
+        ))}
+      </div>
+
+      <div className="demo-stage" id="output" role="tabpanel" aria-labelledby={`demo-tab-${demo.id}`} data-phase={reduceMotion ? LAST : phase}>
+        <div>
+          <div className="demo-ask">
+            <Step n={1}>You ask</Step>
+            <p className="demo-bubble" key={demo.id}>{demo.ask}</p>
           </div>
-          <div className="agent-panel" role="tabpanel" id="agent-panel" aria-labelledby={`agent-tab-${agent.id}`}>
-            <AgentSearchPanel key={`${agent.id}-${run}`} agent={agent.id} trace={trace} command={command} stage={stage} instant={instant || reduceMotion} />
+
+          <div className="demo-box">
+            <Step n={2}>Your agent runs lsearch</Step>
+            <Box
+              runs={phase >= 2 && demo.engine >= 0 && !reduceMotion ? active + 1 : 0}
+              lit={demo.engine}
+              plugs={<span className="plug" key={demo.id} style={plugSpot(demo.agent)}><agent.Icon size={30} /><span className="sr-only">{agent.name}</span></span>}
+              glass={<code key={demo.id}>{demo.command.map((part) => <Fragment key={part}><span>{part.split(/(?<=\/)/).map((piece, index) => <Fragment key={index}>{piece}<wbr /></Fragment>)}</span> </Fragment>)}</code>}
+              readout={<p><strong>{demo.count}</strong>{demo.unit}</p>}
+            />
           </div>
-          <div className="agent-foot"><span className="agent-status">{steps.map((step, index) => <span key={step} aria-hidden={stage !== index}>{step}</span>)}</span><span>Simulation</span></div>
         </div>
 
-        <div className="readout" aria-hidden="true">
-          <strong data-on={done}>{trace.latency}</strong>
-          <span data-on={done}>3 results</span>
-          <ol>{trace.results.map((result, index) => <li key={result.rank} data-on={stage >= 3} style={{ transitionDelay: stage >= 3 ? `${index * 90}ms` : "0ms" }}><span className="result-key">{result.rank}</span><i /><i /></li>)}</ol>
-          <div className="readout__vents"><i /><i /><i /><i /></div>
-        </div>
-
-        <div className="browser">
-          <div className="browser-bar"><ChromeColorBrandIcon size={26} /><span>Your browser</span></div>
-          <div className="browser-address"><ArrowLeftIcon size={20} /><div><GlobeIcon size={18} /><span>{stage >= 2 ? "duckduckgo.com/?q=" + encodeURIComponent(trace.query) : "New tab"}</span></div></div>
-          <div className="browser-page">
-            <div className="browser-search"><DuckDuckGoBrandIcon size={28} /><span><span aria-hidden={stage < 2}>{trace.query}</span><span aria-hidden={stage >= 2}>Search the web</span></span><SearchIcon size={22} /></div>
-            <div className="browser-content" key={trace.id}>
-              {stage < 3 ? <p className="browser-wait">{stage < 2 ? "Waiting for lsearch." : "Searching DuckDuckGo."}</p> : (
-                <ol className="browser-results">
-                  {trace.results.map((result, index) => <li key={result.url} style={{ animationDelay: `${index * 70}ms` }}><span className="result-key" aria-hidden="true">{result.rank}</span><a href={result.url} target="_blank" rel="noreferrer"><span>{result.domain}</span><strong>{result.title}</strong><p>{result.snippet}</p></a></li>)}
-                </ol>
-              )}
+        <div>
+          <div className="demo-chrome">
+            <Step n={3}>{demo.does}</Step>
+            <div className="demo-window">
+              <p className="demo-window__bar"><ChromeColorBrandIcon size={32} /><span>{demo.id === "signed-in" ? <LockIcon size={18} /> : <GlobeIcon size={18} />}<b>{demo.address}</b></span></p>
+              <div className="demo-page" key={demo.id}>{demo.page}</div>
             </div>
           </div>
+
+          <div className="demo-answer">
+            <Step n={4}>You get the answer</Step>
+            <p className="demo-bubble demo-bubble--answer"><span className="demo-bubble__who"><agent.Icon size={30} /></span><span>{demo.answer}</span><i aria-hidden="true"><i /><i /><i /></i></p>
+          </div>
         </div>
-      </div>
-      <div className="workflow__notes">
-        <p>This demo replays search results recorded on July 21, 2026. The agent windows are from <a href="https://brainless.swerdlow.dev" target="_blank" rel="noreferrer">brainless</a>. Everything runs on your machine.</p>
-        <ul className="engine-row" aria-label="Works with these search engines">{ENGINES.map(({ name, Icon }) => <li key={name}><Icon size={26} /><span className="sr-only">{name}</span></li>)}</ul>
+        <p className="demo-note">This is a replay with its own timing. The search is from July 21, 2026 and the page from December 30, 2026. The invoices are made up.</p>
       </div>
     </div>
   );

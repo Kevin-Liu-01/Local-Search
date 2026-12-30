@@ -120,21 +120,3 @@ export const traces: SearchTrace[] = [
     ],
   },
 ];
-
-export function traceJson(trace: SearchTrace) {
-  return JSON.stringify(
-    {
-      engine: "duckduckgo",
-      ok: true,
-      query: trace.query,
-      search: {
-        blocked: false,
-        results: trace.results,
-        title: `${trace.query} at DuckDuckGo`,
-        url: trace.searchUrl,
-      },
-    },
-    null,
-    2,
-  );
-}

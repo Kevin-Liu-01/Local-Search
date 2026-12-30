@@ -14,7 +14,8 @@ assert.match(html, /"@type":"TechArticle"/);
 assert.doesNotMatch(html, /"@type":"FAQPage"/);
 assert.match(homepage, /"@type":"FAQPage"/);
 assert.match(homepage, /href="\/docs"/);
-assert.match(homepage, /class="hero__actions">[\s\S]*?Copy Agent Prompt[\s\S]*?<a class="button" href="\/docs"><svg[\s\S]*?<span>Documentation<\/span><\/a>/);
+const choice = homepage.match(/class="install__choice"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+assert.deepEqual([...choice.matchAll(/([A-Za-z]+)<\/button>/g)].map((match) => match[1]), ["Cargo", "npm", "Agent"], "The box must offer three ways to install");
 assert.match(homepage, /cargo<\/span> <span>install<\/span> <span>local-search/, "The install command must be server-rendered");
 for (const page of [homepage, html]) {
   const navigation = page.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];

@@ -1,7 +1,8 @@
 // The Local Search box as a real object: a stepped front, a display sunk in a deep frame, a readout tower, lamps in collars,
-// a top plate with a lit channel, and four plugs. The film uses the same model.
-// Units: 147 wide, 72 high, 110 deep. x right, y up, z to the front. The origin is the middle of the base.
+// a top plate with a lit channel, and four plugs.
+// Units: 160 wide, 66 high, 110 deep. x right, y up, z to the front. The origin is the middle of the base.
 import * as THREE from "three";
+import LOGO from "./logo.json" with { type: "json" }; // lib/logo.json
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---- a body made of rounded rectangles stacked along z. Each ring is [z, inset]; a step sharper than the crease keeps its edge
@@ -120,18 +121,14 @@ const flat = (g) => {
 };
 // Where the parts sit. WIDE is the machine as it is; TALL is the same parts stacked for a phone.
 export const WIDE = {
-  body: [147, 72],
-  plate: { x: -17.2, y: 36.2, w: 108, h: 66 },
-  screen: { x: -17.5, y: 48, w: 96, h: 34, z: 57.6 },
-  side: { x: 52.5, y: 34.5, w: 27.4, h: 63.4, z: 65.9 },
-  lamps: { x: -58.6, y: 19.2, step: 10.4, k: 1 },
-  vents: { x: 6.6, y: 20.4, w: 50, n: 4 },
-  screws: [
-    [-67.4, 6.6],
-    [33, 6.6],
-  ],
-  top: { x: 0, w: 120, buttons: 44.5 },
-  plugs: [-51, -17, 17, 51],
+  body: [160, 66],
+  plate: { x: -18, y: 33.2, w: 120, h: 60 },
+  screen: { x: -18, y: 42, w: 108, h: 34, z: 57.6 },
+  side: { x: 58, y: 31.5, w: 30, h: 57.4, z: 65.9 },
+  lamps: { x: -65, y: 12.4, step: 11, k: 1 },
+  vents: { x: 9, y: 16.5, w: 58, n: 3 },
+  top: { w: 134, buttons: [16, 33, 50] },
+  plugs: [-60, -20, 20, 60],
 };
 export const TALL = {
   body: [90, 130],
@@ -140,13 +137,13 @@ export const TALL = {
   side: { x: 0, y: 18.5, w: 78, h: 25.4, z: 65.9 },
   lamps: { x: -33, y: 47.4, step: 12.4, k: 1.16 },
   vents: { x: 27.5, y: 51.6, w: 20, n: 3 },
-  screws: [],
-  top: { x: 0, w: 74, buttons: 26 },
+  top: { w: 74, buttons: [-8, 7, 22] },
   plugs: [-33, -11, 11, 33],
 };
 
-// cables: 'long' runs them away behind the box, 'none' leaves the four sockets open for the page to fill
-export function box({ cables = "long", layout = WIDE } = {}) {
+// cables: 'agents' plugs each one into the block of an agent, 'none' leaves the four sockets open for the page to fill
+export const AGENT = { size: 35, depth: 11, at: [[-71, 140, -34], [-24, 152, -34], [24, 140, -34], [71, 152, -34]] };
+export function box({ cables = "agents", layout = WIDE } = {}) {
   const { screen: SCREEN, side: SIDE, plate: PLATE, lamps: LAMPS, vents: VENTS, top: TOP } = layout,
     [BW, BH] = layout.body;
   const parts = [],
@@ -207,23 +204,6 @@ export function box({ cables = "long", layout = WIDE } = {}) {
     [SCREEN.x, SCREEN.y, 0],
   );
   add("screen", plane(SCREEN.w, SCREEN.h), [SCREEN.x, SCREEN.y, SCREEN.z]);
-  for (const [x, y] of layout.screws) {
-    add(
-      "steel",
-      turned(
-        [
-          [0.01, 0.9],
-          [1.2, 0.9],
-          [1.7, 0.4],
-          [1.7, -0.4],
-        ],
-        20,
-      ),
-      [x, y, 57],
-      [X90, 0, 0],
-    );
-    add("dark", new THREE.BoxGeometry(2.4, 0.3, 0.5), [x, y, 57.8], [0, 0, 0.6]);
-  }
   // The readout: a tower of its own, further forward, lower and taller than the face plate
   add(
     "tower",
@@ -262,6 +242,7 @@ export function box({ cables = "long", layout = WIDE } = {}) {
       [X90, 0, 0],
       LAMPS.k,
     );
+    if (cables !== "none") add("engine" + i, plane(4.6, 4.6), [x, y, 60.4], [0, 0, 0], LAMPS.k);
     add(
       "lamp" + i,
       turned(
@@ -352,8 +333,9 @@ export function box({ cables = "long", layout = WIDE } = {}) {
     [0, top, 4],
     T,
   );
-  [0, 1, 2].forEach((i) => {
-    const at = [TOP.buttons, top + 1.4, -14 + i * 18];
+  // In a row at the front, so no button stands in front of a plug.
+  TOP.buttons.forEach((x, i) => {
+    const at = [x, top + 1.4, 25];
     add(
       "frame",
       turned(
@@ -405,7 +387,7 @@ export function box({ cables = "long", layout = WIDE } = {}) {
       );
   for (const x of [-BW / 2 + 18.5, BW / 2 - 18.5]) for (const z of [-40, 40]) add("rubber", cyl(6.4, 7, 3.4, 32), [x, -1.5, z]);
   // The plugs: a hex collar, a threaded sleeve, a sprung elbow and a braided cable
-  const plug = (at, turn, bend, far) => {
+  const plug = (at, turn = [0, 0, 0]) => {
     const q = new THREE.Group();
     q.position.set(...at);
     q.rotation.set(...turn);
@@ -446,230 +428,92 @@ export function box({ cables = "long", layout = WIDE } = {}) {
       sleeve.push([4.9, 8 + k * 1.3], [4.45, 8.35 + k * 1.3], [4.45, 8.75 + k * 1.3], [4.9, 9.1 + k * 1.3]);
     sleeve.push([4.9, 17.4], [4.4, 18], [3.4, 18.2]);
     P("steel", lathe(sleeve, 32));
-    if (cables === "none") return;
-    const c = new THREE.CatmullRomCurve3(
-        [V3(0, 17, 0), V3(0, 22, 0), ...bend.map((b) => V3(...b))],
-        false,
-        "centripetal",
-      ),
-      N = Math.round(c.getLength() / 1.1);
-    const relief = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.getSpacedPoints(80).slice(0, far)), 40, 3.7, 14);
-    P("steel", relief);
-    const tube = new THREE.TubeGeometry(c, Math.min(N, 260), 2.75, 14);
-    P("cable", tube);
   };
-  layout.plugs.forEach((x, i) =>
-    plug(
-      [x, BH - 0.6, -44.5],
-      [0, 0, 0],
-      [
-        [x * 0.04, 27, -3],
-        [2 + i, 30, -14],
-        [6 + x * 0.05, 24, -40],
-        [10 + x * 0.1, -30, -62],
-        [16 + x * 0.12, -72, -92],
-        [30 + x * 0.2, -73.6, -150],
-      ],
-      9,
-    ),
-  );
+  layout.plugs.forEach((x, i) => {
+    plug([x, BH - 0.6, -44.5]);
+    if (cables === "none") return;
+    // The agent's block hangs over its plug, with a socket of its own under it. The cable joins the two with some slack.
+    const [ax, ay, az] = AGENT.at[i],
+      base = ay - AGENT.size / 2,
+      from = V3(x, BH + 16, -44.5),
+      to = V3(ax, base - 15, az),
+      sway = [-9, 13, -13, 9][i];
+    plug([ax, base + 0.6, az], [Math.PI, 0, 0]);
+    add(
+      "block",
+      loft(AGENT.size, AGENT.size, 9.5, [...under(-AGENT.depth, -AGENT.depth + 3, 3, 0, 6), ...round(-3, 0, 0, 3, 6)], { seg: 12 }),
+      [ax, ay, az + AGENT.depth / 2],
+    );
+    add("agent" + i, plane(AGENT.size * 0.62, AGENT.size * 0.62), [ax, ay, az + AGENT.depth / 2 + 0.12]);
+    const c = new THREE.CubicBezierCurve3(from, V3(x + sway, from.y + 24, from.z), V3(ax + sway * -0.6, to.y - 24, az), to);
+    parts.push({ kind: "cable", g: new THREE.TubeGeometry(c, 90, 3.1, 18).toNonIndexed() });
+  });
   return parts;
 }
 
-// ---- what the two displays print. s: { t, boot 0..1, job, typed 0..1, busy, found 0..3, time }
-export const LOGO =
-  "M4 1h54l-2 7 7 5-4 9 4 7-7 14H5l2-7-6-5 4-9-4-7L4 1Zm7 33h6l11-24h-6L11 34Zm19-24h6v19h4v5H30V10Zm13 0h14v6h-8v3h8v15H43v-6h8v-3h-8V10Z";
-const INK = "#0f1616",
-  cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)),
-  sm = (x) => {
-    x = cl(x);
-    return x * x * (3 - 2 * x);
-  };
-const FACE = '"Helvetica Neue", Helvetica, Arial, sans-serif';
-export function drawMain(c, W, H, s) {
-  const { boot = 1, job = "", typed = 1, t = 0, busy = 0, clear = [0, 0], bare = false } = s;
-  c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalAlpha = 1;
-  c.fillStyle = "#04100f";
-  c.fillRect(0, 0, W, H);
-  if (boot <= 0) return;
-  const a = sm(boot / 0.35),
-    h = Math.max(H * 0.012, H * sm((boot - 0.2) / 0.4));
-  c.save();
+// ---- what the two displays print. `bare` and `blank` leave them empty for the page's own controls
+const INK = "#04201f";
+const pill = (c, x, y, w, h, r, fill) => {
+  c.fillStyle = fill;
   c.beginPath();
-  c.rect((W / 2) * (1 - a), H / 2 - h / 2, W * a, h);
-  c.clip();
+  c.roundRect(x, y, w, h, r);
+  c.fill();
+};
+export function drawMain(c, W, H, { bare = false }) {
   const g = c.createLinearGradient(0, 0, W * 0.35, H);
-  g.addColorStop(0, "#e2fdfa");
+  g.addColorStop(0, "#f1fffd");
   g.addColorStop(1, "#aee9e4");
   c.fillStyle = g;
-  c.fillRect(0, 0, W, H); // the tube warms up from a line
-  c.fillStyle = "rgba(12,96,98,.055)";
-  for (let y = 0; y < H; y += H / 46) c.fillRect(0, y, W, H / 120);
-  const jobW = job ? 1 : 0,
-    k = sm((boot - 0.45) / 0.55),
-    Lh = H * (job ? 0.5 : 0.8 - clear[1] * 0.75),
-    z = Lh / 44,
-    lw = 64 * z * 1.28,
-    x0 = job ? W * 0.045 : (W * (1 + clear[0]) - lw) / 2,
-    y0 = job ? H * 0.09 : (H * (1 + clear[1]) - 44 * z) / 2;
-  if (k > 0 && !bare) {
-    c.save();
-    c.beginPath();
-    c.rect(0, 0, x0 + lw * k + 4, H);
-    c.clip();
-    c.translate(x0, y0);
-    c.scale(z * 1.28, z);
-    c.fillStyle = INK;
-    c.fill(new Path2D(LOGO), "evenodd");
-    c.restore();
-  }
-  if (jobW) {
-    const n = Math.floor(cl(typed) * job.length + 1e-6),
-      tx = x0 + lw + W * 0.045;
-    c.fillStyle = INK;
-    c.textBaseline = "alphabetic";
-    c.textAlign = "left";
-    const words = job.split(" "),
-      lines = [""];
-    let fs = H * 0.235;
-    c.font = `700 ${fs}px ${FACE}`;
-    for (const w of words) {
-      const q = lines.at(-1) ? lines.at(-1) + " " + w : w;
-      if (lines.at(-1) && c.measureText(q).width > W * 0.9 - tx) lines.push(w);
-      else lines[lines.length - 1] = q;
-    }
-    let left = n;
-    lines.slice(0, 2).forEach((q, i) => {
-      const cut = q.slice(0, Math.max(0, left)),
-        y = H * (lines.length > 1 ? 0.29 + i * 0.255 : 0.42);
-      c.fillText(cut, tx, y);
-      if (left >= 0 && left < q.length + 1 && n < job.length)
-        c.fillRect(tx + c.measureText(cut).width + 6, y - fs * 0.76, H * 0.09, fs * 0.84);
-      left -= q.length + 1;
-    });
-    // a row of pages runs under the head of the machine; the one it is reading stands out
-    const y1 = H * 0.635,
-      ph = H * 0.27,
-      pw = ph * 0.86,
-      step = pw * 1.22,
-      off = (t * 2.6 * busy) % 1,
-      head = W * 0.5;
-    c.save();
-    c.beginPath();
-    c.rect(W * 0.045, H * 0.6, W * 0.91, H * 0.36);
-    c.clip();
-    for (let i = -1; i < Math.ceil(W / step) + 1; i++) {
-      const x = W * 0.045 + (i + (busy ? off : 0)) * step,
-        near = Math.abs(x + pw / 2 - head) < step * 0.5;
-      c.fillStyle = near && busy ? "#0d8186" : "rgba(15,22,22,.86)";
-      c.beginPath();
-      c.roundRect(x, y1, pw, ph, ph * 0.09);
-      c.fill();
-      c.fillStyle = near && busy ? "#d8fffb" : "#a9dfdb";
-      const q = i - Math.floor(t * 2.6 * busy);
-      for (let r = 0; r < 3; r++)
-        c.fillRect(
-          x + pw * 0.16,
-          y1 + ph * (0.2 + r * 0.23),
-          pw * (0.68 - 0.24 * Math.abs(Math.sin(q * 2.3 + r * 1.9))),
-          ph * 0.1,
-        );
-    }
-    c.restore();
-  }
-  const f = 1 - sm((boot - 0.25) / 0.45);
-  if (f > 0) {
-    c.fillStyle = `rgba(255,255,255,${0.85 * f})`;
-    c.fillRect(0, 0, W, H);
-  }
+  c.fillRect(0, 0, W, H);
+  if (bare) return;
+  // The mark, and beside it the three results of a search
+  const k = (H * 0.72) / LOGO.height;
+  c.save();
+  c.translate(W * 0.06, H * 0.14);
+  c.scale(k, k);
+  c.fillStyle = "#ffffff";
+  c.fill(new Path2D(LOGO.screen));
+  c.fillStyle = INK;
+  c.fill(new Path2D(LOGO.handle));
+  c.fill(new Path2D(LOGO.body), "evenodd");
   c.restore();
-  const v = c.createLinearGradient(0, 0, 0, H * 0.2);
-  v.addColorStop(0, `rgba(0,30,32,${bare ? 0.1 : 0.4})`);
-  v.addColorStop(1, "rgba(0,30,32,0)");
-  c.fillStyle = v;
-  c.fillRect(0, 0, W, H * 0.2);
+  const x = W * 0.42,
+    key = H * 0.225;
+  for (let i = 0; i < 3; i++) {
+    const y = H * 0.13 + i * H * 0.265;
+    pill(c, x, y, key, key, key * 0.28, "#ff7d42");
+    c.fillStyle = "#1f0b01";
+    c.font = `${key * 0.78}px Manrope`;
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    c.fillText(String(i + 1), x + key / 2, y + key * 0.78);
+    pill(c, x + key * 1.28, y + key * 0.08, W * [0.4, 0.33, 0.37][i], key * 0.38, key, INK);
+    pill(c, x + key * 1.28, y + key * 0.6, W * [0.26, 0.29, 0.2][i], key * 0.32, key, "#0d6f7455");
+  }
 }
-export function drawSide(c, W, H, s) {
-  const { boot = 1, found = 3, time = 0.73, word = null, t = 0, busy = 0, blank = false } = s;
-  c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalAlpha = 1;
+export function drawSide(c, W, H, { blank = false }) {
   c.fillStyle = "#041011";
   c.fillRect(0, 0, W, H);
-  if (boot <= 0 || blank) return;
-  const a = sm((boot - 0.3) / 0.5);
-  c.globalAlpha = a;
-  c.strokeStyle = "rgba(92,194,224,.16)";
-  c.lineWidth = W / 160;
-  for (let i = 1; i < 6; i++) {
-    c.beginPath();
-    c.moveTo((W * i) / 6, 0);
-    c.lineTo((W * i) / 6, H);
-    c.stroke();
-  }
-  for (let i = 1; i < 14; i++) {
-    c.beginPath();
-    c.moveTo(0, (H * i) / 14);
-    c.lineTo(W, (H * i) / 14);
-    c.stroke();
-  }
-  const say = (q, y, px, w) => {
-    c.font = `${w} ${px}px ${FACE}`;
-    const f = Math.min(1, (W * 0.86) / c.measureText(q).width);
-    c.font = `${w} ${px * f}px ${FACE}`;
-    c.textAlign = "center";
-    c.textBaseline = "alphabetic";
-    c.fillStyle = "#e4fdff";
-    c.shadowColor = "#5cc2e0";
-    c.shadowBlur = W * 0.03;
-    c.fillText(q, W / 2, y);
-    c.shadowBlur = 0;
-  };
-  say(`${time.toFixed(2)}s`, H * 0.17, H * 0.155, 900);
-  const n = Math.floor(found + 1e-6);
-  say(word ?? `${n} result${n === 1 ? "" : "s"}`, H * 0.285, H * 0.1, 800);
-  for (let i = 0; i < 3; i++) {
-    const u = cl(found - i),
-      y = H * (0.355 + i * 0.205),
-      z = H * 0.17,
-      x = W * 0.09,
-      on = sm(u * 1.6);
-    c.globalAlpha = a * (0.16 + 0.84 * on);
-    c.fillStyle = "#f0733c";
-    c.beginPath();
-    c.roundRect(x, y, z * 0.98, z, z * 0.22);
-    c.fill();
-    c.fillStyle = "#fff";
-    c.font = `900 ${z * 0.94}px ${FACE}`;
-    c.textAlign = "center";
-    c.fillText(String(i + 1), x + z * 0.49, y + z * 0.84);
-    const bx = x + z * 1.16,
-      bw = W * 0.92 - bx;
-    c.fillStyle = "rgba(92,194,224,.28)";
-    c.beginPath();
-    c.roundRect(bx, y + z * 0.16, bw, z * 0.26, z * 0.13);
-    c.fill();
-    c.beginPath();
-    c.roundRect(bx, y + z * 0.58, bw * 0.7, z * 0.26, z * 0.13);
-    c.fill();
-    if (on > 0) {
-      c.fillStyle = "#6fe0f5";
-      c.beginPath();
-      c.roundRect(bx, y + z * 0.16, Math.max(z * 0.26, bw * on), z * 0.26, z * 0.13);
-      c.fill();
-      c.beginPath();
-      c.roundRect(bx, y + z * 0.58, Math.max(z * 0.26, bw * 0.7 * on), z * 0.26, z * 0.13);
-      c.fill();
-    }
-  }
-  if (busy) {
-    c.globalAlpha = a * 0.35;
-    const y = ((t * 0.9) % 1) * H,
-      g = c.createLinearGradient(0, y - H * 0.16, 0, y);
-    g.addColorStop(0, "rgba(111,224,245,0)");
-    g.addColorStop(1, "rgba(111,224,245,.75)");
-    c.fillStyle = g;
-    c.fillRect(0, y - H * 0.16, W, H * 0.16);
-  }
-  c.globalAlpha = 1;
+  if (blank) return;
+  c.textAlign = "center";
+  c.textBaseline = "alphabetic";
+  c.fillStyle = "#e4fdff";
+  c.font = `${W * 0.78}px Manrope`;
+  c.fillText("3", W / 2, H * 0.36);
+  c.font = `${W * 0.21}px Manrope`;
+  c.fillText("results", W / 2, H * 0.5);
+  const r = W * 0.27,
+    y = H * 0.77;
+  c.fillStyle = "#6fe6f0";
+  c.beginPath();
+  c.arc(W / 2, y, r, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "#041011";
+  c.lineWidth = r * 0.27;
+  c.lineCap = c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(W / 2 - r * 0.42, y + r * 0.04);
+  c.lineTo(W / 2 - r * 0.1, y + r * 0.36);
+  c.lineTo(W / 2 + r * 0.46, y - r * 0.3);
+  c.stroke();
 }

@@ -1,3 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path fill="#5CC2E0" fill-rule="evenodd" clip-rule="evenodd" d="M4 11h54l-2 7 7 5-4 9 4 7-7 14H5l2-7-6-5 4-9-4-7 3-14Zm7 33h6l11-24h-6L11 44Zm19-24h6v19h4v5H30V20Zm13 0h14v6h-8v3h8v15H43v-6h8v-3h-8V20Z"/>
+  <rect width="64" height="64" rx="16" fill="#45cdca"/>
+  <g transform="translate(7.68 11.15) scale(0.8686)" fill="#04201f">
+    <path fill="#fff" d="M27.5 7h17.0a4.5 4.5 0 0 1 4.5 4.5v5.5a4.5 4.5 0 0 1-4.5 4.5h-17.0a4.5 4.5 0 0 1-4.5-4.5v-5.5a4.5 4.5 0 0 1 4.5-4.5Z"/>
+    <path d="M25.9 29.9 9.9 45.9a5.5 5.5 0 0 1-7.8-7.8l16-16Z"/>
+    <path fill-rule="evenodd" d="M27 0h18a11 11 0 0 1 11 11v12a11 11 0 0 1-11 11h-18a11 11 0 0 1-11-11v-12a11 11 0 0 1 11-11ZM27.5 7h17.0a4.5 4.5 0 0 1 4.5 4.5v5.5a4.5 4.5 0 0 1-4.5 4.5h-17.0a4.5 4.5 0 0 1-4.5-4.5v-5.5a4.5 4.5 0 0 1 4.5-4.5Z"/>
+  </g>
 </svg>

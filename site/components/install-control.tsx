@@ -1,14 +1,15 @@
 "use client";
 
-import { CargoBrandIcon, CheckIcon, CopyIcon, NpmBrandIcon } from "@/components/icons";
+import { CargoBrandIcon, CheckIcon, CopyIcon, NpmBrandIcon, SparkIcon } from "@/components/icons";
 import { chooseInstaller, useInstaller } from "@/lib/install";
-import { INSTALL_COMMANDS, type Installer } from "@/lib/install-commands";
-import { Fragment } from "react";
+import { INSTALLERS, type Installer } from "@/lib/install-commands";
+import { Fragment, type ComponentType } from "react";
 import type { CopyState } from "@/lib/use-copy";
 
-const managers: { id: Installer; name: string; Icon: typeof CargoBrandIcon }[] = [
+const managers: { id: Installer; name: string; Icon: ComponentType<{ size?: number }> }[] = [
   { id: "cargo", name: "Cargo", Icon: CargoBrandIcon },
   { id: "npm", name: "npm", Icon: NpmBrandIcon },
+  { id: "agent", name: "Agent", Icon: SparkIcon },
 ];
 
 export function CopyKey({ state, onPress, label }: { state: CopyState; onPress: () => void; label: string }) {
@@ -21,23 +22,23 @@ export function CopyKey({ state, onPress, label }: { state: CopyState; onPress: 
   );
 }
 
-// The install display: a package manager choice, the command it needs and the Copy key.
+// The install display: three ways to install, the command or prompt each one needs and the Copy key.
 export function InstallControl({ state, runs, copy }: { state: CopyState; runs: number; copy: (text: string) => void }) {
   const installer = useInstaller();
-  const command = INSTALL_COMMANDS[installer];
+  const { shown, copied, paste } = INSTALLERS[installer];
   return (
     <div className="install" data-installer={installer}>
       {runs > 0 && <span className="install__wave" key={runs} aria-hidden="true" />}
-      <div className="install__choice" role="group" aria-label="Choose a package manager">
+      <div className="install__choice" role="group" aria-label="Choose how to install">
         <span className="install__thumb" aria-hidden="true" />
         {managers.map(({ id, name, Icon }) => (
           <button key={id} type="button" aria-pressed={installer === id} onClick={() => chooseInstaller(id)}><Icon size={22} />{name}</button>
         ))}
       </div>
-      <code className="install__command">{command.split(" ").map((word) => <Fragment key={word}><span>{word}</span> </Fragment>)}</code>
-      <CopyKey state={state} onPress={() => copy(command)} label={`Copy install command: ${command}`} />
+      <code className="install__command">{shown.split(" ").map((word) => <Fragment key={word}><span>{word}</span> </Fragment>)}</code>
+      <CopyKey state={state} onPress={() => copy(copied)} label={installer === "agent" ? "Copy the setup prompt for your agent" : `Copy install command: ${shown}`} />
       <p className={state === "failed" ? "install__failed" : "sr-only"} role="status">
-        {state === "copied" ? "Command copied. Paste it in your terminal." : state === "failed" ? "Could not copy. Select the command and copy it." : ""}
+        {state === "copied" ? paste : state === "failed" ? "Could not copy. Select the command and copy it." : ""}
       </p>
     </div>
   );

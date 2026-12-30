@@ -1,63 +1,172 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "product": "local-search",
   "command": "lsearch",
   "repository": "https://github.com/Kevin-Liu-01/Local-Search",
-  "updated": "2026-08-04",
-  "native_release_audit": {
-    "date": "2026-07-27",
+  "updated": "2026-12-30",
+  "current": {
+    "date": "2026-12-30",
+    "version": "0.4.0",
     "platform": "aarch64-apple-darwin",
-    "rust_version": "1.97.1",
-    "release_profile": {
-      "lto": "fat",
-      "codegen_units": 1,
-      "opt_level": "z",
-      "panic": "abort",
-      "strip": "symbols"
+    "chrome": "159.0.8154.113",
+    "engine": "Bing",
+    "binary_bytes": 1355968,
+    "search": {
+      "queries": 12,
+      "result_counts": [
+        3,
+        10
+      ],
+      "runs": [
+        {
+          "cited": true,
+          "load_average_start": 28.4,
+          "empty_cache_median_ms": 211.7,
+          "empty_cache_p95_ms": 321.6,
+          "cached_median_ms": 28.2,
+          "cached_p95_ms": 97.7,
+          "requested_depth_fulfilled": "48/48"
+        },
+        {
+          "cited": false,
+          "load_average_start": 41.6,
+          "empty_cache_median_ms": 149.5,
+          "empty_cache_p95_ms": 331.9,
+          "cached_median_ms": 10.3,
+          "cached_p95_ms": 40.5,
+          "requested_depth_fulfilled": "48/48"
+        },
+        {
+          "cited": false,
+          "load_average_start": 44.6,
+          "empty_cache_median_ms": 350.8,
+          "empty_cache_p95_ms": 1042.1,
+          "cached_median_ms": 61.2,
+          "cached_p95_ms": 479.3,
+          "requested_depth_fulfilled": "48/48"
+        }
+      ]
     },
-    "binary": {
-      "before_bytes": 4623984,
-      "optimized_bytes": 1055072,
-      "reduction_percent": 77.2
-    },
-    "warm_cli_process_startup": {
+    "startup": {
       "command": "lsearch --version",
-      "samples_per_binary": 200,
-      "sampling": "alternating warm process launches",
-      "before_median_ms": 7.2,
-      "optimized_median_ms": 4.61,
-      "improvement_percent": 36
+      "launches_per_binary": 200,
+      "median_ms": 10.48,
+      "version_0_3_0_median_ms": 9.92
     },
-    "compressed_crate_bytes": 51555,
-    "compressed_crate_version": "0.1.4",
-    "compressed_crate_registry_verified": "2026-08-04",
-    "compressed_crate_url": "https://crates.io/api/v1/crates/local-search/0.1.4/download",
-    "scope": "CLI process startup and native distribution size; not browser or search-engine latency"
-  },
-  "search_benchmarks": {
-    "date": "2026-07-21",
-    "cross_engine": {
-      "engines": ["Google", "Bing", "DuckDuckGo"],
-      "requested_depth_fulfilled": "72/72",
-      "schema_valid_stability_runs": "60/60",
-      "content_pages_at_1200_character_cap": "72/72",
+    "context": {
       "three_results": {
-        "local_search_visible_tokens": 309,
-        "interactive_snapshot_visible_tokens": 8760.5,
-        "context_reduction_percent": 96.5
+        "local_search_visible_tokens": 264.5,
+        "page_snapshot_visible_tokens": 6500,
+        "context_reduction_percent": 96.0,
+        "usable": "12/12"
       },
       "ten_results": {
-        "local_search_visible_tokens": 891,
-        "interactive_snapshot_visible_tokens": 8708,
-        "context_reduction_percent": 89.8
+        "local_search_visible_tokens": 621,
+        "page_snapshot_visible_tokens": 6466,
+        "context_reduction_percent": 90.0,
+        "usable": "11/12"
       }
     },
-    "matched_hosted_provider_run": {
-      "requests": "24/24",
-      "normalized_tokens_per_result": 53.4,
-      "median_latency_ms": 148.7,
-      "hosted_api_usage_usd": 0
+    "normalized_tokens_per_result": 56.8,
+    "scope": "Speed and output size on a busy Mac with a signed-out test browser. Result quality was not scored, and some Bing results did not match the query. Google, Brave and DuckDuckGo blocked the test browser and have no numbers.",
+    "methodology": "https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/search-2026-12-30.md"
+  },
+  "hosted_providers": {
+    "date": "2026-07-21",
+    "requests_per_provider": 24,
+    "note": "Not measured again since. Prices are from that day. Some providers send longer snippets than local-search.",
+    "providers": [
+      {
+        "name": "Exa",
+        "normalized_tokens_per_result": 881.2,
+        "median_ms": 501.9,
+        "cost_usd": 0.324,
+        "requested_depth_fulfilled": "24/24"
+      },
+      {
+        "name": "Brave Search",
+        "normalized_tokens_per_result": 108.6,
+        "median_ms": 322.0,
+        "cost_usd": 0.12,
+        "requested_depth_fulfilled": "24/24"
+      },
+      {
+        "name": "Tavily",
+        "normalized_tokens_per_result": 259.5,
+        "median_ms": 1184.4,
+        "cost_usd": 0.192,
+        "requested_depth_fulfilled": "17/24"
+      },
+      {
+        "name": "Firecrawl",
+        "normalized_tokens_per_result": 74.8,
+        "median_ms": 1520.8,
+        "cost_usd_estimate": 0.154,
+        "requested_depth_fulfilled": "24/24"
+      }
+    ],
+    "methodology": "https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/hosted-search-2026-07-21.md"
+  },
+  "history": {
+    "native_release_audit_2026_07_27": {
+      "date": "2026-07-27",
+      "platform": "aarch64-apple-darwin",
+      "rust_version": "1.97.1",
+      "release_profile": {
+        "lto": "fat",
+        "codegen_units": 1,
+        "opt_level": "z",
+        "panic": "abort",
+        "strip": "symbols"
+      },
+      "binary": {
+        "before_bytes": 4623984,
+        "optimized_bytes": 1055072,
+        "reduction_percent": 77.2
+      },
+      "warm_cli_process_startup": {
+        "command": "lsearch --version",
+        "samples_per_binary": 200,
+        "sampling": "alternating warm process launches",
+        "before_median_ms": 7.2,
+        "optimized_median_ms": 4.61,
+        "improvement_percent": 36
+      },
+      "compressed_crate_bytes": 51555,
+      "compressed_crate_version": "0.1.4",
+      "compressed_crate_registry_verified": "2026-08-04",
+      "compressed_crate_url": "https://crates.io/api/v1/crates/local-search/0.1.4/download",
+      "scope": "CLI process startup and native distribution size; not browser or search-engine latency"
     },
-    "methodology": "https://github.com/Kevin-Liu-01/Local-Search/tree/main/benchmarks"
+    "search_benchmarks_2026_07_21": {
+      "date": "2026-07-21",
+      "cross_engine": {
+        "engines": [
+          "Google",
+          "Bing",
+          "DuckDuckGo"
+        ],
+        "requested_depth_fulfilled": "72/72",
+        "schema_valid_stability_runs": "60/60",
+        "content_pages_at_1200_character_cap": "72/72",
+        "three_results": {
+          "local_search_visible_tokens": 309,
+          "interactive_snapshot_visible_tokens": 8760.5,
+          "context_reduction_percent": 96.5
+        },
+        "ten_results": {
+          "local_search_visible_tokens": 891,
+          "interactive_snapshot_visible_tokens": 8708,
+          "context_reduction_percent": 89.8
+        }
+      },
+      "matched_hosted_provider_run": {
+        "requests": "24/24",
+        "normalized_tokens_per_result": 53.4,
+        "median_latency_ms": 148.7,
+        "hosted_api_usage_usd": 0
+      },
+      "methodology": "https://github.com/Kevin-Liu-01/Local-Search/tree/main/benchmarks"
+    }
   }
 }

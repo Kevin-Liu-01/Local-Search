@@ -3,7 +3,7 @@
 import "./questions.css";
 import { useState, type ReactNode } from "react";
 import { LocalSearchLogo } from "@/components/brand-logo";
-import { AGENTS, ChromeColorBrandIcon, ENGINES, KeyIcon, PlusIcon, RustOfficialIcon, ShieldIcon } from "@/components/icons";
+import { AGENTS, ArrowRightIcon, ChromeColorBrandIcon, ClaudeBrandIcon, ENGINES, KeyIcon, NoCloudIcon, PlusIcon } from "@/components/icons";
 import { FAQS } from "@/lib/seo";
 
 type Question = (typeof FAQS)[number]["question"];
@@ -11,14 +11,14 @@ const marks = (list: typeof AGENTS) => <span className="answer-marks">{list.map(
 
 // Keyed by question, so a new order never mixes up the pictures.
 const pictures: Record<Question, ReactNode> = {
-  "What is local-search?": <LocalSearchLogo className="answer-logo" />,
-  "Can it use my logins?": <span className="answer-pair"><ChromeColorBrandIcon size={150} /><KeyIcon size={120} /></span>,
+  "What is local-search?": <span className="answer-chain"><span><ClaudeBrandIcon size={70} /></span><ArrowRightIcon size={44} /><span className="answer-chain__box"><LocalSearchLogo /></span><ArrowRightIcon size={44} /><span><ChromeColorBrandIcon size={70} /></span></span>,
+  "Can it use my logins?": <span className="answer-chain"><span><ChromeColorBrandIcon size={90} /></span><KeyIcon size={130} /></span>,
   "Which agents work with it?": marks(AGENTS),
   "Which search engines can I use?": marks(ENGINES),
   "Does it bypass logins or CAPTCHAs?": <span className="answer-word">No</span>,
-  "Where does my data go?": <ShieldIcon size={200} />,
-  "How small and fast is it?": <span className="answer-word"><RustOfficialIcon size={72} />1.36 MB</span>,
-  "Is it free and open source?": <span className="answer-word">MIT</span>,
+  "Where does my data go?": <NoCloudIcon size={230} />,
+  "How small and fast is it?": <span className="answer-word">1.36 MB</span>,
+  "Is it free and open source?": <span className="answer-word">$0</span>,
 };
 
 export function Questions() {
@@ -33,7 +33,7 @@ export function Questions() {
         {FAQS.map(({ question, answer }, index) => (
           <details key={question} name="faq" open={index === 0} onToggle={(event) => { if (event.currentTarget.open) setOpen(question); }}>
             <summary>{question}<PlusIcon size={24} /></summary>
-            <p>{answer}</p>
+            <p>{answer.split(/(--\w+)/).map((part, at) => at % 2 ? <code key={part}>{part}</code> : part)}</p>
           </details>
         ))}
       </div>

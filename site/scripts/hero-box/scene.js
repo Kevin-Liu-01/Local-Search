@@ -3,6 +3,16 @@
 // view turns the box and is only a picture.
 import * as THREE from "three";
 import { box, drawMain, drawSide, TALL, WIDE } from "./device.js";
+const MARKS = ["claude", "codex", "cursor-mono", "openclaw", "google", "bing", "brave", "duckduckgo"];
+document.fonts.add(await new FontFace("Manrope", "url(/font.ttf)").load());
+const marks = await Promise.all(
+  MARKS.map(async (name) => {
+    const mark = new Image();
+    mark.src = `/brand/${name}.svg`;
+    await mark.decode();
+    return mark;
+  }),
+);
 const canvas = (w, h, draw) => {
   const k = Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
   draw(k.getContext("2d"), k.width, k.height);
@@ -54,9 +64,9 @@ const ROOMS = {
 // frame: the part of the plane z = Z, in box units, that fills the picture. eye: where the camera stands.
 const Z = 57.6;
 const VIEWS = {
-  wide: { layout: WIDE, eye: [34, 122, 430], frame: [-77, -5.5, 85, 94], scale: 15 },
-  tall: { layout: TALL, eye: [18, 208, 430], frame: [-48, -5.5, 52, 159], scale: 12 },
-  turned: { layout: WIDE, turn: { at: [-205, 178, 330], to: [4, 40, 0], fov: 23.6 }, size: [1900, 1420] },
+  wide: { layout: WIDE, eye: [0, 116, 430], frame: [-83, -5.5, 83, 92.5], scale: 15 },
+  tall: { layout: TALL, eye: [0, 208, 430], frame: [-49, -5.5, 49, 162.5], scale: 12 },
+  turned: { layout: WIDE, turn: { at: [250, 170, 400], to: [3, 74, 0], fov: 26 }, size: [1800, 1760] },
 };
 const project = ([ex, ey, ez], [x, y, z]) => {
   const k = (ez - Z) / (ez - z);
@@ -83,7 +93,7 @@ window.places = (name) => {
     screen: rect(L.screen),
     side: rect(L.side),
     lamps: [0, 1, 2, 3].map((i) => spot(L.lamps.x + i * L.lamps.step, L.lamps.y, 59.5, 3.75 * L.lamps.k)),
-    plugs: L.plugs.map((x) => spot(x, L.body[1] + 17, -44.5, 9)),
+    plugs: L.plugs.map((x) => spot(x, L.body[1] + 16, -44.5, 9)),
   };
 };
 window.picture = (name, theme) => {
@@ -146,24 +156,17 @@ window.picture = (name, theme) => {
     dark: mat({ color: "#060808", roughness: 0.8 }, 0.4),
     rubber: mat({ color: "#0a0b0b", roughness: 0.9 }, 0.3),
     cable: mat({ color: "#ffffff", map: braid, roughness: 0.45, metalness: 0.7 }, 1.8),
-    screen: show(L.screen, drawMain, { bare: live, clear: [0, 0] }),
-    screen2: show(L.side, drawSide, { found: 3, blank: live }),
+    screen: show(L.screen, drawMain, { bare: live }),
+    screen2: show(L.side, drawSide, { blank: live }),
+    block: mat({ color: "#ffffff", emissive: "#ffffff", emissiveIntensity: 0.18, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }, 0.9),
   };
-  // On the page each lamp carries the mark of a search engine, so there it is plain white glass.
-  ["#4285f4", "#12b3c4", "#fb542b", "#f7a262"].forEach(
-    (q, i) =>
-      (M["lamp" + i] = mat(
-        {
-          color: live ? "#f3fbfa" : q,
-          emissive: live ? "#dff7f4" : q,
-          emissiveIntensity: live ? 0.75 : 1.6,
-          roughness: 0.12,
-          clearcoat: 1,
-          clearcoatRoughness: 0.03,
-        },
-        live ? 0.5 : 1.4,
-      )),
-  );
+  marks.forEach((mark, i) => {
+    const map = tex(canvas(512, 512, (c, w, h) => c.drawImage(mark, 0, 0, w, h)));
+    M[i < 4 ? `agent${i}` : `engine${i - 4}`] = mat({ map, emissive: "#ffffff", emissiveMap: map, emissiveIntensity: 0.3, transparent: true, roughness: 0.4 }, 0.3);
+  });
+  // Each lamp carries the mark of a search engine, so it is plain white glass.
+  for (let i = 0; i < 4; i++)
+    M["lamp" + i] = mat({ color: "#f3fbfa", emissive: "#dff7f4", emissiveIntensity: 0.75, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03 }, 0.5);
   ["#f0733c", "#a4aaa7", "#7f8683"].forEach(
     (q, i) =>
       (M["button" + i] = mat(
@@ -178,9 +181,9 @@ window.picture = (name, theme) => {
         1.3,
       )),
   );
-  for (const { kind, g } of box({ cables: live ? "none" : "long", layout: L })) {
+  for (const { kind, g } of box({ cables: live ? "none" : "agents", layout: L })) {
     const m = new THREE.Mesh(g, M[kind]);
-    m.castShadow = m.receiveShadow = kind !== "glow";
+    m.castShadow = m.receiveShadow = kind !== "glow" && !/^(agent|engine)/.test(kind);
     group.add(m);
   }
   scene.add(new THREE.HemisphereLight("#ffffff", "#2f5553", theme === "light" ? 0.7 : 0.35));

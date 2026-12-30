@@ -159,29 +159,24 @@ Add `--kill` only when the user wants the browser stopped.
 
 ## Benchmark summary
 
-The public benchmark build is dated July 21, 2026.
+local-search 0.4.0 was measured on December 30, 2026, with Bing and a fresh, signed-out Chrome on a busy arm64 Mac.
 
-- Cross-engine requested depth: 72 of 72 searches fulfilled.
-- Schema-valid stability: 60 of 60 runs.
-- Content extraction: 72 of 72 pages returned the configured text cap.
-- Three-result output: 309 visible tokens against 8,760.5 for an interactive page snapshot, which is 96.5% less visible context.
-- Ten-result output: 891 visible tokens against 8,708 for an interactive page snapshot, which is 89.8% less visible context.
-- Matched hosted-provider run: 24 of 24 result depths fulfilled, 53.4 normalized tokens per result, 148.7 milliseconds median latency and $0 in hosted API credits.
+- Median search time with an empty cache: 211.7 milliseconds. Two more runs gave 149.5 and 350.8 milliseconds.
+- Median cached search time: 28.2 milliseconds. The other runs gave 10.3 and 61.2 milliseconds.
+- Requested result count: returned in all 48 searches of each run.
+- Three-result output: 264.5 visible tokens against 6,500 for a snapshot of the same page, which is 96.0% less.
+- Ten-result output: 621 visible tokens against 6,466 for a snapshot of the same page, which is 90.0% less.
+- Normalized output: 56.8 tokens per result, with no hosted API cost.
 
-The local median mixes cold searches and cache hits. The cold median is 384.5 ms and the cached median is 6.5 ms. These results describe the recorded build and environment and do not guarantee performance elsewhere. The runner and methodology are at https://github.com/Kevin-Liu-01/Local-Search/tree/main/benchmarks.
+These runs measure speed and size. They do not score results, and some Bing results did not match the query. Google, Brave and DuckDuckGo blocked the test browser, so they have no numbers.
+
+Hosted search APIs were last measured on July 21, 2026, with the same 24 requests. Exa: 881.2 tokens per result, 501.9 milliseconds, $0.324. Brave Search: 108.6, 322.0 milliseconds, $0.120. Tavily: 259.5, 1,184.4 milliseconds, $0.192, with the full result count in 17 of 24. Firecrawl: 74.8, 1,520.8 milliseconds, about $0.154. Some of them send longer snippets than local-search. Prices are from that day.
+
+Method and results: https://github.com/Kevin-Liu-01/Local-Search/blob/main/benchmarks/search-2026-12-30.md. Data: https://localsearch.kevinliu.studio/benchmarks.json.
 
 ## Native size and startup
 
-Version 0.4.0 was measured on December 28, 2026, with Rust 1.98.1 on arm64 macOS. The `lsearch` executable is 1,355,968 bytes, or 1.36 MB. The compressed crate is 103.7 KiB. Startup and search speed have not been measured again for 0.4.0. Release evidence: https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.4.0.md
-
-An earlier release audit was recorded on July 27, 2026, with Rust 1.97.1 on arm64 macOS, target `aarch64-apple-darwin`.
-
-- Primary `lsearch` executable: 1,055,072 bytes, or 1.06 MB. It was 4,623,984 bytes before optimization, so it is 77.2% smaller.
-- Median warm `lsearch --version` startup: 4.61 milliseconds, down from 7.20 milliseconds, which is 36% faster.
-- Startup sample: 200 alternating warm launches of each binary.
-- Compressed `local-search` 0.1.4 crate: 50.3 KiB.
-
-These numbers measure CLI process startup and native package size. Browser and search engine latency are separate. Machine-readable results are at https://localsearch.kevinliu.studio/benchmarks.json.
+The 0.4.0 `lsearch` executable is 1,355,968 bytes, or 1.36 MB, on arm64 macOS. The compressed crate is 103.7 KiB. Median startup was 10.5 milliseconds across 200 launches on December 30, 2026. Version 0.3.0 took 9.9 milliseconds in the same test. Release evidence: https://github.com/Kevin-Liu-01/Local-Search/blob/main/docs/releases/0.4.0.md
 
 ## Privacy and network boundary
 
@@ -209,7 +204,7 @@ local-search is a command-line tool that lets agents search the web, read pages,
 
 ### Can it use my logins?
 
-Yes. On macOS or Linux, connect your everyday Chrome and approve the connection once. Later commands reuse it until you run lsearch disconnect, and reconnecting asks for approval again. You can also sign in to a separate profile that only your agent uses.
+Yes. Connect your everyday Chrome once on macOS or Linux and approve it in Chrome. Later commands reuse that connection until you run lsearch disconnect. You can also sign in to a separate profile that only your agent uses.
 
 ### Which agents work with it?
 
@@ -229,7 +224,7 @@ Your browser sends cookies to the sites you visit. local-search has no hosted se
 
 ### How small and fast is it?
 
-The 0.4.0 binary is 1.36 MB on arm64 macOS, measured on December 28, 2026. A July build started in 4.61 ms, the median of 200 warm launches. Startup has not been measured again for 0.4.0. Results vary by build and machine.
+The 0.4.0 binary is 1.36 MB on arm64 macOS. It starts in 10.5 ms, the median of 200 launches on a busy Mac on December 30, 2026. Version 0.3.0 took 9.9 ms in the same test.
 
 ### Is it free and open source?
 

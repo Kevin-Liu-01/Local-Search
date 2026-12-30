@@ -131,16 +131,16 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
   `pnpm test:docs` verifies the exported page after `pnpm build`.
 - `site/app/globals.css` contains the tokens and shared controls. Section styles
   sit beside their component.
-- `site/components/hero-box.tsx` places live HTML on the rendered box.
+- `site/components/box.tsx` places live HTML on the rendered box.
   `site/scripts/hero-box/render.mjs` draws the box and writes its positions.
 - `site/app/layout.tsx`, `manifest.ts`, `robots.ts`, `sitemap.ts`, and JSON-LD
   components own SEO, GEO/AEO, crawler, and metadata behavior.
 - `site/app/opengraph-image.tsx` and `twitter-image.tsx` generate social cards.
-- `site/components/agent-playground*` implements the interactive Claude Code,
-  Codex, and Cursor demonstration. Preserve fixed terminal dimensions,
-  auto-scroll, reduced-motion behavior, and smooth agent transitions.
-- `site/components/icons.tsx` and `brand-logo.tsx` are the canonical site icon
-  and `/ls` brand primitives.
+- `site/components/browser-workflow.tsx` replays three example requests from the
+  question to the answer. Keep its replay note, reserved heights and
+  reduced-motion behavior.
+- `site/components/icons.tsx` holds the site icons. `brand-logo.tsx` draws the
+  logo from `site/lib/logo.json`, and `site/scripts/icons.mjs` the favicons.
 - Follow `site/DESIGN.md`: the box is the site, installing comes first, and each
   section is one large solid plate with one picture. Use Manrope, solid icons and
   orange only for the install key and results. Avoid borders, rails and
