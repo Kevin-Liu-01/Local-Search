@@ -27,7 +27,7 @@ const AgentPointer = () => <span className="choice-pointer" aria-hidden="true"><
 export function BrowserConnection() {
   return (
     <section className="browser-choice" id="browser-choice" aria-labelledby="browser-choice-title">
-      <h2 id="browser-choice-title">Choose your <Solid>browser</Solid>.</h2>
+      <h2 id="browser-choice-title">Choose your <Solid word="browser" />.</h2>
       <div className="browser-choice__plates">
         <article className="choice choice--existing">
           <h3>Your own Chrome</h3>

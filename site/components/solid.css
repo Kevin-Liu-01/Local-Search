@@ -1,7 +1,8 @@
-/* The filters live in solid.tsx. A word takes the size nearest its text: steel on the light page, silver on the dark one. */
-.solid-letters { position: absolute; }
-.solid { --m: url("#steel-m"); --l: url("#steel-l"); display: inline-block; font-weight: 800; filter: var(--m); }
-:root[data-theme="dark"] .solid { --m: url("#silver-m"); --l: url("#silver-l"); }
-@media (min-width: 1000px) { .browser-choice .solid { filter: var(--l); } }
-@media (min-width: 1190px) and (min-height: 670px) { .hero .solid { filter: var(--l); } }
-@media (forced-colors: active), print { .solid.solid { filter: none; } }
+/* The picture has .12em of space on each side and its baseline .95em from the top. Teal on the light page, ice on the dark one. */
+.solid { position: relative; display: inline-block; font-weight: 750; }
+.solid::after { position: absolute; top: calc(50% - .567em); left: -.12em; width: calc(100% + .24em); height: 1.3em; background: center / 100% 100% no-repeat; pointer-events: none; content: ""; }
+.solid--agent::after { background-image: url("/hero/agent-teal.webp"); }
+.solid--browser::after { background-image: url("/hero/browser-teal.webp"); }
+:root[data-theme="dark"] .solid--agent::after { background-image: url("/hero/agent-ice.webp"); }
+:root[data-theme="dark"] .solid--browser::after { background-image: url("/hero/browser-ice.webp"); }
+@media (forced-colors: active), print { .solid::after { content: none; } }

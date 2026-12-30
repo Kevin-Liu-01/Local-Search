@@ -1,6 +1,6 @@
 // Renders scene.js to public/hero/: the wide and tall front views for the light and dark page, the demo's front view,
-// the turned view for the closing panel, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the metal logo, the
-// footer's name and the social card's headline. It also writes lib/box-views.json,
+// the turned view for the closing panel, and box.png for the social card, whose renderer cannot read WebP. letters.js adds the glossy logo, the
+// footer's name, the words agent and browser, and the social card's headline. It also writes lib/box-views.json,
 // which tells the page where the glass, lamps and sockets sit. three and playwright-core are not site dependencies, so
 // name a folder whose node_modules has each, and have Chrome and cwebp installed:
 //   THREE_FROM=<folder> PLAYWRIGHT_FROM=<folder> node scripts/hero-box/render.mjs
@@ -24,14 +24,16 @@ const pictures = [
   ["turned", "light"],
 ];
 
-const HEADLINE = "Let your agent|use your|browser."; // the page's h1, one line after another
+const HEADLINE = ["Let your agent", "use your", "browser."]; // the page's h1
+const SOLID = ["agent", "browser"]; // the words that components/solid.tsx covers with these pictures
 const letters = {
-  "logo-steel": { metal: "steel", width: 640 },
-  "logo-silver": { metal: "silver", width: 640 },
-  "name-silver": { metal: "silver", text: "local-search", width: 2400 },
-  headline: { metal: "steel", mark: false, text: HEADLINE, solid: ["agent", "browser"], tight: 0.075, width: 1240 },
+  "logo-teal": ["logo", { look: "teal", width: 640, height: 560 }],
+  "logo-ice": ["logo", { look: "ice", width: 640, height: 560 }],
+  "name-ice": ["words", { look: "ice", mark: true, lines: ["local-search"], width: 2400, tight: 0.022, pad: 0.012, above: 0.78, below: 0.1 }],
+  headline: ["words", { look: "teal", lines: HEADLINE, solid: SOLID, width: 1240, tight: 0.05 }],
+  ...Object.fromEntries(SOLID.flatMap((word) => ["teal", "ice"].map((look) => [`${word}-${look}`, ["words", { look, lines: [word], em: 240 }]]))),
 };
-const PNG = ["logo-steel", "headline"]; // read by the social card and scripts/icons.mjs
+const PNG = ["logo-teal", "headline"]; // read by the social card and scripts/icons.mjs
 
 const out = path.join(here, "../../public/hero");
 mkdirSync(out, { recursive: true });
@@ -51,7 +53,7 @@ try {
     return route.fulfill({ contentType, body: readFileSync(file) });
   });
   await tab.goto("http://box.localhost/");
-  await tab.waitForFunction(() => window.picture && window.letters, null, { timeout: 60_000 });
+  await tab.waitForFunction(() => window.picture && window.words, null, { timeout: 60_000 });
   const save = (name, png, quality = "86") => {
     const raw = path.join(work, `${name}.png`);
     writeFileSync(raw, Buffer.from(png.split(",")[1], "base64"));
@@ -67,8 +69,8 @@ try {
     if (name === "box-turned") execFileSync("sips", ["-Z", "1300", raw, "--out", path.join(out, "box.png")], { stdio: "ignore" });
   }
   if (!only || only === "letters")
-    for (const [name, options] of Object.entries(letters)) {
-      const png = await tab.evaluate((o) => window.letters(o), options);
+    for (const [name, [draw, options]] of Object.entries(letters)) {
+      const png = await tab.evaluate(([d, o]) => window[d](o), [draw, options]);
       if (PNG.includes(name)) writeFileSync(path.join(out, `${name}.png`), Buffer.from(png.split(",")[1], "base64"));
       if (name !== "headline") save(name, png);
     }

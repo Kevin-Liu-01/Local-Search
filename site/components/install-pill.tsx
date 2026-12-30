@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MetalLogo } from "@/components/brand-logo";
+import { GlossLogo } from "@/components/brand-logo";
 import { CopyKey } from "@/components/install-control";
 import { useInstaller } from "@/lib/install";
 import { INSTALLERS } from "@/lib/install-commands";
@@ -27,7 +27,7 @@ export function InstallPill() {
 
   return (
     <aside className="install-pill" data-shown={visible} inert={!visible} aria-label="Install local-search">
-      <MetalLogo />
+      <GlossLogo />
       <code>{shown}</code>
       <CopyKey state={state} onPress={() => copy(copied)} label={installer === "agent" ? "Copy the setup prompt for your agent" : `Copy install command: ${shown}`} />
       <span className="sr-only" role="status">{state === "copied" ? paste : state === "failed" ? "Could not copy the command." : ""}</span>

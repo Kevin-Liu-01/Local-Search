@@ -22,7 +22,7 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <h1 id="hero-title">Let your <Solid>agent</Solid> use your <Solid>browser</Solid>.</h1>
+          <h1 id="hero-title">Let your <Solid word="agent" /> use your <Solid word="browser" />.</h1>
           <p className="hero__copy">It can search, read pages and use the sites you are signed in to. You approve access.</p>
           <HeroBox />
         </section>
