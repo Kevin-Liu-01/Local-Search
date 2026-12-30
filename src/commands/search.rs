@@ -96,10 +96,14 @@ async fn search_in_tab(
     let engine = search_engine_label(args.engine);
     client.start_navigation(url).await?;
     let requested_results = args.limit.max(1);
-    client
-        .wait_for_js(&scripts::search_ready(&args.query(), requested_results))
+    // An engine can redirect to its verification page while results are read.
+    // Read the page it lands on, so the redirect is reported as blocked.
+    let mut value = client
+        .evaluate_when(
+            &scripts::search_ready(&args.query(), requested_results),
+            scripts::search_results(),
+        )
         .await?;
-    let mut value = client.evaluate(scripts::search_results(), true).await?;
     if args.engine == SearchEngine::Google && value["blocked"] == false {
         super::google::unwrap_google_redirects(client, &boundary.policy, &mut value).await;
     }

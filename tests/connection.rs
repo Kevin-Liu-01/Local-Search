@@ -34,7 +34,7 @@ impl Browser {
     }
 
     // The handshake callback's response type is prescribed by tungstenite.
-    #[allow(clippy::result_large_err)]
+    #[allow(clippy::result_large_err, clippy::too_many_lines)]
     fn with_failure(approve: bool, failure: &'static str) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = listener.local_addr().unwrap().port();
@@ -59,6 +59,7 @@ impl Browser {
                         Ok(response)
                     }).await else { continue };
                     let mut google_fixture = false;
+                    let mut verification: Option<VerificationRedirect> = None;
                     while !worker_stop.load(Ordering::Relaxed) {
                         let next = tokio::time::timeout(Duration::from_millis(50), socket.next()).await;
                         let message = match next { Err(_) => continue, Ok(Some(Ok(Message::Text(text)))) => text, _ => break };
@@ -66,6 +67,12 @@ impl Browser {
                         worker_calls.lock().unwrap().push(call.clone());
                         if call["method"] == "Page.navigate" {
                             google_fixture = call["params"]["url"] == "https://www.google.com/search?q=redirect-fixture";
+                            verification = VerificationRedirect::for_url(&call["params"]["url"]);
+                        }
+                        if let Some(page) = &mut verification && call["method"] == "Runtime.evaluate" {
+                            let reply = page.evaluate(&call);
+                            if socket.send(Message::Text(reply.to_string().into())).await.is_err() { break; }
+                            continue;
                         }
                         if google_fixture && call["method"] == "Runtime.evaluate" {
                             reply_google(&mut socket, &call).await;
@@ -567,6 +574,96 @@ fn google_destinations_are_resolved_before_caching() {
             );
         }
     }
+}
+
+const VERIFICATION_URL: &str = "https://www.google.com/sorry/index?continue=fixture";
+
+/// A Google results page that redirects to verification while it is being read.
+/// Chrome answers the interrupted evaluation with an error, then runs later
+/// ones in the verification page.
+struct VerificationRedirect {
+    interrupts_wait: bool,
+    interrupts_forever: bool,
+    redirected: bool,
+}
+
+impl VerificationRedirect {
+    fn for_url(url: &Value) -> Option<Self> {
+        let query = url
+            .as_str()?
+            .strip_prefix("https://www.google.com/search?q=verify-")?;
+        Some(Self {
+            interrupts_wait: query != "during-read",
+            interrupts_forever: query == "forever",
+            redirected: false,
+        })
+    }
+
+    fn evaluate(&mut self, call: &Value) -> Value {
+        let waiting = call["params"]["expression"]
+            .as_str()
+            .unwrap()
+            .starts_with("new Promise");
+        if self.interrupts_forever || (!self.redirected && waiting == self.interrupts_wait) {
+            self.redirected = true;
+            return json!({"id":call["id"],"error":{"code":-32000,"message":"Inspected target navigated or closed"}});
+        }
+        let value = if waiting {
+            json!(true)
+        } else {
+            json!({"url":VERIFICATION_URL,"title":"Verification","results":[],"blocked":true})
+        };
+        json!({"id":call["id"],"result":{"result":{"value":value}}})
+    }
+}
+
+#[test]
+fn google_verification_redirect_is_reported_as_blocked() {
+    for query in ["verify-during-wait", "verify-during-read"] {
+        let dir = TempDir::new().unwrap();
+        let browser = Browser::start(true);
+        let output = cli(dir.path())
+            .args(["--cdp", &browser.endpoint])
+            .args(["search", query, "--engine", "google", "--json"])
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{query}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(
+            stdout_json(&output),
+            json!({"ok":true,"query":query,"engine":"google","search":{
+                "url":VERIFICATION_URL,"title":"Verification","results":[],"blocked":true
+            }})
+        );
+        let calls = browser.calls.lock().unwrap();
+        assert_eq!(
+            calls
+                .iter()
+                .filter(|call| call["method"] == "Page.navigate")
+                .count(),
+            1,
+            "{query}: a verification page must not trigger another search"
+        );
+        assert!(!dir.path().join("cache").exists(), "{query}: never cached");
+    }
+}
+
+#[test]
+fn endless_search_redirects_stop_at_the_timeout() {
+    let dir = TempDir::new().unwrap();
+    let browser = Browser::start(true);
+    let started = std::time::Instant::now();
+    cli(dir.path())
+        .args(["--cdp", &browser.endpoint])
+        .args(["search", "verify-forever", "--engine", "google", "--json"])
+        .assert()
+        .failure()
+        .stdout("")
+        .stderr(predicate::str::contains("\"code\":\"timeout\""));
+    assert!(started.elapsed() < Duration::from_secs(5));
 }
 
 fn seed_search_cache(dir: &Path, scope: &str) {
