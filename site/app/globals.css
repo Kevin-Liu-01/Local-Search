@@ -100,11 +100,11 @@ details[open] > summary svg { transform: rotate(45deg); }
 /* Header and footer sit on the ground. */
 .site-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 16px var(--page); }
 .brand { white-space: nowrap; display: inline-flex; align-items: center; justify-self: start; gap: 11px; min-height: 48px; font-size: 24px; font-weight: 780; letter-spacing: -.05em; text-decoration: none; }
-.brand .logo-gloss { width: 50px; transform-origin: 20% 80%; transition: transform .5s var(--spring); }
-/* The glossy logo, drawn by scripts/hero-box */
-.logo-gloss { display: block; flex: none; aspect-ratio: 640 / 560; background: url("/hero/logo-teal.webp") center / contain no-repeat; }
-:root[data-theme="dark"] .logo-gloss, .install-pill .logo-gloss { background-image: url("/hero/logo-ice.webp"); }
-:root[data-theme="dark"] .install-pill .logo-gloss { background-image: url("/hero/logo-teal.webp"); }
+.brand .logo-metal { width: 50px; transform-origin: 20% 80%; transition: transform .5s var(--spring); }
+/* The logo as a solid piece of metal, drawn by scripts/hero-box */
+.logo-metal { display: block; flex: none; aspect-ratio: 640 / 560; background: url("/hero/logo-steel.webp") center / contain no-repeat; }
+:root[data-theme="dark"] .logo-metal, .install-pill .logo-metal { background-image: url("/hero/logo-silver.webp"); }
+:root[data-theme="dark"] .install-pill .logo-metal { background-image: url("/hero/logo-steel.webp"); }
 .site-header nav { display: flex; gap: 4px; }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 99px; font-size: 17px; font-weight: 650; text-decoration: none; transition: background-color .13s; }
 .site-header nav a[aria-current="page"] { background: var(--chip); }
@@ -113,7 +113,7 @@ details[open] > summary svg { transform: rotate(45deg); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 99px; color: inherit; background: var(--chip); font-size: 18px; font-weight: 680; text-decoration: none; white-space: nowrap; transition: background-color .13s, transform .34s var(--spring); }
 .round:active, .button:active, .copy-key:active, .copy-command:active { transform: scale(.94); transition-duration: .13s, .08s; }
 @media (hover: hover) {
-  .brand:hover .logo-gloss { transform: rotate(-12deg) scale(1.06); }
+  .brand:hover .logo-metal { transform: rotate(-12deg) scale(1.06); }
   .site-header nav a:hover { background: var(--chip); }
   .round:hover, .button:hover { background: var(--chip-hover); }
 }
@@ -149,7 +149,7 @@ details[open] > summary svg { transform: rotate(45deg); }
 
 .install-pill { position: fixed; z-index: 40; bottom: 20px; left: 50%; display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 22px; border-radius: 28px; color: #d6faf5; background: #0c2224; box-shadow: 0 12px 40px #0214155c; transform: translate(-50%, 0); transition: transform .5s var(--spring), visibility 0s; }
 .install-pill[data-shown="false"] { visibility: hidden; transform: translate(-50%, calc(100% + 40px)); transition: transform .22s var(--ease), visibility 0s .22s; }
-.install-pill > .logo-gloss { width: 42px; }
+.install-pill > .logo-metal { width: 42px; }
 .install-pill code { min-width: 0; font-size: 18px; font-weight: 680; letter-spacing: -.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: all; }
 :root[data-theme="dark"] .install-pill { color: #04201f; background: #d6faf5; }
 
@@ -196,7 +196,7 @@ details[open] > summary svg { transform: rotate(45deg); }
   .site-header__actions { gap: 4px; }
   .round { width: 44px; height: 44px; }
   .brand { gap: 7px; font-size: 18px; }
-  .brand .logo-gloss { width: 36px; }
+  .brand .logo-metal { width: 36px; }
   .closing__links .button { flex: 1; padding: 0 14px; }
   .install__choice button { gap: 5px; padding: 0 4px; font-size: 16px; letter-spacing: -.035em; }
   .install-panel .install { grid-template: auto auto auto / minmax(0, 1fr); gap: 16px; }
@@ -204,14 +204,14 @@ details[open] > summary svg { transform: rotate(45deg); }
   .install-panel .install__choice { width: 100%; }
   .install-panel .install__command { font-size: 25px; }
   .install-pill { bottom: 12px; width: calc(100vw - 24px); gap: 9px; padding-left: 13px; }
-  .install-pill > .logo-gloss { width: 32px; }
+  .install-pill > .logo-metal { width: 32px; }
   .install-pill code { flex: 1; font-size: 16px; letter-spacing: -.035em; }
   .install-pill .copy-key { min-width: 96px; padding-inline: 10px; font-size: 19px; }
 }
 @media (max-width: 379px) { .brand span:last-child { position: absolute; clip-path: inset(50%); } }
 @media (max-width: 359px) {
   :root { --pad: 14px; }
-  .install-pill > .logo-gloss { display: none; }
+  .install-pill > .logo-metal { display: none; }
 }
 @media (prefers-contrast: more) {
   .button, .round, .copy-key, .copy-command, .install__choice, .install-pill, summary { outline: 2px solid currentColor; outline-offset: -2px; }

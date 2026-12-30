@@ -18,7 +18,7 @@ export function SiteFooter({ docs = false }: { docs?: boolean }) {
       </nav>
       <Link className="footer-name" href={docs ? "/" : "#top"}>
         {/* eslint-disable-next-line @next/next/no-img-element -- the site is a static export */}
-        <img src="/hero/name-ice.webp" width={2400} height={307} alt="local-search home" loading="lazy" decoding="async" />
+        <img src="/hero/name-silver.webp" width={2400} height={342} alt="local-search home" loading="lazy" decoding="async" />
       </Link>
       <div className="footer-small">
         <p>Made by <a href={AUTHOR_URL} target="_blank" rel="noreferrer">Kevin Liu</a>. MIT licensed.</p>

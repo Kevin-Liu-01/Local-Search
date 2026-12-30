@@ -139,7 +139,7 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
 - `site/components/browser-workflow.tsx` replays three example requests from the
   question to the answer. Keep its replay note, reserved heights and
   reduced-motion behavior.
-- `site/components/solid.tsx` turns the words agent and browser glossy in the
+- `site/components/solid.tsx` turns the words agent and browser into metal in the
   headings. `site/scripts/readme-images.mjs` photographs the build for the README.
 - `site/components/icons.tsx` holds the site icons. `brand-logo.tsx` draws the
   logo from `site/lib/logo.json`, and `site/scripts/icons.mjs` the favicons.

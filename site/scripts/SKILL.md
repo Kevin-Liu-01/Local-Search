@@ -14,11 +14,11 @@ runtime dependency or a second copy of screenshots in Git.
   authored screenshots and rewrites relative Markdown links for the web.
 - hero-box/ models and renders the box. render.mjs writes public/hero/ and
   lib/box-views.json; its header says how to run it.
-  letters.js draws the glossy logo, the footer's name, the words agent and browser and the
+  letters.js draws the metal logo, the footer's name, the words agent and browser and the
   social headline.
   Pass "letters" or a view's name to redraw only that.
-- icons.mjs writes the flat favicon from lib/logo.json and the glossy app icons
-  from public/hero/logo-teal.png.
+- icons.mjs writes the flat favicon from lib/logo.json and the metal app icons
+  from public/hero/logo-steel.png.
 - readme-images.mjs photographs the finished build for the README and writes
   public/social/2026-12/. It serves the build from disk and blocks every other
   request.

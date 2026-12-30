@@ -30,7 +30,7 @@ machine.
    panel.
 2. **One picture per plate.** Each section is a large solid plate with its own
    color and one large picture that explains it. Text supports the picture.
-3. **The box is solid and the controls are flat.** Only the box, the glossy logo
+3. **The box is solid and the controls are flat.** Only the box, the metal logo
    and the words agent and browser in a heading have depth. Buttons, tabs,
    commands, other headings and disclosures never get bevels, screws, textures or
    fake depth.
@@ -119,13 +119,13 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - Headings are large, 720 to 750 weight, tightly tracked and balanced. Body copy
   is 18px or larger. Nothing is below 16px, including demos, charts and
   footnotes. Never shrink text to make a layout fit.
-- **Glossy letters** are for the words agent and browser in the hero and in
+- **Solid letters** are for the words agent and browser in the hero and in
   "Choose your browser". Each word is live text with a picture of the same letters
-  lying exactly over it. `scripts/hero-box/letters.js` draws the pictures: the
-  letters are blown up like balloons and mirror a studio, teal on the light page and
-  ice on the dark one. The live word keeps weight 750, which the pictures are drawn
-  in. Every other heading and number is plain. High contrast mode and print show
-  plain text.
+  lying exactly over it, in the metal of the footer's name: silver on the dark page
+  and a deeper teal steel on the light one, where silver would fade.
+  `scripts/hero-box/letters.js` draws the pictures. The live word keeps weight 750,
+  which the pictures are drawn in. Every other heading and number is plain. High
+  contrast mode and print show plain text.
 - Commands turn ligatures off, because Manrope joins `--` into
   one dash.
 - Use tabular numerals for measurements, prices and ranks.
@@ -176,7 +176,7 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
   FAQ and Docs, then the theme toggle, GitHub, npm and crates.io. Phones keep the
   logo, Docs, the toggle, GitHub and npm.
 - The footer is a dark plate with four large link plates (Docs, GitHub, npm and
-  crates.io), the glossy logo and name across the page, a link to Kevin Liu and the Rust
+  crates.io), the logo and name in silver across the page, a link to Kevin Liu and the Rust
   trademark sentence.
 
 ### Hero
@@ -318,10 +318,10 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 - The logo is a search glass. Its lens is the box's screen and its handle is the
   slash of `/ls`. `lib/logo.json` holds its shape, which `components/brand-logo.tsx`,
   the box's displays and the icons all read. `--logo-screen` fills the lens.
-- `GlossLogo` is the same logo in glossy relief, for the header and the install pill.
+- `MetalLogo` is the same logo in solid metal, for the header and the install pill.
   `scripts/hero-box/letters.js` draws it, the footer's name and the social card's
   headline. Use the flat logo inside pictures and below 28px.
-- `scripts/icons.mjs` writes a flat favicon for tabs and glossy icons for home
+- `scripts/icons.mjs` writes a flat favicon for tabs and metal icons for home
   screens.
 - Third-party marks live in `public/brand/` with their correct proportions and
   colors. Do not hotlink or redraw them.
@@ -329,8 +329,8 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 ## Social images and README animation
 
 - `lib/social-image.tsx` draws the 1200x630 Open Graph and Twitter images: the
-  headline with agent and browser in glossy teal, the install command and the turned
-  box. It uses `headline.png`, `logo-teal.png` and `box.png` from `public/hero/`, because its
+  headline with agent and browser in steel, the install command and the turned
+  box. It uses `headline.png`, `logo-steel.png` and `box.png` from `public/hero/`, because its
   renderer cannot read WebP. Keep its words and alt text equal to the page.
 - The README uses pictures of this site: the hero in both themes, the demo, the two
   browser plates, the speed chart and the reading comparison.
@@ -382,8 +382,8 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 - `components/questions.tsx`: questions and their pictures.
 - `components/theme-toggle.tsx` and `lib/theme.ts`: theme choice and storage.
 - `app/docs/`: the guide, its styles and its diagrams.
-- `components/solid.tsx` and `solid.css`: the glossy words.
-- `scripts/hero-box/`: the box, the glossy lettering and their renderer.
+- `components/solid.tsx` and `solid.css`: the metal words.
+- `scripts/hero-box/`: the box, the metal lettering and their renderer.
   `scripts/icons.mjs`: the icons. `scripts/readme-images.mjs`: the README's pictures.
 
 Replace what a change makes obsolete. Do not layer overrides on old styles.

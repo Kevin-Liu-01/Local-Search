@@ -1,192 +1,225 @@
-// The logo and words as glossy, rounded letters. lib/logo.json and the site's own font give the ink, the ink is blown
-// up like a balloon, and each pixel takes its color from the lights that its part of the surface reflects.
-const LOGO = await (await fetch("/logo.json")).json();
+// The logo and the name as solid metal, lit like the box. lib/logo.json and the site's own font give the shapes.
+import * as THREE from "three";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+import { TTFLoader } from "three/addons/loaders/TTFLoader.js";
+import { Font } from "three/addons/loaders/FontLoader.js";
+
+const logo = await (await fetch("/logo.json")).json();
 document.fonts.add(await new FontFace("Manrope", "url(/font.ttf)").load());
+const EM = 100 / 72; // three.js measures type in points
+const font = new Font(new TTFLoader().parse(await (await fetch("/font.ttf")).arrayBuffer()));
+const shapesOf = (d) => new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="${d}"/></svg>`).paths.flatMap((path) => SVGLoader.createShapes(path));
 
-const mix = (a, b, t) => a + (b - a) * t;
-const step = (a, b, x) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-const light = (hex) => [1, 3, 5].map((at) => (parseInt(hex.slice(at, at + 2), 16) / 255) ** 2.2);
-// Colors from straight down (-1) to straight up (1)
-const ramp = (stops) => {
-  const list = stops.map(([at, color]) => [at, light(color)]);
-  return (x) => {
-    let i = 1;
-    while (i < list.length - 1 && x > list[i][0]) i++;
-    const [[a, from], [b, to]] = [list[i - 1], list[i]];
-    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-    return from.map((value, k) => mix(value, to[k], t));
-  };
-};
-// body: the color of the letter. room: what it mirrors. rim: light along the lower edge. window: the lamp on the left. top: where the overhead
-// lamp ends, which leaves the rim above it dark.
-const LOOKS = {
-  // For the light page
-  teal: {
-    body: ramp([[-1, "#2fe0dc"], [-0.7, "#0c9798"], [-0.25, "#045b5e"], [0.3, "#034045"], [1, "#05585d"]]),
-    room: ramp([[-1, "#a5fff9"], [-0.8, "#2bbdbc"], [-0.4, "#033a3e"], [0.2, "#022f33"], [1, "#022f33"]]),
-    mirror: 0.1, rim: "#a5fff9", window: 0, top: 0.79, side: ["#04484b", "#021416"], lens: ["#ffffff", "#d3fbf7"],
-  },
-  // For the dark page and the footer
-  ice: {
-    body: ramp([[-1, "#1fb9bb"], [-0.6, "#67dcda"], [-0.1, "#b4f3f0"], [0.5, "#d9fbf9"], [1, "#9fe9e7"]]),
-    room: ramp([[-1, "#ffffff"], [-0.8, "#7fe9e5"], [-0.4, "#4bb9bb"], [0.2, "#8fdedd"], [1, "#ffffff"]]),
-    mirror: 0.15, rim: "#ffffff", window: 0.55, top: 0.86, side: ["#3a9c9f", "#0d4a4d"], lens: ["#5ff0f5", "#1fb6c4"],
-  },
-};
-
-function blur(field, w, h, r) {
-  const half = new Float32Array(field.length);
-  const run = (from, to, lines, n, across, along) => {
-    for (let l = 0; l < lines; l++) {
-      let sum = 0;
-      for (let i = -r; i < n; i++) {
-        if (i + r < n) sum += from[l * across + (i + r) * along];
-        if (i - r > 0) sum -= from[l * across + (i - r - 1) * along];
-        if (i >= 0) to[l * across + i * along] = sum / (2 * r + 1);
-      }
-    }
-  };
-  for (let pass = 0; pass < 2; pass++) {
-    run(field, half, h, w, w, 1);
-    run(half, field, w, h, 1, w);
-  }
-}
-// Solves for a skin held down at the outline and pushed out evenly. Across a stroke its height is a round tube's
-// squared, and where strokes meet they flow into each other. Odd and even pixels take turns.
-function inflate(ink, w, h) {
-  const skin = new Float32Array(w * h);
-  const turns = [0, 1].map((odd) => Int32Array.from({ length: w * h }, (_, i) => i).filter((i) => ink[i] > 0.5 && ((i % w) + Math.floor(i / w)) % 2 === odd));
-  for (let k = 0; k < 420; k++)
-    for (const pixels of turns)
-      for (const i of pixels) skin[i] += 1.92 * ((skin[i - 1] + skin[i + 1] + skin[i - w] + skin[i + w] + 2) / 4 - skin[i]);
-  return skin;
-}
-const sheet = (width, height) => {
-  const canvas = Object.assign(document.createElement("canvas"), { width, height });
-  return [canvas, canvas.getContext("2d", { willReadFrequently: true })];
-};
-
-// Paints the ink of one canvas onto another as glossy letters. `em` is the size of its type in pixels.
-function polish(canvas, target, look, em, { fat, corner }) {
-  const { body, room, mirror, rim, window: lamp, top, side } = LOOKS[look];
-  const { width: w, height: h } = canvas;
+// What the metal reflects: a bright sky, a dark horizon and the floor's color, with two hard strips of light.
+function room(stops, strips) {
+  const canvas = Object.assign(document.createElement("canvas"), { width: 2048, height: 1024 });
   const c = canvas.getContext("2d");
-  const pixels = c.getImageData(0, 0, w, h);
-  const ink = Float32Array.from({ length: w * h }, (_, i) => pixels.data[i * 4 + 3] / 255);
-  // The strokes grow a little and lose their sharp corners, so no highlight ends in a spike.
-  if (fat) {
-    blur(ink, w, h, Math.round(corner * em));
-    for (let i = 0; i < ink.length; i++) pixels.data[i * 4 + 3] = 255 * (ink[i] = Math.min(1, Math.max(0, (ink[i] - 0.5) * corner * em * 2.2 + 0.5)));
-    c.putImageData(pixels, 0, 0);
+  const sky = c.createLinearGradient(0, 0, 0, 1024);
+  stops.forEach(([at, color]) => sky.addColorStop(at, color));
+  c.fillStyle = sky;
+  c.fillRect(0, 0, 2048, 1024);
+  for (const [x, y, w, h, color, blur] of strips) {
+    c.filter = `blur(${blur}px)`;
+    c.fillStyle = color;
+    c.fillRect(x * 2048, y * 1024, w * 2048, h * 1024);
   }
-  const skin = inflate(ink, w, h);
-  blur(skin, w, h, Math.max(1, Math.round(em * 0.004)));
-  const edge = light(rim);
-  for (let y = 1; y < h - 1; y++)
-    for (let x = 1; x < w - 1; x++) {
-      const i = y * w + x;
-      if (!ink[i]) continue;
-      let nx = (skin[i - 1] - skin[i + 1]) * 0.3;
-      let ny = (skin[i + w] - skin[i - w]) * 0.3;
-      let nz = Math.sqrt(Math.max(skin[i], 0)) + em * 0.002;
-      const long = Math.hypot(nx, ny, nz);
-      nx /= long;
-      ny /= long;
-      nz /= long;
-      // Seen from slightly above
-      const facing = 2 * (ny * 0.1 + nz);
-      const [rx, ry, rz] = [facing * nx, facing * ny - 0.1, facing * nz - 1];
-      const above = step(0.26, 0.33, ry) * (1 - step(top, top + 0.09, ry)) * step(-0.8, -0.65, rx) * (1 - step(0.62, 0.8, rx)) * mix(0.72, 1, step(0.3, 0.8, ry));
-      const left = lamp * step(-0.95, -0.9, rx) * (1 - step(-0.74, -0.66, rx)) * step(-0.45, -0.3, ry) * (1 - step(0.25, 0.4, ry));
-      const sun = 1.2 * Math.max(0, rx * -0.36 + ry * 0.6 + rz * 0.714) ** 220;
-      const white = Math.min(1, (above + left) * 1.3 + sun);
-      const [own, seen] = [body(ny), room(ry)];
-      const share = mirror + 0.6 * (0.05 + 0.95 * (1 - nz) ** 4);
-      const under = 0.4 * (1 - nz) ** 3 * step(0.1, -0.9, ny);
-      for (let k = 0; k < 3; k++) pixels.data[i * 4 + k] = 255 * Math.min(1, mix(own[k], seen[k], share) * (1 - white) + white + edge[k] * under) ** (1 / 2.2);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.mapping = THREE.EquirectangularReflectionMapping;
+  return map;
+}
+const STRIPS = [[0, 0.1, 1, 0.09, "#ffffff", 10], [0.52, 0.2, 0.07, 0.36, "#ffffff", 12], [0.9, 0.2, 0.05, 0.4, "#c9fffb", 10]];
+const METALS = {
+  // For the dark page and the footer
+  silver: { room: room([[0, "#ffffff"], [0.34, "#f2fbfa"], [0.46, "#b9d3d2"], [0.5, "#7fa9aa"], [0.535, "#1f555a"], [0.62, "#86c3c5"], [0.78, "#cdf5f2"], [1, "#ffffff"]], STRIPS), color: "#f4fffe", side: "#5fa3a5", glass: "#4fe3ea" },
+  // For the light page
+  steel: { room: room([[0, "#ffffff"], [0.34, "#4aa3a5"], [0.46, "#0b5054"], [0.5, "#033236"], [0.535, "#010d0e"], [0.62, "#053a3e"], [0.78, "#17777a"], [1, "#5fd0cd"]], STRIPS), color: "#f4fffe", side: "#08292b", glass: "#ffffff" },
+};
+
+// How far each pixel is inside the ink, squared (Felzenszwalb and Huttenlocher).
+function inside(ink, w, h) {
+  const far = 1e12;
+  const field = Float64Array.from(ink, (value) => (value > 127 ? far : 0));
+  const line = (start, step, n) => {
+    const f = new Float64Array(n), at = new Int32Array(n), edge = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) f[i] = field[start + i * step];
+    let k = 0;
+    edge[0] = -Infinity;
+    edge[1] = Infinity;
+    for (let q = 1; q < n; q++) {
+      let cross;
+      do cross = (f[q] + q * q - f[at[k]] - at[k] * at[k]) / (2 * q - 2 * at[k]); while (cross <= edge[k] && --k > -1);
+      at[++k] = q;
+      edge[k] = cross;
+      edge[k + 1] = Infinity;
     }
-  const [layer, l] = sheet(w, h);
-  const deep = Math.round(em * 0.042);
-  for (let down = deep; down > 0; down--) {
-    l.globalCompositeOperation = "copy";
-    l.drawImage(canvas, 0, down);
-    l.globalCompositeOperation = "source-in";
-    l.fillStyle = `color-mix(in oklab, ${side[1]} ${(100 * down) / deep}%, ${side[0]})`;
-    l.fillRect(0, 0, w, h);
-    target.drawImage(layer, 0, 0);
-  }
-  c.putImageData(pixels, 0, 0);
-  target.drawImage(canvas, 0, 0);
-}
-
-const DENSITY = 2; // drawn at twice the size and halved, so thin highlights stay smooth
-const FAT = { fat: 0.022, corner: 0.014 };
-const finish = (canvas) => {
-  const [small, c] = sheet(canvas.width / DENSITY, canvas.height / DENSITY);
-  c.imageSmoothingQuality = "high";
-  c.drawImage(canvas, 0, 0, small.width, small.height);
-  return small.toDataURL("image/png");
-};
-// The logo at `scale` pixels to its own unit
-function drawLogo(target, look, x, y, scale) {
-  const [ink, c] = sheet(target.canvas.width, target.canvas.height);
-  for (const context of [c, target]) context.setTransform(scale, 0, 0, scale, x, y);
-  c.fill(new Path2D(LOGO.handle));
-  c.fill(new Path2D(LOGO.body), "evenodd");
-  const glass = target.createLinearGradient(0, 7, 0, 22);
-  LOOKS[look].lens.forEach((color, at) => glass.addColorStop(at, color));
-  target.fillStyle = glass;
-  target.fill(new Path2D(LOGO.screen));
-  target.resetTransform();
-  c.resetTransform();
-  polish(ink, target, look, 41 * scale, {});
-}
-
-window.logo = ({ look, width, height }) => {
-  const [canvas, c] = sheet(width * DENSITY, height * DENSITY);
-  const scale = (canvas.width * 0.964) / LOGO.width;
-  drawLogo(c, look, canvas.width * 0.018, canvas.height * 0.012, scale);
-  return finish(canvas);
-};
-// lines: the text. solid: the words to polish, when the rest should stay flat. mark: whether the logo leads.
-// Give either the size of the type in pixels (em) or the width of the picture. pad, above and below are the space
-// around the baseline, in em.
-window.words = ({ look, lines, solid, mark = false, em, width, tight = 0.04, pad = 0.12, above = 0.95, below = 0.35 }) => {
-  const [, probe] = sheet(1, 1);
-  const type = (c, size) => {
-    c.font = `${size}px Manrope`;
-    c.letterSpacing = `${-tight * size}px`;
+    k = 0;
+    for (let q = 0; q < n; q++) {
+      while (edge[k + 1] < q) k++;
+      field[start + q * step] = (q - at[k]) ** 2 + f[at[k]];
+    }
   };
-  type(probe, 1000);
-  const lead = mark ? 1.03 : 0;
-  const measure = (text) => probe.measureText(text).width / 1000;
-  const wide = lead + Math.max(...lines.map(measure)) + 2 * pad;
-  const size = em ? em * DENSITY : (width * DENSITY) / wide;
-  const even = (value) => 2 * Math.round((value * size) / 2);
-  const [canvas, c] = sheet(even(wide), even(above + below + (lines.length - 1) * 0.98));
-  const [ink, i] = sheet(canvas.width, canvas.height);
-  for (const context of [c, i]) type(context, size);
-  c.fillStyle = "#04201f";
-  i.lineJoin = "round";
-  i.lineWidth = FAT.fat * size;
-  lines.forEach((line, row) => {
-    const y = (above + row * 0.98) * size;
-    for (const { 0: word, index } of line.matchAll(/\S+/g)) {
-      const x = (pad + lead + measure(line.slice(0, index))) * size;
-      const name = word.replace(/\W+$/, "");
-      if (solid && !solid.includes(name)) c.fillText(word, x, y);
-      else {
-        const text = solid ? name : word;
-        i.fillText(text, x, y);
-        i.strokeText(text, x, y);
-        if (text !== word) c.fillText(word.slice(text.length), x + measure(text) * size, y);
+  for (let x = 0; x < w; x++) line(x, w, h);
+  for (let y = 0; y < h; y++) line(y * w, 1, w);
+  return field;
+}
+function soften(field, w, h, r) {
+  for (let pass = 0; pass < 3; pass++)
+    for (const [lines, n, across, along] of [[h, w, w, 1], [w, h, 1, w]])
+      for (let l = 0; l < lines; l++) {
+        const row = Float64Array.from({ length: n }, (_, i) => field[l * across + i * along]);
+        let sum = 0;
+        for (let i = -r; i <= r; i++) sum += row[Math.min(n - 1, Math.max(0, i))];
+        for (let i = 0; i < n; i++) {
+          field[l * across + i * along] = sum / (2 * r + 1);
+          sum += row[Math.min(n - 1, i + r + 1)] - row[Math.max(0, i - r)];
+        }
       }
+}
+// Rounds the front like a pillow: a picture of which way the surface points, measured from the outlines.
+function pillow(parts, [x0, y0, x1, y1], round) {
+  const k = Math.min(12, 4096 / (x1 - x0)), w = Math.ceil((x1 - x0) * k), h = Math.ceil((y1 - y0) * k);
+  const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const c = canvas.getContext("2d", { willReadFrequently: true });
+  for (const { letter, shapes, x, y, scale, flip } of parts) {
+    // The font's strokes overlap, and text filled by the browser merges them.
+    if (letter) {
+      c.setTransform(k, 0, 0, k, (x - x0) * k, (y1 - y) * k);
+      c.font = `${100 * EM * scale}px Manrope`;
+      c.fillText(letter, 0, 0);
+      continue;
     }
-  });
-  polish(ink, c, look, size, FAT);
-  if (mark) drawLogo(c, look, pad * size, (above - 0.72) * size, 0.0152 * size);
-  return finish(canvas);
+    c.setTransform(k * scale, 0, 0, -k * scale * flip, (x - x0) * k, (y1 - y) * k);
+    for (const shape of shapes) {
+      const { shape: outer, holes } = shape.extractPoints(24);
+      c.beginPath();
+      for (const ring of [outer, ...holes]) ring.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
+      c.fill("evenodd");
+    }
+  }
+  const pixels = c.getImageData(0, 0, w, h);
+  const high = inside(pixels.data.filter((_, i) => i % 4 === 3), w, h);
+  const R = round * k;
+  for (let i = 0; i < high.length; i++) high[i] = R * Math.sqrt(1 - (1 - Math.min(1, Math.sqrt(high[i]) / R)) ** 2);
+  soften(high, w, h, Math.round(k * 0.45));
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const dx = (high[y * w + Math.min(w - 1, x + 1)] - high[y * w + Math.max(0, x - 1)]) / 2;
+      const dy = (high[Math.max(0, y - 1) * w + x] - high[Math.min(h - 1, y + 1) * w + x]) / 2;
+      const n = 1 / Math.hypot(dx, dy, 1);
+      pixels.data.set([127.5 - dx * n * 127.5, 127.5 - dy * n * 127.5, 127.5 + n * 127.5, 255], i * 4);
+    }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.putImageData(pixels, 0, 0);
+  const map = new THREE.CanvasTexture(canvas);
+  map.anisotropy = 16;
+  return map;
+}
+
+// mark: whether the logo leads. text: the words after it, if any, where | starts a new line. solid: the words to
+// draw in metal, when the rest should stay flat. width: the picture's width in pixels. over: the picture lies over the
+// same word of live text, so its letters stand where the browser puts them and `width` is one em (see solid.css).
+window.letters = ({ metal, mark = true, text = "", solid, tight = 0.052, width, over = false, lean = 0.16, depth = 9 }) => {
+  const { room: env, color, side, glass } = METALS[metal];
+  const parts = [];
+  const type = document.createElement("canvas").getContext("2d");
+  type.font = "1000px Manrope";
+  type.letterSpacing = "-40px";
+  const wide = (word) => type.measureText(word).width / 1000;
+  const big = text ? 1.12 : 1;
+  const top = logo.height * big - (text ? 3 : 0);
+  if (mark) for (const d of [logo.handle, logo.body]) parts.push({ shapes: shapesOf(d), x: 0, y: top, scale: big, flip: -1 });
+  if (text) {
+    const size = 66;
+    let x = mark ? logo.width * 1.42 : 0;
+    let y = 0;
+    const metalAt = [...text].map(() => !solid);
+    for (const word of solid ?? []) metalAt.fill(true, text.indexOf(word), text.indexOf(word) + word.length);
+    for (const [index, letter] of [...text].entries()) {
+      if (letter === "|") {
+        x = 0;
+        y -= size * EM * 0.98;
+        continue;
+      }
+      if (over) x = (wide(text.slice(0, index + 1)) - wide(letter)) * size * EM;
+      if (letter !== " ") parts.push({ letter, flat: !metalAt[index], shapes: font.generateShapes(letter, 100), x, y, scale: size / 100, flip: 1 });
+      x += (font.data.glyphs[letter].ha * size) / font.data.resolution - size * tight;
+    }
+  }
+  const group = new THREE.Group();
+  const add = ({ letter, shapes, x, y, scale, flip }, deep, bevel, materials) => {
+    // A bevel would show where the strokes of a letter overlap.
+    const solid = new THREE.ExtrudeGeometry(shapes, { depth: deep / scale, curveSegments: 24, bevelEnabled: !letter, bevelThickness: bevel / scale, bevelSize: (bevel * 0.5) / scale, bevelOffset: (-bevel * 0.5) / scale, bevelSegments: 6 });
+    const mesh = new THREE.Mesh(solid, materials);
+    mesh.scale.set(scale, scale * flip, scale);
+    mesh.position.set(x, y, 0);
+    group.add(mesh);
+    return mesh;
+  };
+  const metalOf = (more) => new THREE.MeshPhysicalMaterial({ metalness: 1, envMap: env, side: THREE.DoubleSide, ...more });
+  const front = metalOf({ color, roughness: 0.1, envMapIntensity: 1.2 });
+  const wall = metalOf({ color: side, roughness: 0.28 });
+  const ink = new THREE.MeshBasicMaterial({ color: "#04201f", side: THREE.DoubleSide });
+  const metals = parts.map((part) => (part.flat ? add(part, 0.1, 0, ink) : add(part, depth, 0.7, [front, wall])));
+  const lens = new THREE.MeshPhysicalMaterial({ color: glass, emissive: glass, emissiveIntensity: 0.5, roughness: 0.08, clearcoat: 1, envMap: env, envMapIntensity: 0.4, side: THREE.DoubleSide });
+  if (mark) add({ shapes: shapesOf(logo.screen), x: 0, y: top, scale: big, flip: -1 }, depth * 0.5, 1.2, lens);
+
+  const bounds = new THREE.Box3().setFromObject(group);
+  const frame = [bounds.min.x - 1, bounds.min.y - 1, bounds.max.x + 1, bounds.max.y + 1];
+  front.normalMap = pillow(parts, frame, text ? 5.6 : 6.2);
+  front.normalMapType = THREE.ObjectSpaceNormalMap;
+  for (const mesh of metals) {
+    // Flipped parts keep the picture's own directions, so bake the flip into the shape.
+    mesh.updateMatrix();
+    mesh.geometry.applyMatrix4(mesh.matrix);
+    mesh.position.set(0, 0, 0);
+    mesh.scale.set(1, 1, 1);
+    const at = mesh.geometry.attributes.position;
+    const uv = mesh.geometry.attributes.uv;
+    for (let i = 0; i < at.count; i++) uv.setXY(i, (at.getX(i) - frame[0]) / (frame[2] - frame[0]), (at.getY(i) - frame[1]) / (frame[3] - frame[1]));
+  }
+  const scene = new THREE.Scene();
+  scene.add(group);
+  const middle = bounds.getCenter(new THREE.Vector3());
+  group.position.sub(middle);
+  const turn = new THREE.Group();
+  turn.add(group);
+  turn.rotation.x = lean;
+  scene.add(turn);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#1b6d70", 1.2));
+  const sun = new THREE.DirectionalLight("#ffffff", 2.6);
+  sun.position.set(-160, 260, 240);
+  scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(16, 1, 1, 6000);
+  const size = bounds.getSize(new THREE.Vector3());
+  const span = size.x * 1.05;
+  camera.position.z = span / 2 / Math.tan(THREE.MathUtils.degToRad(8));
+  const ratio = (size.x * 1.05) / (size.y * Math.cos(lean) + (depth + 6) * Math.sin(Math.abs(lean)) + size.x * 0.03);
+  camera.aspect = ratio;
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(8)) / ratio));
+  camera.updateProjectionMatrix();
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  const across = over ? Math.ceil(wide(text) * width) : width;
+  renderer.setSize(across * 2, Math.round((across * 2) / ratio));
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.render(scene, camera);
+  // Drawn at twice the size and halved, so thin highlights stay smooth.
+  const small = Object.assign(document.createElement("canvas"), over ? { width: Math.round((wide(text) + 0.24) * width), height: Math.round(1.3 * width) } : { width, height: Math.round(width / ratio) });
+  const c = small.getContext("2d");
+  c.imageSmoothingQuality = "high";
+  if (over) {
+    // Finds the word's start, end and height on the drawing, then lays them on the live word's.
+    scene.updateMatrixWorld(true);
+    const em = 66 * EM;
+    const seen = (x, y) => {
+      const p = group.localToWorld(new THREE.Vector3(x * em, y * em, depth)).project(camera);
+      return [((p.x + 1) / 2) * renderer.domElement.width, ((1 - p.y) / 2) * renderer.domElement.height];
+    };
+    const [[left, base], [right], [, high]] = [seen(0, 0), seen(wide(text), 0), seen(wide(text) / 2, 0.54)];
+    c.setTransform((wide(text) * width) / (right - left), 0, 0, (0.54 * width) / (base - high), 0.12 * width, 0.95 * width);
+    c.drawImage(renderer.domElement, -left, -base);
+  } else c.drawImage(renderer.domElement, 0, 0, small.width, small.height);
+  renderer.dispose();
+  return small.toDataURL("image/png");
 };
