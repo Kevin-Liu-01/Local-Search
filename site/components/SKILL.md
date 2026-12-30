@@ -13,10 +13,12 @@ Show the CLI-to-browser-to-output relationship using recognizable, readable UI.
 <!-- agent-docs:fill:model -->
 browser-workflow owns one synchronized agent/browser demo and its shared timeline.
 agent-playground-interactive presents the selected agent without owning a timer.
-Both panes use the same recorded trace. install-command and copy-command share controls.
+Both panes use the same recorded trace.
+hero-box places the live install control, agents, lamps and readout on the rendered box.
+install-control is the one Cargo/npm control; install-panel and install-pill reuse it.
 browser-connection explains existing Chrome approval versus a persistent separate
 profile, with visible commands and native setup disclosures.
-icons and brand-logo own iconography; faq-visual maps collected assets by question.
+icons and brand-logo own iconography; questions maps a picture to each FAQ question.
 theme-toggle owns persisted light/dark selection and follows system changes only
 until the visitor chooses a theme. lib/theme.ts initializes it before first paint.
 site-header is shared by the homepage and docs, with Docs visible on mobile.

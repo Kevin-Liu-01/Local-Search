@@ -4,156 +4,74 @@ import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { LocalSearchLogo } from "@/components/brand-logo";
+import views from "@/lib/box-views.json";
+import { INSTALL_COMMANDS } from "@/lib/install-commands";
 import { SITE_URL, SOCIAL_IMAGE_ALT } from "@/lib/seo";
-import { brandAsset, card, socialBackdrop } from "@/lib/social-scene";
 
-export const socialImageSize = { width: card.width, height: card.height };
+export const socialImageSize = { width: 1200, height: 630 };
 export const socialImageContentType = "image/png";
 export const socialImageAlt = SOCIAL_IMAGE_ALT;
 
-const color = {
-  ink: "#151515",
-  muted: "#5e625c",
-  line: "#d7d7d1",
-  panel: "#ffffff",
-  accentSoft: "#c9f1ef",
-  accentDeep: "#0d6f74",
-};
+const ink = "#04201f";
+const key = "#ff7d42";
 
 // Static instances of the site's Manrope (docs/launch/fonts), since Satori
 // cannot read a variable font's weight axis. The 400 instance has no kerning
 // table: Satori widens the space after commas when it applies Manrope's.
-function font(weight: 400 | 620 | 750) {
-  return readFileSync(path.join(process.cwd(), "assets", "fonts", `Manrope-${weight}.ttf`));
+const fonts = ([[400, 400], [620, 600], [750, 700]] as const).map(([file, weight]) => ({
+  name: "Manrope",
+  data: readFileSync(path.join(process.cwd(), "assets", "fonts", `Manrope-${file}.ttf`)),
+  weight,
+  style: "normal" as const,
+}));
+
+function asset(file: string) {
+  const type = file.endsWith(".png") ? "image/png" : "image/svg+xml";
+  return `data:${type};base64,${readFileSync(path.join(process.cwd(), "public", file)).toString("base64")}`;
 }
 
-const fonts = [
-  { name: "Manrope", data: font(400), weight: 400 as const, style: "normal" as const },
-  { name: "Manrope", data: font(620), weight: 600 as const, style: "normal" as const },
-  { name: "Manrope", data: font(750), weight: 700 as const, style: "normal" as const },
-];
-
-const backdrop = socialBackdrop();
-const proof = [
-  ["Rust CLI", brandAsset("rust-mono.svg")],
-  ["Compact JSON", brandAsset("json-schema.svg")],
-  ["Your Chrome profile", brandAsset("chromium.svg")],
-];
-const host = new URL(SITE_URL).host;
+// The hero's front view at a fixed size. box-views.json holds each part in percent of the picture.
+const box = { width: 676, height: 676 / views.wide.ratio, left: 262, top: 216 };
+const at = (spot: { left: number; top: number }) => ({ left: (spot.left / 100) * box.width, top: (spot.top / 100) * box.height });
+const area = (spot: { left: number; top: number; width: number; height: number }) => ({
+  ...at(spot),
+  position: "absolute" as const,
+  display: "flex",
+  width: (spot.width / 100) * box.width,
+  height: (spot.height / 100) * box.height,
+});
+const agents = ["claude", "codex", "cursor-mono", "openclaw"];
+const engines = ["google", "bing", "brave", "duckduckgo"];
 
 export function createSocialImage() {
-  const { margin } = card;
-
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          position: "relative",
-          color: color.ink,
-          fontFamily: "Manrope",
-        }}
-      >
-        <img alt="" src={backdrop} width={card.width} height={card.height} style={{ position: "absolute", inset: 0 }} />
-
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: margin,
-            right: margin,
-            height: 112,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <LocalSearchLogo style={{ width: 40, height: 30, color: color.ink }} />
-            <div style={{ marginLeft: 12, display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: -0.66 }}>
-              local-search
-            </div>
-          </div>
-          <div style={{ display: "flex", color: color.muted, fontSize: 18, fontWeight: 600, letterSpacing: -0.2 }}>
-            {host}
-          </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", color: ink, fontFamily: "Manrope", backgroundImage: "linear-gradient(180deg, #86ebe3, #45cdca)" }}>
+        <div style={{ position: "absolute", top: 34, left: 48, right: 48, display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24, fontWeight: 700, letterSpacing: -0.7 }}>
+          <div style={{ display: "flex", alignItems: "center" }}><LocalSearchLogo style={{ width: 46, height: 32, marginRight: 12 }} />local-search</div>
+          <div style={{ display: "flex" }}>{new URL(SITE_URL).host}</div>
         </div>
-
-        <div
-          style={{
-            position: "absolute",
-            top: 150,
-            left: margin,
-            width: 620,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 66, lineHeight: 1.09, fontWeight: 600, letterSpacing: -3.3 }}>
-            <div style={{ display: "flex" }}>A local browser API</div>
-            <div style={{ display: "flex", color: color.accentDeep }}>for your agents.</div>
+        <div style={{ position: "absolute", top: 80, left: 0, width: 1200, display: "flex", justifyContent: "center", fontSize: 64, fontWeight: 700, letterSpacing: -3 }}>Let your agent use your browser.</div>
+        <div style={{ position: "absolute", display: "flex", ...box }}>
+          <img alt="" src={asset("hero/box.png")} width={box.width} height={box.height} style={{ position: "absolute", inset: 0 }} />
+          {agents.map((name, index) => {
+            const { left, top } = at(views.wide.plugs[index]);
+            return <div key={name} style={{ position: "absolute", left: left - 27, top: top - 32, width: 54, height: 54, borderRadius: 27, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#fff" }}><img alt="" src={asset(`brand/${name}.svg`)} width={34} height={34} /></div>;
+          })}
+          <div style={{ ...area(views.wide.screen), alignItems: "center", justifyContent: "space-between", padding: "12px 12px 12px 18px" }}>
+            <div style={{ display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: -1 }}>{INSTALL_COMMANDS.cargo}</div>
+            <div style={{ width: 82, height: "100%", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 14, backgroundColor: key, color: "#1f0b01", fontSize: 22, fontWeight: 700, letterSpacing: -0.5 }}>Copy</div>
           </div>
-
-          <div style={{ marginTop: 22, display: "flex", width: 610, color: color.muted, fontSize: 22, lineHeight: 1.55, fontWeight: 400 }}>
-            Let your agent search, read pages and use signed-in sites through your browser. You approve access.
-          </div>
-
-          <div
-            style={{
-              marginTop: 26,
-              padding: 7,
-              display: "flex",
-              alignItems: "center",
-              border: `1px solid ${color.line}`,
-              borderRadius: 8,
-              backgroundColor: color.panel,
-            }}
-          >
-            <div
-              style={{
-                padding: 5,
-                display: "flex",
-                border: "1px solid #addcda",
-                borderRadius: 6,
-                backgroundColor: color.accentSoft,
-              }}
-            >
-              <div
-                style={{
-                  padding: "9px 16px",
-                  display: "flex",
-                  alignItems: "center",
-                  borderRadius: 4,
-                  backgroundColor: color.panel,
-                  boxShadow: "0 1px 3px rgba(13, 111, 116, .12)",
-                  fontSize: 18,
-                  fontWeight: 600,
-                }}
-              >
-                <img alt="" src={brandAsset("cargo.png")} width={20} height={20} style={{ marginRight: 8 }} />
-                Cargo
-              </div>
-              <div style={{ padding: "9px 16px", display: "flex", alignItems: "center", color: color.accentDeep, fontSize: 18, fontWeight: 600 }}>
-                <img alt="" src={brandAsset("npm.svg")} width={18} height={18} style={{ marginRight: 8 }} />
-                npm
-              </div>
-            </div>
-            <div style={{ marginLeft: 18, marginRight: 14, display: "flex", fontSize: 19, fontWeight: 600, letterSpacing: -0.2 }}>
-              cargo install local-search
+          <div style={{ ...area(views.wide.side), flexDirection: "column", justifyContent: "space-between", padding: 12, color: "#dffcf8", fontWeight: 700 }}>
+            <div style={{ display: "flex", fontSize: 25, letterSpacing: -1 }}>Install</div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {[1, 2, 3].map((step) => <div key={step} style={{ marginTop: 7, display: "flex", alignItems: "center" }}><div style={{ width: 38, height: 38, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, backgroundColor: key, color: "#1f0b01", fontSize: 24 }}>{step}</div><div style={{ marginLeft: 9, width: 38, height: 9, borderRadius: 5, backgroundColor: "#6fe6f0" }} /></div>)}
             </div>
           </div>
-
-          <div style={{ marginTop: 24, display: "flex", alignItems: "center", color: color.muted, fontSize: 17 }}>
-            {proof.map(([label, source], index) => (
-              <div key={label} style={{ marginLeft: index === 0 ? 0 : 22, display: "flex", alignItems: "center" }}>
-                <img alt="" src={source} width={20} height={20} style={{ marginRight: 8 }} />
-                {label}
-              </div>
-            ))}
-          </div>
+          {engines.map((name, index) => {
+            const { left, top } = at(views.wide.lamps[index]);
+            return <img key={name} alt="" src={asset(`brand/${name}.svg`)} width={20} height={20} style={{ position: "absolute", left: left - 10, top: top - 10 }} />;
+          })}
         </div>
       </div>
     ),

@@ -1,0 +1,27 @@
+.questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--gap); }
+.questions h2 { grid-column: 1 / -1; padding: 0 var(--pad) 28px; font-size: clamp(44px, 7.4vw, 116px); }
+.questions__display { position: sticky; top: var(--gap); display: grid; align-self: start; height: min(720px, 100svh - 24px); border-radius: var(--plate); color: #04201f; background: linear-gradient(135deg, #e2fdfa, #a5e8e2); overflow: hidden; }
+.questions__display > span { grid-area: 1 / 1; display: grid; place-items: center; transition: opacity .13s, transform .5s var(--spring); }
+.questions__display > [data-on="false"] { opacity: 0; transform: scale(.86); }
+.answer-logo { width: 62%; height: auto; }
+.answer-pair { display: flex; align-items: center; gap: 36px; }
+.answer-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.answer-marks > span { display: grid; place-items: center; width: clamp(110px, 12vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.answer-word { display: grid; justify-items: center; gap: 24px; font-size: clamp(70px, 9vw, 150px); font-weight: 760; letter-spacing: -.07em; line-height: 1; white-space: nowrap; }
+.questions__list { display: grid; align-content: start; gap: 8px; }
+.questions__list details { border-radius: 36px; color: var(--paper-ink); background: var(--paper); transition: background-color .2s; }
+.questions__list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 82px; padding: 16px 30px 16px 34px; border-radius: 36px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -.03em; line-height: 1.25; }
+.questions__list p { max-width: 640px; padding: 0 34px 30px; color: var(--paper-soft); font-size: 19px; }
+@media (hover: hover) { .questions__list details:not([open]):hover { background: var(--paper-tone); } }
+.questions { margin-bottom: clamp(72px, 9vw, 140px); }
+@media (max-width: 900px) {
+  .questions { grid-template-columns: 1fr; }
+  .questions h2 { padding: 0 12px 16px; }
+  .questions__display { position: static; height: 300px; }
+  .answer-marks { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .answer-marks > span { width: 76px; }
+  .answer-marks .brand-asset, .answer-marks .brand-mono { width: 42px !important; height: 42px !important; }
+  .answer-logo { width: 54%; }
+  .questions__list summary { min-height: 72px; padding: 14px 20px 14px 24px; }
+  .questions__list p { padding: 0 24px 24px; font-size: 18px; }
+}

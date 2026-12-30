@@ -1,8 +1,9 @@
 "use client";
 
+import "./browser-workflow.css";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AgentSearchPanel, type DemoAgent } from "@/components/agent-playground-interactive";
-import { CheckIcon, ClaudeBrandIcon, CodexBrandIcon, CursorBrandIcon, GlobeIcon, SearchIcon } from "@/components/icons";
+import { ArrowLeftIcon, ChromeColorBrandIcon, ClaudeBrandIcon, CodexBrandIcon, CursorBrandIcon, DuckDuckGoBrandIcon, ENGINES, GlobeIcon, SearchIcon } from "@/components/icons";
 import { traces } from "@/lib/traces";
 
 const agents: { id: DemoAgent; label: string; icon: typeof ClaudeBrandIcon }[] = [
@@ -18,10 +19,6 @@ function subscribeMotion(callback: () => void) {
   return () => media.removeEventListener("change", callback);
 }
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function Asset({ name }: { name: string }) {
-  return <span className="sim-asset" aria-hidden="true" style={{ backgroundImage: `url(/brand/${name}.svg)` }} />;
-}
 
 export function BrowserWorkflow() {
   const root = useRef<HTMLDivElement>(null);
@@ -72,64 +69,69 @@ export function BrowserWorkflow() {
     setRun((value) => value + 1);
   }
 
+  const done = stage >= 4;
   return (
-    <div className="search-simulation paired-demo" id="demo" ref={root} data-running={visible && foreground && !reduceMotion} aria-label="Simulated coding agent and local browser using recorded search results">
-      <div className="sim-panels" id="output" data-phase={stage} data-agent={agent.id} data-instant={instant || reduceMotion}>
-        <div className={`paired-agent paired-agent--${agent.id}`}>
-          <div className="paired-agent-bar">
-            <span className="window-dots" aria-hidden="true"><i /><i /><i /></span>
-            <div className="paired-agent-tabs" role="tablist" aria-label="Choose a coding agent">
-              {agents.map((item, index) => {
-                const Icon = item.icon;
-                return <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  id={`paired-tab-${item.id}`}
-                  aria-controls="paired-agent-panel"
-                  aria-label={item.label}
-                  aria-selected={active === index}
-                  tabIndex={active === index ? 0 : -1}
-                  onClick={(event) => chooseAgent(index, event.detail === 0)}
-                  onKeyDown={(event) => {
-                    const next = event.key === "ArrowRight" ? (index + 1) % agents.length
-                      : event.key === "ArrowLeft" ? (index + agents.length - 1) % agents.length
-                      : event.key === "Home" ? 0 : event.key === "End" ? agents.length - 1 : null;
-                    if (next === null) return;
-                    event.preventDefault();
-                    chooseAgent(next, true);
-                    document.getElementById(`paired-tab-${agents[next].id}`)?.focus();
-                  }}
-                ><Icon size={20} /><span>{item.id === "claude" ? <>Claude<span className="paired-agent-name-suffix"> Code</span></> : item.label}</span></button>;
-              })}
-            </div>
+    <div className="workflow" id="demo" ref={root} data-running={visible && foreground && !reduceMotion} aria-label="Simulated coding agent and local browser using recorded search results">
+      <div className="workflow__machine" id="output" data-phase={stage} data-agent={agent.id} data-instant={instant || reduceMotion}>
+        <div className={`agent agent--${agent.id}`}>
+          <div className="agent-tabs" role="tablist" aria-label="Choose a coding agent">
+            <span className="agent-tabs__thumb" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />
+            {agents.map((item, index) => {
+              const Icon = item.icon;
+              return <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`agent-tab-${item.id}`}
+                aria-controls="agent-panel"
+                aria-label={item.label}
+                aria-selected={active === index}
+                tabIndex={active === index ? 0 : -1}
+                onClick={(event) => chooseAgent(index, event.detail === 0)}
+                onKeyDown={(event) => {
+                  const next = event.key === "ArrowRight" ? (index + 1) % agents.length
+                    : event.key === "ArrowLeft" ? (index + agents.length - 1) % agents.length
+                    : event.key === "Home" ? 0 : event.key === "End" ? agents.length - 1 : null;
+                  if (next === null) return;
+                  event.preventDefault();
+                  chooseAgent(next, true);
+                  document.getElementById(`agent-tab-${agents[next].id}`)?.focus();
+                }}
+              ><Icon size={22} /><span>{item.id === "claude" ? <>Claude<span className="agent-tabs__more"> Code</span></> : item.label}</span></button>;
+            })}
           </div>
-          <div className="paired-agent-panel" role="tabpanel" id="paired-agent-panel" aria-labelledby={`paired-tab-${agent.id}`}>
+          <div className="agent-panel" role="tabpanel" id="agent-panel" aria-labelledby={`agent-tab-${agent.id}`}>
             <AgentSearchPanel key={`${agent.id}-${run}`} agent={agent.id} trace={trace} command={command} stage={stage} instant={instant || reduceMotion} />
           </div>
-          <div className="paired-agent-footer"><span><i aria-hidden="true" /><span className="paired-agent-status">{steps.map((step, index) => <span key={step} aria-hidden={stage !== index}>{step}</span>)}</span></span><span>Simulation</span></div>
+          <div className="agent-foot"><span className="agent-status">{steps.map((step, index) => <span key={step} aria-hidden={stage !== index}>{step}</span>)}</span><span>Simulation</span></div>
         </div>
 
-        <div className="sim-transfer" aria-hidden="true" />
+        <div className="readout" aria-hidden="true">
+          <strong data-on={done}>{trace.latency}</strong>
+          <span data-on={done}>3 results</span>
+          <ol>{trace.results.map((result, index) => <li key={result.rank} data-on={stage >= 3} style={{ transitionDelay: stage >= 3 ? `${index * 90}ms` : "0ms" }}><span className="result-key">{result.rank}</span><i /><i /></li>)}</ol>
+          <div className="readout__vents"><i /><i /><i /><i /></div>
+        </div>
 
-        <div className="sim-browser">
-          <div className="sim-browser-tabs"><Asset name="chrome" /><span>Local Chrome</span><span className="sim-tab-close" aria-hidden="true">×</span></div>
-          <div className="sim-address-row"><span aria-hidden="true">←</span><div><GlobeIcon size={16} /><span>{stage >= 2 ? "duckduckgo.com/?q=" + encodeURIComponent(trace.query) : "New tab"}</span></div></div>
-          <div className="sim-browser-page">
-            <div className="sim-search-field"><Asset name="duckduckgo" /><span className="sim-search-query"><span aria-hidden={stage < 2}>{trace.query}</span><span aria-hidden={stage >= 2}>Search the web</span></span><SearchIcon size={18} /></div>
-            <div className="sim-search-nav" aria-hidden="true"><span>All</span><span>Images</span><span>Videos</span><span>News</span></div>
-            <div className="sim-page-content" key={trace.id}>
-              {stage < 3 ? <div className="sim-loading" aria-label={stage < 2 ? "Waiting for lsearch" : "Loading search results"}><SearchIcon size={30} /><p>{stage < 2 ? "Waiting for lsearch." : "Searching DuckDuckGo…"}</p><div className="sim-loading-lines"><i /><i /><i /></div></div> : (
-                <div className="sim-search-results">
-                  {trace.results.map((result, index) => <a key={result.url} href={result.url} target="_blank" rel="noreferrer" style={{ animationDelay: `${index * 70}ms` }}><span className="sim-result-domain"><GlobeIcon size={16} />{result.domain}</span><strong>{result.title}</strong><p>{result.snippet}</p></a>)}
-                </div>
+        <div className="browser">
+          <div className="browser-bar"><ChromeColorBrandIcon size={26} /><span>Your browser</span></div>
+          <div className="browser-address"><ArrowLeftIcon size={20} /><div><GlobeIcon size={18} /><span>{stage >= 2 ? "duckduckgo.com/?q=" + encodeURIComponent(trace.query) : "New tab"}</span></div></div>
+          <div className="browser-page">
+            <div className="browser-search"><DuckDuckGoBrandIcon size={28} /><span><span aria-hidden={stage < 2}>{trace.query}</span><span aria-hidden={stage >= 2}>Search the web</span></span><SearchIcon size={22} /></div>
+            <div className="browser-content" key={trace.id}>
+              {stage < 3 ? <p className="browser-wait">{stage < 2 ? "Waiting for lsearch." : "Searching DuckDuckGo."}</p> : (
+                <ol className="browser-results">
+                  {trace.results.map((result, index) => <li key={result.url} style={{ animationDelay: `${index * 70}ms` }}><span className="result-key" aria-hidden="true">{result.rank}</span><a href={result.url} target="_blank" rel="noreferrer"><span>{result.domain}</span><strong>{result.title}</strong><p>{result.snippet}</p></a></li>)}
+                </ol>
               )}
             </div>
           </div>
-          <div className="sim-browser-footer"><CheckIcon size={16} />Runs on your machine</div>
         </div>
       </div>
-      <div className="sim-caption"><span>The demo replays search results from July 21, 2026, in <a href="https://brainless.swerdlow.dev" target="_blank" rel="noreferrer">agent shells by brainless</a>.</span><span className="sim-supported" aria-label="Works with Google, Bing, Brave and DuckDuckGo"><Asset name="google" /><Asset name="bing" /><Asset name="brave" /><Asset name="duckduckgo" /></span></div>
+      <div className="workflow__notes">
+        <p>This demo replays search results recorded on July 21, 2026. The agent windows are from <a href="https://brainless.swerdlow.dev" target="_blank" rel="noreferrer">brainless</a>. Everything runs on your machine.</p>
+        <ul className="engine-row" aria-label="Works with these search engines">{ENGINES.map(({ name, Icon }) => <li key={name}><Icon size={26} /><span className="sr-only">{name}</span></li>)}</ul>
+      </div>
     </div>
   );
 }

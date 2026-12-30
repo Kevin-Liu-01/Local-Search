@@ -129,7 +129,10 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
   with `docs/agent-guide.md` and its release boundary. `site/scripts/sync-docs.mjs`
   publishes only approved screenshots and Markdown as build assets;
   `pnpm test:docs` verifies the exported page after `pnpm build`.
-- `site/app/globals.css` contains the visual system and responsive behavior.
+- `site/app/globals.css` contains the tokens and shared controls. Section styles
+  sit beside their component.
+- `site/components/hero-box.tsx` places live HTML on the rendered box.
+  `site/scripts/hero-box/render.mjs` draws the box and writes its positions.
 - `site/app/layout.tsx`, `manifest.ts`, `robots.ts`, `sitemap.ts`, and JSON-LD
   components own SEO, GEO/AEO, crawler, and metadata behavior.
 - `site/app/opengraph-image.tsx` and `twitter-image.tsx` generate social cards.
@@ -138,10 +141,10 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
   auto-scroll, reduced-motion behavior, and smooth agent transitions.
 - `site/components/icons.tsx` and `brand-logo.tsx` are the canonical site icon
   and `/ls` brand primitives.
-- Follow `site/DESIGN.md`: Manrope, warm white/black/gray, restrained teal/cyan,
-  mathematical borders/reticles/dithers, and a clear stacked narrative. Avoid
-  arbitrary decoration, generic gradients, or visual changes unsupported by the
-  established direction.
+- Follow `site/DESIGN.md`: the box is the site, installing comes first, and each
+  section is one large solid plate with one picture. Use Manrope, solid icons and
+  orange only for the install key and results. Avoid borders, rails and
+  decoration.
 
 ## Runtime architecture and invariants
 

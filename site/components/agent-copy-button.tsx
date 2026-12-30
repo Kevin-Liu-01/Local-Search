@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, TerminalIcon } from "@/components/icons";
-import { useEffect, useRef, useState } from "react";
+import { useCopy } from "@/lib/use-copy";
 
 const agentPrompt = `Use local-search for browser work in this task. Read its SKILL.md and check which commands are installed before setup. You can search, read specific pages, extract selected fields, act on pages and send the requests I approve with the browser's logins. Use compact JSON and small result limits, and fetch only what my task needs.
 
@@ -24,27 +24,13 @@ Agent reference: https://localsearch.kevinliu.studio/docs-assets/skill.md
 Illustrated guide: https://localsearch.kevinliu.studio/docs`;
 
 export function AgentCopyButton() {
-  const [copied, setCopied] = useState(false);
-  const resetTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
-
-  async function copyForAgent() {
-    await navigator.clipboard.writeText(agentPrompt);
-    setCopied(true);
-    window.clearTimeout(resetTimer.current);
-    resetTimer.current = window.setTimeout(() => setCopied(false), 3_500);
-  }
-
+  const { state, copy } = useCopy();
+  const copied = state === "copied";
   return (
-    <button
-      type="button"
-      className={`agent-copy-button${copied ? " is-copied" : ""}`}
-      onClick={copyForAgent}
-      aria-live="polite"
-    >
-      {copied ? <CheckIcon size={17} /> : <TerminalIcon size={17} />}
-      <span>{copied ? <>Copied<span className="sr-only">. Paste it into your agent.</span></> : "Copy Agent Prompt"}</span>
+    <button type="button" className="button button--dark" onClick={() => copy(agentPrompt)}>
+      {copied ? <CheckIcon size={22} /> : <TerminalIcon size={22} />}
+      <span className="swap" data-second={copied}><span aria-hidden={copied}>Copy Agent Prompt</span><span aria-hidden={!copied}>Prompt copied</span></span>
+      <span className="sr-only" role="status">{copied ? "Copied. Paste it into your agent." : state === "failed" ? "Could not copy the prompt." : ""}</span>
     </button>
   );
 }

@@ -1,0 +1,120 @@
+{
+  "wide": {
+    "ratio": 1.628,
+    "screen": {
+      "left": 7.1,
+      "top": 29.1,
+      "width": 59.3,
+      "height": 34.2
+    },
+    "side": {
+      "left": 71.5,
+      "top": 29.2,
+      "width": 17.3,
+      "height": 65.2
+    },
+    "lamps": [
+      {
+        "left": 11.1,
+        "top": 75.7,
+        "width": 4.7
+      },
+      {
+        "left": 17.5,
+        "top": 75.7,
+        "width": 4.7
+      },
+      {
+        "left": 24,
+        "top": 75.7,
+        "width": 4.7
+      },
+      {
+        "left": 30.4,
+        "top": 75.7,
+        "width": 4.7
+      }
+    ],
+    "plugs": [
+      {
+        "left": 27.3,
+        "top": -2.1,
+        "width": 8.7
+      },
+      {
+        "left": 43.8,
+        "top": -2.1,
+        "width": 8.7
+      },
+      {
+        "left": 60.3,
+        "top": -2.1,
+        "width": 8.7
+      },
+      {
+        "left": 76.8,
+        "top": -2.1,
+        "width": 8.7
+      }
+    ]
+  },
+  "tall": {
+    "ratio": 0.608,
+    "screen": {
+      "left": 9,
+      "top": 21.6,
+      "width": 78,
+      "height": 37.7
+    },
+    "side": {
+      "left": 7.7,
+      "top": 80.1,
+      "width": 79.8,
+      "height": 15.8
+    },
+    "lamps": [
+      {
+        "left": 14.7,
+        "top": 68.3,
+        "width": 8.7
+      },
+      {
+        "left": 27.2,
+        "top": 68.3,
+        "width": 8.7
+      },
+      {
+        "left": 39.7,
+        "top": 68.3,
+        "width": 8.7
+      },
+      {
+        "left": 52.1,
+        "top": 68.3,
+        "width": 8.7
+      }
+    ],
+    "plugs": [
+      {
+        "left": 26,
+        "top": -0.7,
+        "width": 14.1
+      },
+      {
+        "left": 43.2,
+        "top": -0.7,
+        "width": 14.1
+      },
+      {
+        "left": 60.5,
+        "top": -0.7,
+        "width": 14.1
+      },
+      {
+        "left": 77.8,
+        "top": -0.7,
+        "width": 14.1
+      }
+    ]
+  }
+}

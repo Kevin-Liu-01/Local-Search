@@ -1,0 +1,57 @@
+.hero-box { container: box / inline-size; position: relative; width: min(100%, 1240px, (100svh - 372px) * var(--w-ratio)); min-width: min(100%, 760px); aspect-ratio: var(--w-ratio); margin: 60px auto 0; }
+.hero-box::before { position: absolute; right: 2%; bottom: -3%; left: 2%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, #02191a99, #02191a00); content: ""; }
+.hero-box__picture { position: absolute; inset: 0; background: url("/hero/box-wide-light.webp") center / 100% 100% no-repeat; }
+:root[data-theme="dark"] .hero-box__picture { background-image: url("/hero/box-wide-dark.webp"); }
+.hero-box__part { position: absolute; left: var(--w-left); top: var(--w-top); width: var(--w-width); height: var(--w-height); }
+.hero-box__glass { container-type: size; padding: 2.6% 2.2% 2.2%; }
+.hero-box__glass .install__command { font-size: clamp(22px, 6.1cqw, 46px); }
+.hero-box__glass .install[data-installer="npm"] .install__command { font-size: clamp(20px, 6.1cqw, 46px); }
+.hero-box__glass .copy-key { min-width: 25cqw; border-radius: 3cqw; font-size: clamp(20px, 4.2cqw, 32px); }
+.hero-box__glass .copy-key svg { width: 9cqw; height: 9cqw; }
+.hero-box__glass > .install { text-align: left; }
+
+.hero-box__agents li { position: absolute; z-index: 1; left: var(--w-left); top: var(--w-top); display: flex; align-items: center; gap: 7px; height: 48px; padding: 0 14px 0 10px; border-radius: 99px; color: #04201f; background: #fff; font-size: 16px; font-weight: 720; letter-spacing: -.03em; white-space: nowrap; transform: translate(-50%, -62%); }
+.hero-box__lamps li { position: absolute; left: var(--w-left); top: var(--w-top); display: grid; place-items: center; width: var(--w-width); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hero-box__lamps .brand-asset { width: 58% !important; height: 58% !important; }
+.hero-box__lamps i { position: absolute; inset: 0; border-radius: 50%; background: var(--glow); opacity: 0; animation: lamp .9s calc(var(--i) * 90ms) var(--ease); }
+@keyframes lamp { 0% { opacity: .95; transform: scale(.6); } 40% { opacity: .8; } 100% { opacity: 0; transform: scale(2.1); } }
+
+.hero-box__readout { container-type: size; display: flex; flex-direction: column; justify-content: space-between; padding: 1.6% 1.5% 1.5%; color: var(--lit); font-weight: 750; letter-spacing: -.03em; text-align: left; }
+.hero-box__readout p { color: #dffcf8; font-size: clamp(20px, 25cqw, 44px); line-height: 1; }
+.hero-box__readout ol { display: grid; gap: 6cqw; }
+.hero-box__readout li { display: flex; align-items: center; gap: 6cqw; color: #9cc9c5; font-size: clamp(16px, 13.5cqw, 26px); transition: color .2s; }
+.hero-box__readout .result-key { width: 34cqw; height: 34cqw; border-radius: 9cqw; color: #9cc9c5; background: #12363a; font-size: 21cqw; transition: background-color .2s, color .2s, transform .5s var(--spring); }
+.hero-box__readout li[data-state="next"] { color: #dffcf8; }
+.hero-box__readout li[data-state="next"] .result-key { color: var(--key-ink); background: var(--key); }
+.hero-box__readout li[data-state="done"] .result-key { color: #04201f; background: var(--glow); }
+
+/* Under this width the plugs are too close together for names. */
+@container box (max-width: 830px) {
+  .hero-box__agents li { width: 54px; height: 54px; padding: 0; justify-content: center; }
+  .hero-box__agents li > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (max-width: 900px) {
+  .hero-box { width: min(100% + 12px, 500px); min-width: 0; aspect-ratio: var(--t-ratio); margin: 56px auto 0; left: 0; }
+  .hero-box__picture { background-image: url("/hero/box-tall-light.webp"); }
+  :root[data-theme="dark"] .hero-box__picture { background-image: url("/hero/box-tall-dark.webp"); }
+  .hero-box__part { left: var(--t-left); top: var(--t-top); width: var(--t-width); height: var(--t-height); }
+  .hero-box__glass { padding: 3.4%; }
+  .hero-box__glass .install { grid-template: auto 1fr auto / minmax(0, 1fr); gap: 6px; }
+  .hero-box__glass .install__choice { width: 100%; }
+  .hero-box__glass .install__command { font-size: 9cqw; text-align: center; justify-self: center; }
+  .hero-box__glass .install[data-installer="npm"] .install__command { font-size: 7.6cqw; }
+  .hero-box__glass .copy-key { grid-area: auto; flex-direction: row; min-height: 60px; border-radius: 18px; font-size: 24px; }
+  .hero-box__glass .copy-key svg { width: 26px; height: 26px; }
+  .hero-box__glass .install__wave { right: 50%; top: 85%; }
+  .hero-box__agents li { left: var(--t-left); top: var(--t-top); }
+  .hero-box__lamps li { left: var(--t-left); top: var(--t-top); width: var(--t-width); }
+  .hero-box__readout { justify-content: space-evenly; gap: 0; padding: 1% 3%; }
+  .hero-box__readout p { font-size: 22px; }
+  .hero-box__readout ol { grid-template-columns: auto auto auto; justify-content: space-between; gap: 6px; }
+  .hero-box__readout li { gap: 6px; font-size: 16px; letter-spacing: -.045em; }
+  .hero-box__readout .result-key { width: 32px; height: 32px; border-radius: 9px; font-size: 18px; }
+}
+@media (max-width: 359px) {
+  .hero-box__readout li:not([data-state="next"]) > span:last-child { position: absolute; clip-path: inset(50%); }
+}

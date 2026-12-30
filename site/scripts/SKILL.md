@@ -12,6 +12,8 @@ runtime dependency or a second copy of screenshots in Git.
 ## Files
 - sync-docs.mjs runs before dev/build. It copies an explicit list of seven
   authored screenshots and rewrites relative Markdown links for the web.
+- hero-box/ models and renders the box. render.mjs writes public/hero/ and
+  lib/box-views.json; its header says how to run it.
 - check-docs.mjs checks the finished static export. Run pnpm test:docs after build.
 
 ## Boundaries
