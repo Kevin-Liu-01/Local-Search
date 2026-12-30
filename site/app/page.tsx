@@ -21,13 +21,13 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <h1 id="hero-title">Let your agent use your browser.</h1>
+          <h1 className="solid solid--steel" id="hero-title">Let your agent use your browser.</h1>
           <p className="hero__copy">It can search, read pages and use the sites you are signed in to. You approve access.</p>
           <HeroBox />
         </section>
 
         <section className="workflow-plate" id="workflow" aria-labelledby="workflow-title">
-          <h2 id="workflow-title">You ask. Chrome does the work.</h2>
+          <h2 className="solid solid--aqua" id="workflow-title">You ask. Chrome does the work.</h2>
           <BrowserWorkflow />
         </section>
 
@@ -37,7 +37,7 @@ export default function Home() {
 
         <section className="closing" aria-labelledby="closing-title">
           <div className="closing__copy">
-            <h2 id="closing-title">Install <span>local-search</span></h2>
+            <h2 className="solid solid--bronze" id="closing-title">Install <span>local-search</span></h2>
             <p>Free, open source and no search API key.</p>
             <InstallPanel />
             <div className="closing__links">

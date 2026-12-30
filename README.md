@@ -7,9 +7,14 @@ browser and no search API key.
 
 [Documentation](https://localsearch.kevinliu.studio/docs) · [Agent reference](https://github.com/Kevin-Liu-01/Local-Search/blob/main/SKILL.md) · [crates.io](https://crates.io/crates/local-search) · [npm](https://www.npmjs.com/package/@kevinliu01/localsearch)
 
-<a href="https://localsearch.kevinliu.studio"><img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-09/chrome-demo.gif?v=2026-09-30-clean" alt="Demo: an agent runs lsearch, Chrome loads the search results and structured results return to the terminal" width="100%"></a>
+<a href="https://localsearch.kevinliu.studio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/hero-dark.webp"><img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/hero-light.webp" alt="Let your agent use your browser. The local-search box shows the command cargo install local-search." width="100%"></picture></a>
 
-*The demo's timing is illustrated. [Download the video](https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-09/chrome-demo.mp4).*
+## See it work
+
+<img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/demo.gif" alt="Demo in four steps: you ask for a Rust library that can drive a browser, your agent runs lsearch, your Chrome searches DuckDuckGo and the agent answers with three libraries" width="100%">
+
+*This is a replay with its own timing. The search results are from July 21, 2026.
+[Download the video](https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/demo.mp4).*
 
 ## Install
 
@@ -34,6 +39,8 @@ Both install the same Rust CLI, and it needs Chrome or Chromium.
 ## Connect your browser
 
 Choose one:
+
+<img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/choice.webp" alt="Your own Chrome: your agent uses the sites you are signed in to, and Chrome asks you first. A separate profile: your agent gets its own Chrome with its own logins." width="100%">
 
 **Use your existing logins.** In Chrome 144+, enable remote debugging at
 `chrome://inspect/#remote-debugging`. Then run this command and approve Chrome's
@@ -115,6 +122,8 @@ in the selected browser. Unresolved links keep their original URL.
 
 ## Benchmarks
 
+<img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/speed.webp" alt="Median time per search: local-search 0.21 s, Exa 0.50 s, Brave Search 0.32 s, Tavily 1.18 s and Firecrawl 1.52 s. local-search was measured on December 30, 2026 and the paid APIs on July 21, 2026." width="100%">
+
 local-search 0.4.0 was measured on December 30, 2026, with Bing and a
 signed-out test Chrome on a busy Mac. The search APIs were measured on
 July 21, 2026, and their prices are from that day.
@@ -126,6 +135,8 @@ July 21, 2026, and their prices are from that day.
 | Brave Search | July 21 | 322.0 ms | 108.6 | $0.120 |
 | Tavily | July 21 | 1,184.4 ms | 259.5 | $0.192 |
 | Firecrawl | July 21 | 1,520.8 ms | 74.8 | about $0.154 |
+
+<img src="https://raw.githubusercontent.com/Kevin-Liu-01/Local-Search/main/site/public/social/2026-12/reading.webp" alt="96.0% less for your agent to read: 264.5 tokens from lsearch and 6,500 tokens for the whole page" width="100%">
 
 - The local time is for searches with an empty cache. Two more runs gave
   149.5 ms and 350.8 ms. A cached search took 28.2 ms.

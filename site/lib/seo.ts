@@ -7,7 +7,7 @@ export const SITE_TITLE = "local-search: a local browser API for AI agents";
 export const SITE_DESCRIPTION = "Let your agent search, read pages and use signed-in sites through your browser. Use your everyday Chrome or a separate profile. Your logins stay in the browser.";
 export const SOCIAL_TITLE = "A local browser API for agents";
 export const SOCIAL_DESCRIPTION = "Let your agent search, read pages and use signed-in sites through your local browser. You choose the profile and the sites it can reach.";
-export const SOCIAL_IMAGE_ALT = "Let your agent use your browser. The local-search box shows the command cargo install local-search. Claude Code, Codex, Cursor and OpenClaw connect to it, and it searches with Google, Bing, Brave and DuckDuckGo.";
+export const SOCIAL_IMAGE_ALT = "Let your agent use your browser. Claude Code, Codex, Cursor and OpenClaw are plugged into the local-search box, which shows three results. Install it with cargo install local-search.";
 
 export const REPOSITORY_URL = "https://github.com/Kevin-Liu-01/Local-Search";
 export const CRATE_URL = "https://crates.io/crates/local-search";

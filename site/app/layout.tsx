@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { SolidLetters } from "@/components/solid";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import {
   AUTHOR_URL,
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className={manrope.variable}>
+        <SolidLetters />
         {children}
         <GoogleAnalytics />
       </body>

@@ -1,5 +1,8 @@
 # September launch kit
 
+The README now uses pictures of the current site in `site/public/social/2026-12/`,
+written by `site/scripts/readme-images.mjs`. This kit is kept as a record.
+
 Updated September 29, 2026. The lead media is now a continuous Chrome demo,
 not the earlier text-heavy slide animation. No social posts have been published
 by this task. The browser workflow is available in 0.2.0. The context chart

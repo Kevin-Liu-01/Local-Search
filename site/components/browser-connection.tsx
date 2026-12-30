@@ -26,10 +26,10 @@ const AgentPointer = () => <span className="choice-pointer" aria-hidden="true"><
 export function BrowserConnection() {
   return (
     <section className="browser-choice" id="browser-choice" aria-labelledby="browser-choice-title">
-      <h2 id="browser-choice-title">Choose your browser.</h2>
+      <h2 id="browser-choice-title"><span className="solid solid--steel">Choose your browser.</span></h2>
       <div className="browser-choice__plates">
         <article className="choice choice--existing">
-          <h3>Your own Chrome</h3>
+          <h3 className="solid solid--blue">Your own Chrome</h3>
           <p>Your agent uses the sites you are signed in to.</p>
           <div className="choice__picture">
             <div className="choice-window">
@@ -52,7 +52,7 @@ export function BrowserConnection() {
         </article>
 
         <article className="choice choice--managed">
-          <h3>A separate profile</h3>
+          <h3 className="solid solid--green">A separate profile</h3>
           <p>Your agent gets its own Chrome with its own logins.</p>
           <div className="choice__picture" aria-hidden="true">
             <div className="choice-window choice-window--back"><Bar>You</Bar><LockIcon size={76} /></div>

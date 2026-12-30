@@ -30,9 +30,9 @@ machine.
    panel.
 2. **One picture per plate.** Each section is a large solid plate with its own
    color and one large picture that explains it. Text supports the picture.
-3. **The box is a picture and the controls are flat.** Only the box is drawn in
-   three dimensions. Buttons, tabs and disclosures never get bevels, screws,
-   textures or fake depth.
+3. **The box and the big words are solid, and the controls are flat.** The box,
+   the logo, headings and headline numbers have depth. Buttons, tabs, commands,
+   body text and disclosures never get bevels, screws, textures or fake depth.
 4. **Show the real mechanism.** Commands, results, engines, sites and recorded
    measurements are the subject. Do not add abstract art.
 5. **Readability wins over density.** Remove words or simplify the picture
@@ -91,7 +91,8 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - Separate areas with tone and space. No borders, divider lines, rails,
   reticles, hatching, dot fields or decorative grids.
 - Shadows belong only under things that float: the pill and the box itself.
-- The only gradients are the ground and the light on glass.
+- The only gradients are the ground, the light on glass and the shading of solid
+  letters.
 - Text has at least 4.5:1 contrast on its own plate in both themes.
 - Keep third-party logos in their correct colors. Adapt only monochrome marks to
   their background, or set them on a white disc.
@@ -116,6 +117,14 @@ Tokens live at the top of `app/globals.css`, with the dark values beside them.
 - Headings are large, 720 to 750 weight, tightly tracked and balanced. Body copy
   is 18px or larger. Nothing is below 16px, including demos, charts and
   footnotes. Never shrink text to make a layout fit.
+- **Solid letters** are for section headings and headline numbers. They are live
+  text with a filter from `components/solid.tsx`, which rounds the letters, lights
+  them from above and adds a side. `solid.css` picks the filter size nearest the
+  text. Steel is for headings on the ground and turns to silver on the dark page.
+  Silver is for dark plates, aqua for glass, blue and green for the two browser
+  plates and bronze for the amber plate. Never use orange for them, and never use
+  them for text below 22px or for sentences. High contrast mode and print show
+  plain text.
 - Commands turn ligatures off, because Manrope joins `--` into
   one dash.
 - Use tabular numerals for measurements, prices and ranks.
@@ -165,7 +174,7 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
   FAQ and Docs, then the theme toggle, GitHub, npm and crates.io. Phones keep the
   logo, Docs, the toggle, GitHub and npm.
 - The footer is a dark plate with four large link plates (Docs, GitHub, npm and
-  crates.io), the logo and name across the page, a link to Kevin Liu and the Rust
+  crates.io), the logo and name in silver across the page, a link to Kevin Liu and the Rust
   trademark sentence.
 
 ### Hero
@@ -303,22 +312,28 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
   to it before considering a dependency. Do not mix in outline icons.
 - The logo is a search glass. Its lens is the box's screen and its handle is the
   slash of `/ls`. `lib/logo.json` holds its shape, which `components/brand-logo.tsx`,
-  the box's displays and the icons all read. `scripts/icons.mjs` writes the
-  favicon and app icons. `--logo-screen` fills the lens.
+  the box's displays and the icons all read. `--logo-screen` fills the lens.
+- `MetalLogo` is the same logo in solid metal, for the header and the install pill.
+  `scripts/hero-box/letters.js` draws it, the footer's name and the social card's
+  headline. Use the flat logo inside pictures and below 28px.
+- `scripts/icons.mjs` writes a flat favicon for tabs and metal icons for home
+  screens.
 - Third-party marks live in `public/brand/` with their correct proportions and
   colors. Do not hotlink or redraw them.
 
 ## Social images and README animation
 
 - `lib/social-image.tsx` draws the 1200x630 Open Graph and Twitter images: the
-  page's headline above the box, with the install command on the glass. It reads
-  positions from `lib/box-views.json` and uses `public/hero/box.png`, because its
-  renderer cannot read WebP. Keep its text and alt text equal to the page.
-- The README lead is `public/social/2026-09/chrome-demo.gif`. Its source is
-  `../docs/launch/chrome-demo.html` and `scripts/render-chrome-demo.mjs` in the
-  repo root exports it. `docs/launch/README.md` owns the asset map and the proof
-  record. Use recorded public results and label illustrated timing and excerpts.
-  Update the README cache key when the GIF changes.
+  headline in solid steel, the install command and the turned box. It uses
+  `headline.png`, `logo-steel.png` and `box.png` from `public/hero/`, because its
+  renderer cannot read WebP. Keep its words and alt text equal to the page.
+- The README uses pictures of this site: the hero in both themes, the demo, the two
+  browser plates, the speed chart and the reading comparison.
+  `scripts/readme-images.mjs` photographs the build and writes
+  `public/social/2026-12/`. Run it when one of those sections changes. Keep the
+  replay note beside the demo and both dates in the chart.
+- `public/social/2026-09/` holds the September launch kit. `../docs/launch/README.md`
+  owns its asset map and proof record.
 - `public/social/local-search-demo.gif` and the earlier slides stay as
   historical assets.
 
@@ -362,7 +377,9 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
 - `components/questions.tsx`: questions and their pictures.
 - `components/theme-toggle.tsx` and `lib/theme.ts`: theme choice and storage.
 - `app/docs/`: the guide, its styles and its diagrams.
-- `scripts/hero-box/`: the box model and renderer. `scripts/icons.mjs`: the icons.
+- `components/solid.tsx` and `solid.css`: the solid letters.
+- `scripts/hero-box/`: the box, the metal lettering and their renderer.
+  `scripts/icons.mjs`: the icons. `scripts/readme-images.mjs`: the README's pictures.
 
 Replace what a change makes obsolete. Do not layer overrides on old styles.
 
