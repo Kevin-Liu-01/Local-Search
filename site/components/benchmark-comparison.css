@@ -1,0 +1,73 @@
+.bench__board { padding: var(--pad); border-radius: var(--plate); color: var(--lit); background: var(--screen); }
+.bench__board h2 { max-width: 15em; }
+.bench-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: clamp(28px, 3vw, 48px) 0; }
+.bench-keys button { display: grid; align-content: start; justify-items: start; padding: clamp(16px, 2vw, 30px); border-radius: var(--panel); background: var(--casing-raised); text-align: left; transition: background-color .2s, color .2s, transform .34s var(--spring); }
+.bench-keys button:active { transform: scale(.97); }
+.bench-keys button[aria-pressed="true"] { color: #04201f; background: var(--glass); }
+.bench-keys strong { margin: 6px 0 4px; font-size: clamp(34px, 6.4vw, 104px); font-weight: 740; letter-spacing: -.06em; line-height: 1; }
+.bench-keys span:first-child { font-size: clamp(17px, 1.6vw, 24px); font-weight: 720; }
+.bench-keys span:last-child { font-size: clamp(16px, 1.3vw, 20px); }
+@media (hover: hover) { .bench-keys button[aria-pressed="false"]:hover { background: #22494b; } }
+.bench-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 30px; margin-bottom: 22px; }
+.bench-title p { color: var(--lit-soft); }
+.bench-bars { display: grid; gap: 10px; }
+.bench-bars li { display: grid; grid-template-columns: 220px minmax(0, 1fr) 190px; align-items: center; gap: 24px; min-height: 64px; }
+.bench-bars__name { white-space: nowrap; display: flex; align-items: center; gap: 14px; font-size: 19px; letter-spacing: -.02em; }
+.bench-bars__name > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #fff; }
+.bench-bars__name > svg { width: 44px; height: 31px; }
+.bench-bars__track { height: 48px; border-radius: 16px; background: #0f2c2e; overflow: hidden; }
+.bench-bars__track i { display: block; height: 100%; border-radius: 16px; background: #4f8f92; transition: transform .7s var(--ease); }
+.bench-bars [data-local="true"] i { background: var(--glow); }
+.bench-bars__value { display: grid; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bench-bars__value strong { font-size: 24px; letter-spacing: -.03em; }
+.bench-bars__value > span { color: var(--lit-soft); font-size: 16px; }
+.bench-scale { display: flex; justify-content: space-between; margin: 12px 214px 0 244px; color: var(--lit-soft); font-size: 16px; }
+.bench-notes { display: grid; gap: 8px; max-width: 1000px; margin-top: 30px; color: var(--lit-soft); font-size: 17px; }
+.bench-notes strong { color: var(--lit); }
+
+/* 309 and 8,760.5 tokens as areas: the small square's side is √(309 / 8,760.5) = 18.8% of the large one. */
+.context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; margin-top: var(--gap); padding: var(--pad); border-radius: var(--plate); color: #04201f; background: var(--glass); }
+.context__claim { align-self: center; }
+.context__claim strong { display: block; font-size: clamp(84px, 14.5vw, 240px); font-weight: 760; letter-spacing: -.075em; line-height: .86; margin-left: -.03em; }
+.context__claim h3 { margin: 22px 0 12px; font-size: clamp(32px, 4vw, 60px); }
+.context__claim p { max-width: 460px; font-size: clamp(18px, 1.5vw, 21px); }
+.context__picture { position: relative; justify-self: end; width: min(100%, 560px); aspect-ratio: 1; }
+.context__page { position: absolute; inset: 0; padding: clamp(18px, 2.4vw, 34px); border-radius: var(--plate); color: var(--lit); background: #0c2224; }
+.context__picture b { display: block; font-size: clamp(38px, 4.4vw, 64px); font-weight: 750; letter-spacing: -.05em; line-height: 1.05; }
+.context__json { position: absolute; right: clamp(18px, 2.4vw, 34px); bottom: clamp(18px, 2.4vw, 34px); left: clamp(18px, 2.4vw, 34px); display: flex; align-items: flex-end; gap: 20px; color: var(--lit); }
+.context__json i { flex: none; width: calc(100cqw * .188); aspect-ratio: 1; border-radius: 18%; background: var(--key); }
+.context__picture { container-type: inline-size; }
+.context__note { grid-column: 1 / -1; margin-top: 28px; font-size: 17px; }
+
+.bench-method { margin-top: var(--gap); border-radius: var(--plate); background: var(--chip); }
+.bench-method summary { display: flex; align-items: center; justify-content: space-between; min-height: 88px; padding: 0 var(--pad); font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -.02em; }
+.bench-method > div { padding: 0 var(--pad) var(--pad); }
+.bench-method p { max-width: 900px; margin-bottom: 14px; }
+.bench-table { margin: 26px 0; border-radius: var(--panel); padding: 18px 24px; color: var(--paper-ink); background: var(--paper); overflow-x: auto; }
+.bench-table table { width: 100%; min-width: 620px; border-spacing: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.bench-table caption { padding-bottom: 10px; text-align: left; font-weight: 700; }
+.bench-table :is(th, td) { padding: 12px 16px; }
+.bench-table thead th { color: var(--paper-soft); font-size: 16px; }
+.bench-table tbody tr:nth-child(odd) :is(th, td) { background: var(--paper-tone); }
+.bench-table tbody tr > :first-child { border-radius: 14px 0 0 14px; }
+.bench-table tbody tr > :last-child { border-radius: 0 14px 14px 0; }
+.bench-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0 clamp(72px, 9vw, 140px); }
+
+@media (max-width: 900px) {
+  .bench-keys { gap: 6px; }
+  .bench-keys button { padding: 14px 12px; border-radius: 22px; }
+  .bench-keys span:last-child { line-height: 1.25; }
+  .bench-bars { gap: 18px; }
+  .bench-bars__name { gap: 9px; font-size: 18px; }
+  .bench-bars__name > svg { width: 38px; }
+  .bench-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; min-height: 0; }
+  .bench-bars__track { grid-area: 2 / 1 / 3 / 3; height: 36px; border-radius: 12px; }
+  .bench-bars__track i { border-radius: 12px; }
+  .bench-bars__value { text-align: right; }
+  .bench-scale { margin-inline: 0; }
+  .context { grid-template-columns: 1fr; }
+  .context__picture { justify-self: stretch; width: 100%; margin-top: 32px; }
+  .bench-method summary { min-height: 72px; }
+}
+@media (max-width: 420px) { .bench-keys strong { font-size: 30px; } }
+@media (max-width: 359px) { .bench-keys button { padding: 12px 8px; } .bench-keys strong { font-size: 26px; } .bench-keys span:first-child { font-size: 16px; } .bench-bars__name { align-self: start; } }

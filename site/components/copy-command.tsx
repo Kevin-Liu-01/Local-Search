@@ -1,52 +1,15 @@
 "use client";
 
-import { CargoBrandIcon, CheckIcon, CopyIcon, NpmBrandIcon } from "@/components/icons";
-import { useState } from "react";
+import { CheckIcon, CopyIcon } from "@/components/icons";
+import { useCopy } from "@/lib/use-copy";
 
-export function CopyCommand({
-  value,
-  compact = false,
-  showBrand = true,
-}: {
-  value: string;
-  compact?: boolean;
-  showBrand?: boolean;
-}) {
-  const [copied, setCopied] = useState(false);
-  const isCargoCommand = value.startsWith("cargo ");
-  const isNpmCommand = value.startsWith("npm ");
-
-  async function copy() {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
-  }
-
+export function CopyCommand({ value }: { value: string }) {
+  const { state, copy } = useCopy();
   return (
-    <button
-      type="button"
-      className={compact ? "copy-command copy-command--compact" : "copy-command"}
-      onClick={copy}
-      aria-label={`Copy command: ${value}`}
-    >
-      <code>
-        {showBrand ? (
-          isCargoCommand ? (
-            <CargoBrandIcon size={18} />
-          ) : isNpmCommand ? (
-            <NpmBrandIcon size={18} />
-          ) : (
-            <span className="copy-command__prompt">$</span>
-          )
-        ) : null}
-        {value.split(/(\s+)/).map((word, index) => /^\s+$/.test(word) ? word : (
-          <span className="copy-command__word" key={index}>{word}</span>
-        ))}
-      </code>
-      <span className="copy-command__action">
-        {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
-        {copied ? "Copied" : "Copy"}
-      </span>
-      <span className="sr-only" role="status">{copied ? "Command copied to clipboard" : ""}</span>
+    <button type="button" className="copy-command" data-copied={state === "copied"} onClick={() => copy(value)} aria-label={`Copy command: ${value}`}>
+      <code>{value}</code>
+      <span className="copy-key__icon"><CopyIcon size={22} /><CheckIcon size={22} /></span>
+      <span className="sr-only" role="status">{state === "copied" ? "Command copied" : state === "failed" ? "Could not copy the command" : ""}</span>
     </button>
   );
 }

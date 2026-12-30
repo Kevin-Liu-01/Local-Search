@@ -14,7 +14,8 @@ assert.match(html, /"@type":"TechArticle"/);
 assert.doesNotMatch(html, /"@type":"FAQPage"/);
 assert.match(homepage, /"@type":"FAQPage"/);
 assert.match(homepage, /href="\/docs"/);
-assert.match(homepage, /class="hero-actions"><a class="primary-button" href="\/docs"><svg[\s\S]*?<span>Documentation<\/span><\/a>/);
+assert.match(homepage, /class="hero__actions">[\s\S]*?Copy Agent Prompt[\s\S]*?<a class="button" href="\/docs"><svg[\s\S]*?<span>Documentation<\/span><\/a>/);
+assert.match(homepage, /cargo<\/span> <span>install<\/span> <span>local-search/, "The install command must be server-rendered");
 for (const page of [homepage, html]) {
   const navigation = page.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
   assert(navigation, "Main navigation must be server-rendered");

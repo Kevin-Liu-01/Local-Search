@@ -118,12 +118,37 @@ const flat = (g) => {
   q.computeVertexNormals();
   return q;
 };
-export const FRONT = 55,
-  SCREEN = { x: -17.5, y: 48, w: 96, h: 34, z: 57.6 },
-  SIDE = { x: 52.5, y: 34.5, w: 27.4, h: 63.4, z: 65.9 };
+// Where the parts sit. WIDE is the machine as it is; TALL is the same parts stacked for a phone.
+export const WIDE = {
+  body: [147, 72],
+  plate: { x: -17.2, y: 36.2, w: 108, h: 66 },
+  screen: { x: -17.5, y: 48, w: 96, h: 34, z: 57.6 },
+  side: { x: 52.5, y: 34.5, w: 27.4, h: 63.4, z: 65.9 },
+  lamps: { x: -58.6, y: 19.2, step: 10.4, k: 1 },
+  vents: { x: 6.6, y: 20.4, w: 50, n: 4 },
+  screws: [
+    [-67.4, 6.6],
+    [33, 6.6],
+  ],
+  top: { x: 0, w: 120, buttons: 44.5 },
+  plugs: [-51, -17, 17, 51],
+};
+export const TALL = {
+  body: [90, 130],
+  plate: { x: 0, y: 83, w: 86, h: 90 },
+  screen: { x: 0, y: 92.5, w: 78, h: 62, z: 57.6 },
+  side: { x: 0, y: 18.5, w: 78, h: 25.4, z: 65.9 },
+  lamps: { x: -33, y: 47.4, step: 12.4, k: 1.16 },
+  vents: { x: 27.5, y: 51.6, w: 20, n: 3 },
+  screws: [],
+  top: { x: 0, w: 74, buttons: 26 },
+  plugs: [-33, -11, 11, 33],
+};
 
-// cables: 'long' runs them away behind the box, 'short' drops them straight down its back
-export function box({ cables = "long" } = {}) {
+// cables: 'long' runs them away behind the box, 'none' leaves the four sockets open for the page to fill
+export function box({ cables = "long", layout = WIDE } = {}) {
+  const { screen: SCREEN, side: SIDE, plate: PLATE, lamps: LAMPS, vents: VENTS, top: TOP } = layout,
+    [BW, BH] = layout.body;
   const parts = [],
     add = (kind, g, at = [0, 0, 0], turn = [0, 0, 0], scale = 1) => {
       const m = new THREE.Matrix4().compose(
@@ -147,13 +172,13 @@ export function box({ cables = "long" } = {}) {
   ];
   add(
     "shell",
-    loft(147, 72, 10, [...under(-55, -47, 8, 0, 8), ...seam(-34), ...seam(34), ...round(45, 55, 0, 10, 10)], {
+    loft(BW, BH, 10, [...under(-55, -47, 8, 0, 8), ...seam(-34), ...seam(34), ...round(45, 55, 0, 10, 10)], {
       seg: 12,
     }),
-    [0, 36, 0],
+    [0, BH / 2, 0],
   );
   // The left front: a face plate that steps forward, then the display's deep frame, then the glass at the bottom of it
-  add("plate", loft(108, 66, 5, [[53, 0], ...round(55.4, 57, 0, 1.6, 4)], { back: false }), [-17.2, 36.2, 0]);
+  add("plate", loft(PLATE.w, PLATE.h, 5, [[53, 0], ...round(55.4, 57, 0, 1.6, 4)], { back: false }), [PLATE.x, PLATE.y, 0]);
   add(
     "frame",
     loft(
@@ -182,10 +207,7 @@ export function box({ cables = "long" } = {}) {
     [SCREEN.x, SCREEN.y, 0],
   );
   add("screen", plane(SCREEN.w, SCREEN.h), [SCREEN.x, SCREEN.y, SCREEN.z]);
-  for (const [x, y] of [
-    [-67.4, 6.6],
-    [33, 6.6],
-  ]) {
+  for (const [x, y] of layout.screws) {
     add(
       "steel",
       turned(
@@ -205,7 +227,7 @@ export function box({ cables = "long" } = {}) {
   // The readout: a tower of its own, further forward, lower and taller than the face plate
   add(
     "tower",
-    loft(37, 73, 5, [[50, 0], ...round(65.6, 67.8, 0, 2.2, 6), [67.8, 3.2], [67.4, 3.8], [65.6, 4.6]], {
+    loft(SIDE.w + 9.6, SIDE.h + 9.6, 5, [[50, 0], ...round(65.6, 67.8, 0, 2.2, 6), [67.8, 3.2], [67.4, 3.8], [65.6, 4.6]], {
       front: false,
       seg: 8,
     }),
@@ -215,14 +237,14 @@ export function box({ cables = "long" } = {}) {
   add(
     "steel",
     loft(20, 1.5, 0.7, [[67.4, 0], ...round(67.8, 68.4, 0, 0.6, 3)], { back: false, seg: 4 }),
-    [SIDE.x, SIDE.y - 34.7, 0],
+    [SIDE.x, SIDE.y - SIDE.h / 2 - 3, 0],
     [0, 0, 0],
     [1, 0.55, 1],
   );
   // One lamp for each engine, each in its own collar
   for (let i = 0; i < 4; i++) {
-    const x = -58.6 + i * 10.4,
-      y = 19.2;
+    const x = LAMPS.x + i * LAMPS.step,
+      y = LAMPS.y;
     add(
       "steel",
       turned(
@@ -238,6 +260,7 @@ export function box({ cables = "long" } = {}) {
       ),
       [x, y, 57],
       [X90, 0, 0],
+      LAMPS.k,
     );
     add(
       "lamp" + i,
@@ -250,12 +273,13 @@ export function box({ cables = "long" } = {}) {
       ),
       [x, y, 57],
       [X90, 0, 0],
+      LAMPS.k,
     );
   }
   // Cooling slots under the display, with light behind them
-  for (let i = 0; i < 4; i++) {
-    const y = 20.4 - i * 4.1,
-      w = 50;
+  for (let i = 0; i < VENTS.n; i++) {
+    const y = VENTS.y - i * 4.1,
+      w = VENTS.w;
     add(
       "frame",
       loft(
@@ -271,17 +295,17 @@ export function box({ cables = "long" } = {}) {
         ],
         { back: false, front: false, seg: 5 },
       ),
-      [6.6, y, 0],
+      [VENTS.x, y, 0],
     );
-    add("glow", plane(w + 0.6, 1), [6.6, y, 57.15]);
+    add("glow", plane(w + 0.6, 1), [VENTS.x, y, 57.15]);
   }
   // The top: a plate standing in a lit channel, three buttons in collars
   const T = [Math.PI * -0.5, 0, 0],
-    top = 72;
+    top = BH;
   add(
     "plate",
     loft(
-      120,
+      TOP.w,
       78,
       5,
       [
@@ -300,7 +324,7 @@ export function box({ cables = "long" } = {}) {
   add(
     "glow",
     loft(
-      116.4,
+      TOP.w - 3.6,
       74.4,
       3.6,
       [
@@ -315,7 +339,7 @@ export function box({ cables = "long" } = {}) {
   add(
     "plate",
     loft(
-      113.6,
+      TOP.w - 6.4,
       71.6,
       2.6,
       [
@@ -329,7 +353,7 @@ export function box({ cables = "long" } = {}) {
     T,
   );
   [0, 1, 2].forEach((i) => {
-    const at = [44.5, top + 1.4, -14 + i * 18];
+    const at = [TOP.buttons, top + 1.4, -14 + i * 18];
     add(
       "frame",
       turned(
@@ -376,10 +400,10 @@ export function box({ cables = "long" } = {}) {
           ],
           { back: false, seg: 4 },
         ),
-        [s * 73.45, 38, -26 + i * 6],
+        [s * (BW / 2 - 0.05), BH / 2 + 2, -26 + i * 6],
         [0, s * X90, 0],
       );
-  for (const x of [-55, 55]) for (const z of [-40, 40]) add("rubber", cyl(6.4, 7, 3.4, 32), [x, -1.5, z]);
+  for (const x of [-BW / 2 + 18.5, BW / 2 - 18.5]) for (const z of [-40, 40]) add("rubber", cyl(6.4, 7, 3.4, 32), [x, -1.5, z]);
   // The plugs: a hex collar, a threaded sleeve, a sprung elbow and a braided cable
   const plug = (at, turn, bend, far) => {
     const q = new THREE.Group();
@@ -422,7 +446,7 @@ export function box({ cables = "long" } = {}) {
       sleeve.push([4.9, 8 + k * 1.3], [4.45, 8.35 + k * 1.3], [4.45, 8.75 + k * 1.3], [4.9, 9.1 + k * 1.3]);
     sleeve.push([4.9, 17.4], [4.4, 18], [3.4, 18.2]);
     P("steel", lathe(sleeve, 32));
-    if (!cables) return;
+    if (cables === "none") return;
     const c = new THREE.CatmullRomCurve3(
         [V3(0, 17, 0), V3(0, 22, 0), ...bend.map((b) => V3(...b))],
         false,
@@ -434,26 +458,18 @@ export function box({ cables = "long" } = {}) {
     const tube = new THREE.TubeGeometry(c, Math.min(N, 260), 2.75, 14);
     P("cable", tube);
   };
-  [-51, -17, 17, 51].forEach((x, i) =>
+  layout.plugs.forEach((x, i) =>
     plug(
-      [x, 71.4, -44.5],
+      [x, BH - 0.6, -44.5],
       [0, 0, 0],
-      cables === "short"
-        ? [
-            [1, 25.5, -2],
-            [3, 27.5, -8],
-            [5, 24, -15],
-            [6, 10, -18.5],
-            [6, -60, -18.5],
-          ]
-        : [
-            [x * 0.04, 27, -3],
-            [2 + i, 30, -14],
-            [6 + x * 0.05, 24, -40],
-            [10 + x * 0.1, -30, -62],
-            [16 + x * 0.12, -72, -92],
-            [30 + x * 0.2, -73.6, -150],
-          ],
+      [
+        [x * 0.04, 27, -3],
+        [2 + i, 30, -14],
+        [6 + x * 0.05, 24, -40],
+        [10 + x * 0.1, -30, -62],
+        [16 + x * 0.12, -72, -92],
+        [30 + x * 0.2, -73.6, -150],
+      ],
       9,
     ),
   );
@@ -569,18 +585,18 @@ export function drawMain(c, W, H, s) {
   }
   c.restore();
   const v = c.createLinearGradient(0, 0, 0, H * 0.2);
-  v.addColorStop(0, "rgba(0,30,32,.4)");
+  v.addColorStop(0, `rgba(0,30,32,${bare ? 0.1 : 0.4})`);
   v.addColorStop(1, "rgba(0,30,32,0)");
   c.fillStyle = v;
   c.fillRect(0, 0, W, H * 0.2);
 }
 export function drawSide(c, W, H, s) {
-  const { boot = 1, found = 3, time = 0.73, word = null, t = 0, busy = 0, bare = false } = s;
+  const { boot = 1, found = 3, time = 0.73, word = null, t = 0, busy = 0, blank = false } = s;
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.globalAlpha = 1;
   c.fillStyle = "#041011";
   c.fillRect(0, 0, W, H);
-  if (boot <= 0) return;
+  if (boot <= 0 || blank) return;
   const a = sm((boot - 0.3) / 0.5);
   c.globalAlpha = a;
   c.strokeStyle = "rgba(92,194,224,.16)";
@@ -609,9 +625,9 @@ export function drawSide(c, W, H, s) {
     c.fillText(q, W / 2, y);
     c.shadowBlur = 0;
   };
-  if (!bare) say(`${time.toFixed(2)}s`, H * 0.17, H * 0.155, 900);
+  say(`${time.toFixed(2)}s`, H * 0.17, H * 0.155, 900);
   const n = Math.floor(found + 1e-6);
-  if (!bare) say(word ?? `${n} result${n === 1 ? "" : "s"}`, H * 0.285, H * 0.1, 800);
+  say(word ?? `${n} result${n === 1 ? "" : "s"}`, H * 0.285, H * 0.1, 800);
   for (let i = 0; i < 3; i++) {
     const u = cl(found - i),
       y = H * (0.355 + i * 0.205),

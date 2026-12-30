@@ -1,7 +1,8 @@
-// Pictures of the box in the hero's isometric projection. One unit of the model is one unit of the hero's
-// 620 x 500 view box, and the top's front corner sits at 179,412 there. page.tsx places the picture at RECT.
+// Pictures of the box for the page. The two front views look straight at the machine through a shifted lens, so its
+// face stays a true rectangle while its top and side run back: the page can lay real controls on the glass. The third
+// view turns the box and is only a picture.
 import * as THREE from "three";
-import { box, drawMain, drawSide, SCREEN, SIDE } from "./device.js";
+import { box, drawMain, drawSide, TALL, WIDE } from "./device.js";
 const canvas = (w, h, draw) => {
   const k = Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
   draw(k.getContext("2d"), k.width, k.height);
@@ -13,15 +14,11 @@ const tex = (k) => {
   t.anisotropy = 16;
   return t;
 };
-function studio() {
+// The room the box reflects. Its floor and far wall take the color of the page behind the picture.
+function studio(room) {
   const k = canvas(2048, 1024, (c, W, H) => {
     const g = c.createLinearGradient(0, 0, 0, H);
-    [
-      [0, "#3a4341"],
-      [0.46, "#141a1a"],
-      [0.56, "#0b1212"],
-      [1, "#0f3f3d"],
-    ].forEach(([a, q]) => g.addColorStop(a, q));
+    room.forEach(([a, q]) => g.addColorStop(a, q));
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
     const soft = (u0, u1, v0, v1, q, b) => {
@@ -40,64 +37,103 @@ function studio() {
   t.mapping = THREE.EquirectangularReflectionMapping;
   return t;
 }
-const RECT = { x: 64, y: 236, w: 264, h: 256 },
-  SCALE = 8;
-// idle: bare displays and unlit lamps, the ground that the page lights part by part
-window.picture = (idle) => {
-  const W = RECT.w * SCALE,
-    H = RECT.h * SCALE,
-    env = studio(),
-    turn = 1.8,
+const ROOMS = {
+  light: [
+    [0, "#4f8f8d"],
+    [0.46, "#1a3434"],
+    [0.56, "#123030"],
+    [1, "#2f9a96"],
+  ],
+  dark: [
+    [0, "#3a4341"],
+    [0.46, "#141a1a"],
+    [0.56, "#0b1212"],
+    [1, "#0f3f3d"],
+  ],
+};
+// frame: the part of the plane z = Z, in box units, that fills the picture. eye: where the camera stands.
+const Z = 57.6;
+const VIEWS = {
+  wide: { layout: WIDE, eye: [34, 122, 430], frame: [-77, -5.5, 85, 94], scale: 15 },
+  tall: { layout: TALL, eye: [18, 208, 430], frame: [-48, -5.5, 52, 159], scale: 12 },
+  turned: { layout: WIDE, turn: { at: [-205, 178, 330], to: [4, 40, 0], fov: 23.6 }, size: [1900, 1420] },
+};
+const project = ([ex, ey, ez], [x, y, z]) => {
+  const k = (ez - Z) / (ez - z);
+  return [ex + (x - ex) * k, ey + (y - ey) * k, k];
+};
+// Where the live parts sit in a front view, in percent of the picture
+window.places = (name) => {
+  const { layout: L, eye, frame } = VIEWS[name],
+    [x0, y0, x1, y1] = frame,
+    W = x1 - x0,
+    H = y1 - y0,
+    pc = (v) => Math.round(v * 1000) / 10,
+    rect = ({ x, y, w, h, z }) => {
+      const [a, t] = project(eye, [x - w / 2, y + h / 2, z]),
+        [b, u] = project(eye, [x + w / 2, y - h / 2, z]);
+      return { left: pc((a - x0) / W), top: pc((y1 - t) / H), width: pc((b - a) / W), height: pc((t - u) / H) };
+    },
+    spot = (x, y, z, r) => {
+      const [a, b, k] = project(eye, [x, y, z]);
+      return { left: pc((a - x0) / W), top: pc((y1 - b) / H), width: pc((2 * r * k) / W) };
+    };
+  return {
+    ratio: Math.round((W / H) * 1000) / 1000,
+    screen: rect(L.screen),
+    side: rect(L.side),
+    lamps: [0, 1, 2, 3].map((i) => spot(L.lamps.x + i * L.lamps.step, L.lamps.y, 59.5, 3.75 * L.lamps.k)),
+    plugs: L.plugs.map((x) => spot(x, L.body[1] + 17, -44.5, 9)),
+  };
+};
+window.picture = (name, theme) => {
+  const view = VIEWS[name],
+    live = !view.turn,
+    L = view.layout,
+    env = studio(ROOMS[theme]),
     scene = new THREE.Scene(),
     group = new THREE.Group();
   scene.add(group);
   const mat = (o, k = 1) => {
       const m = new THREE.MeshPhysicalMaterial({ ...o, envMap: env, envMapIntensity: k });
-      m.envMapRotation.set(0, turn, 0);
+      m.envMapRotation.set(0, 1.8, 0);
       return m;
     },
     braid = tex(
       canvas(64, 64, (c, w, h) => {
         c.fillStyle = "#5f6866";
         c.fillRect(0, 0, w, h);
-        c.strokeStyle = "#262d2c";
-        c.lineWidth = 9;
-        for (let i = -2; i < 4; i++) {
-          c.beginPath();
-          c.moveTo(i * 32, 0);
-          c.lineTo(i * 32 + 64, 64);
-          c.stroke();
-          c.strokeStyle = "#aab4b1";
-          c.lineWidth = 3;
-          c.beginPath();
-          c.moveTo(i * 32 + 64, 0);
-          c.lineTo(i * 32, 64);
-          c.stroke();
-          c.strokeStyle = "#262d2c";
-          c.lineWidth = 9;
-        }
+        for (let i = -2; i < 4; i++)
+          for (const [q, l, a, b] of [
+            ["#262d2c", 9, 0, 64],
+            ["#aab4b1", 3, 64, 0],
+          ]) {
+            c.strokeStyle = q;
+            c.lineWidth = l;
+            c.beginPath();
+            c.moveTo(i * 32 + a, 0);
+            c.lineTo(i * 32 + b, 64);
+            c.stroke();
+          }
       }),
     );
   braid.wrapS = braid.wrapT = THREE.RepeatWrapping;
   braid.repeat.set(70, 3);
-  const s = { found: idle ? 0.001 : 3, bare: idle, clear: [0.06, 0.17] },
-    show = (w, h, draw) => {
-      const map = tex(canvas(w * 22, h * 22, (c, a, b) => draw(c, a, b, s)));
-      return mat(
-        {
-          map,
-          emissive: "#fff",
-          emissiveMap: map,
-          emissiveIntensity: 0.62,
-          roughness: 0.16,
-          clearcoat: 1,
-          clearcoatRoughness: 0.04,
-        },
-        0.4,
-      );
-    };
-  const lamps = ["#4285f4", "#12b3c4", "#fb542b", "#f7a262"],
-    T = "#168b90";
+  const show = ({ w, h }, draw, s) => {
+    const map = tex(canvas(w * 22, h * 22, (c, a, b) => draw(c, a, b, s)));
+    return mat(
+      {
+        map,
+        emissive: "#fff",
+        emissiveMap: map,
+        emissiveIntensity: live ? 0.72 : 0.62,
+        roughness: 0.16,
+        clearcoat: 1,
+        clearcoatRoughness: 0.04,
+      },
+      live ? 0.12 : 0.4,
+    );
+  };
   const M = {
     shell: mat({ color: "#191a1a", roughness: 0.36, clearcoat: 0.85, clearcoatRoughness: 0.12 }, 4.6),
     plate: mat({ color: "#1b1d1c", roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.18 }, 3.4),
@@ -106,34 +142,35 @@ window.picture = (idle) => {
     lip: mat({ color: "#0d5d60", roughness: 0.4 }, 1),
     steel: mat({ color: "#b9c2c0", roughness: 0.24, metalness: 1 }, 1.7),
     teal: mat({ color: "#1ba2a4", roughness: 0.3, metalness: 0.55, clearcoat: 0.6 }, 1.9),
-    glow: mat({ color: T, emissive: "#2fd0d2", emissiveIntensity: 1.2, roughness: 0.5 }, 0.4),
+    glow: mat({ color: "#168b90", emissive: "#2fd0d2", emissiveIntensity: 1.2, roughness: 0.5 }, 0.4),
     dark: mat({ color: "#060808", roughness: 0.8 }, 0.4),
     rubber: mat({ color: "#0a0b0b", roughness: 0.9 }, 0.3),
     cable: mat({ color: "#ffffff", map: braid, roughness: 0.45, metalness: 0.7 }, 1.8),
-    screen: show(SCREEN.w, SCREEN.h, drawMain),
-    screen2: show(SIDE.w, SIDE.h, drawSide),
+    screen: show(L.screen, drawMain, { bare: live, clear: [0, 0] }),
+    screen2: show(L.side, drawSide, { found: 3, blank: live }),
   };
-  lamps.forEach(
+  // On the page each lamp carries the mark of a search engine, so there it is plain white glass.
+  ["#4285f4", "#12b3c4", "#fb542b", "#f7a262"].forEach(
     (q, i) =>
       (M["lamp" + i] = mat(
         {
-          color: !idle ? q : new THREE.Color(q).multiplyScalar(0.3),
-          emissive: q,
-          emissiveIntensity: idle ? 0.04 : 1.6,
+          color: live ? "#f3fbfa" : q,
+          emissive: live ? "#dff7f4" : q,
+          emissiveIntensity: live ? 0.75 : 1.6,
           roughness: 0.12,
           clearcoat: 1,
           clearcoatRoughness: 0.03,
         },
-        1.4,
+        live ? 0.5 : 1.4,
       )),
   );
-  ["#23b9bd", "#a4aaa7", "#7f8683"].forEach(
+  ["#f0733c", "#a4aaa7", "#7f8683"].forEach(
     (q, i) =>
       (M["button" + i] = mat(
         {
           color: q,
-          emissive: i ? "#000" : "#19c9cd",
-          emissiveIntensity: i ? 0 : 0.7,
+          emissive: i ? "#000" : "#f0733c",
+          emissiveIntensity: i ? 0 : 0.5,
           roughness: 0.2,
           clearcoat: 1,
           clearcoatRoughness: 0.05,
@@ -141,19 +178,19 @@ window.picture = (idle) => {
         1.3,
       )),
   );
-  for (const { kind, g } of box({ cables: "short" })) {
+  for (const { kind, g } of box({ cables: live ? "none" : "long", layout: L })) {
     const m = new THREE.Mesh(g, M[kind]);
-    m.castShadow = m.receiveShadow = !["glow"].includes(kind);
+    m.castShadow = m.receiveShadow = kind !== "glow";
     group.add(m);
   }
-  scene.add(new THREE.HemisphereLight("#ffffff", "#2f5553", 0.35));
+  scene.add(new THREE.HemisphereLight("#ffffff", "#2f5553", theme === "light" ? 0.7 : 0.35));
   const light = (q, k, at, sh) => {
     const l = new THREE.DirectionalLight(q, k);
     l.position.set(...at);
     if (sh) {
       l.castShadow = true;
       l.shadow.mapSize.set(4096, 4096);
-      Object.assign(l.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 1, far: 1200 });
+      Object.assign(l.shadow.camera, { left: -170, right: 170, top: 170, bottom: -170, near: 1, far: 1200 });
       l.shadow.bias = -0.0004;
       l.shadow.normalBias = 0.25;
       l.shadow.radius = 5;
@@ -163,18 +200,24 @@ window.picture = (idle) => {
   light("#ffffff", 2.1, [-220, 480, 330], true);
   light("#7ff3ec", 2.2, [330, 110, 120]);
   light("#e8fffd", 1.4, [-420, 200, -120]);
-  const corner = new THREE.Vector3(-73.5, 72, 55),
-    unit = Math.sqrt(2 / 3),
-    cam = new THREE.OrthographicCamera(
-      (RECT.x - 179) * unit,
-      (RECT.x + RECT.w - 179) * unit,
-      (412 - RECT.y) * unit,
-      (412 - RECT.y - RECT.h) * unit,
-      1,
-      2000,
-    );
-  cam.position.copy(corner).add(new THREE.Vector3(-500, 500, 500));
-  cam.lookAt(corner);
+  let W, H, cam;
+  if (view.turn) {
+    [W, H] = view.size;
+    cam = new THREE.PerspectiveCamera(view.turn.fov, W / H, 1, 3000);
+    cam.position.set(...view.turn.at);
+    cam.lookAt(...view.turn.to);
+  } else {
+    const [x0, y0, x1, y1] = view.frame,
+      [ex, ey, ez] = view.eye,
+      near = 10,
+      k = near / (ez - Z);
+    W = (x1 - x0) * view.scale;
+    H = (y1 - y0) * view.scale;
+    cam = new THREE.Camera();
+    cam.position.set(ex, ey, ez);
+    cam.projectionMatrix.makePerspective((x0 - ex) * k, (x1 - ex) * k, (y1 - ey) * k, (y0 - ey) * k, near, 3000);
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  }
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1);
   r.setSize(W, H);

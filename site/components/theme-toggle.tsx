@@ -58,7 +58,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="round theme-toggle"
       data-animate={animate}
       onClick={(event) => {
         // Keyboard changes and the initial saved theme settle immediately.
@@ -68,28 +68,10 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
     >
-      <svg className="theme-dial" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <defs>
-          <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
-            <rect width="48" height="48" fill="white" />
-            <circle className="theme-dial__eclipse" cx="42" cy="10" r="9" fill="black" />
-          </mask>
-        </defs>
-        <g className="theme-dial__rays">
-          {Array.from({ length: 8 }, (_, index) => (
-            <g key={index} transform={`rotate(${index * 45} 24 24)`}>
-              <path className="theme-dial__ray" d="M24 9.5v3" />
-            </g>
-          ))}
-        </g>
-        <g className="theme-dial__body">
-          <circle className="theme-dial__disc" cx="24" cy="24" r="8" mask={`url(#${maskId})`} />
-        </g>
-        <g className="theme-dial__stars">
-          <path className="theme-dial__star theme-dial__star--one" d="m34 10 .9 2.1L37 13l-2.1.9L34 16l-.9-2.1L31 13l2.1-.9Z" />
-          <path className="theme-dial__star theme-dial__star--two" d="m37 22 .6 1.4 1.4.6-1.4.6L37 26l-.6-1.4-1.4-.6 1.4-.6Z" />
-          <circle className="theme-dial__star theme-dial__star--three" cx="26" cy="9" r="1" />
-        </g>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <mask id={maskId}><rect width="24" height="24" fill="white" /><circle className="theme-toggle__bite" cx="24" cy="2" r="7.5" fill="black" /></mask>
+        <circle className="theme-toggle__disc" cx="12" cy="12" r="5" mask={`url(#${maskId})`} />
+        <g className="theme-toggle__rays">{Array.from({ length: 8 }, (_, index) => <rect key={index} x="10.75" y="1" width="2.5" height="4" rx="1.25" transform={`rotate(${index * 45} 12 12)`} />)}</g>
       </svg>
     </button>
   );

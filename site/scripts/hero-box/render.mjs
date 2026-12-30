@@ -1,17 +1,29 @@
-// Renders scene.js to public/hero/box.webp and box-idle.webp for the page, and box.png for the
-// social card, whose renderer cannot read WebP. three and playwright-core are not site
-// dependencies, so name a folder whose node_modules has each, and have Chrome, cwebp and dwebp installed:
+// Renders scene.js to public/hero/: the wide and tall front views for the light and dark page, the turned view for the
+// closing panel, and box.png for the social card, whose renderer cannot read WebP. It also writes lib/box-views.json,
+// which tells the page where the glass, lamps and sockets sit. three and playwright-core are not site dependencies, so
+// name a folder whose node_modules has each, and have Chrome and cwebp installed:
 //   THREE_FROM=<folder> PLAYWRIGHT_FROM=<folder> node scripts/hero-box/render.mjs
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 const here = import.meta.dirname;
 const three = path.join(process.env.THREE_FROM, "node_modules/three");
 const { chromium } = createRequire(path.join(process.env.PLAYWRIGHT_FROM, "package.json"))("playwright-core");
-const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module" src="/scene.js"></script>`;
+const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script><script type="module" src="/scene.js"></script>`;
+const pictures = [
+  ["wide", "light"],
+  ["wide", "dark"],
+  ["tall", "light"],
+  ["tall", "dark"],
+  ["turned", "light"],
+];
 
+const out = path.join(here, "../../public/hero");
+mkdirSync(out, { recursive: true });
+const work = mkdtempSync(path.join(tmpdir(), "box-"));
 const browser = await chromium.launch({ channel: "chrome", args: ["--force-color-profile=srgb"] });
 try {
   const tab = await browser.newPage();
@@ -22,16 +34,19 @@ try {
     const file = pathname.startsWith("/three/") ? path.join(three, pathname.slice(7)) : path.join(here, pathname);
     return route.fulfill({ contentType: "text/javascript", body: readFileSync(file) });
   });
-  await tab.goto(`http://box.localhost/`);
+  await tab.goto("http://box.localhost/");
   await tab.waitForFunction(() => window.picture, null, { timeout: 60_000 });
-  const out = path.join(here, "../../public/hero");
-  mkdirSync(out, { recursive: true });
-  for (const [name, idle] of [["box", false], ["box-idle", true]]) {
-    const png = Buffer.from((await tab.evaluate((bare) => window.picture(bare), idle)).split(",")[1], "base64");
-    writeFileSync(`${out}/box.png`, png);
-    execFileSync("cwebp", ["-quiet", "-q", "88", "-alpha_q", "100", "-resize", "1056", "0", `${out}/box.png`, "-o", `${out}/${name}.webp`]);
+  const views = await tab.evaluate(() => ({ wide: window.places("wide"), tall: window.places("tall") }));
+  writeFileSync(path.join(here, "../../lib/box-views.json"), `${JSON.stringify(views, null, 2)}\n`);
+  for (const [view, theme] of pictures) {
+    const name = view === "turned" ? "box-turned" : `box-${view}-${theme}`;
+    const png = await tab.evaluate(([v, t]) => window.picture(v, t), [view, theme]);
+    const raw = path.join(work, `${name}.png`);
+    writeFileSync(raw, Buffer.from(png.split(",")[1], "base64"));
+    execFileSync("cwebp", ["-quiet", "-q", "86", "-alpha_q", "100", "-m", "6", raw, "-o", path.join(out, `${name}.webp`)]);
+    if (name === "box-wide-light") execFileSync("sips", ["-Z", "1240", raw, "--out", path.join(out, "box.png")], { stdio: "ignore" });
   }
-  execFileSync("dwebp", ["-quiet", `${out}/box.webp`, "-resize", "528", "512", "-o", `${out}/box.png`]);
 } finally {
   await browser.close();
+  rmSync(work, { recursive: true });
 }
