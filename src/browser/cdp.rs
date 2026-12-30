@@ -413,10 +413,34 @@ impl CdpClient {
     }
 
     pub async fn wait_for_js(&mut self, expression: &str) -> Result<Value> {
-        let deadline = self.navigation.as_ref().map_or_else(
+        let deadline = self.navigation_deadline();
+        self.wait_for_js_until(expression, deadline).await
+    }
+
+    /// Waits for `ready`, then evaluates `expression`. If a redirect replaces the
+    /// document before the value arrives, waits for the new document and reads
+    /// that one. The navigation's deadline covers every wait and read.
+    pub async fn evaluate_when(&mut self, ready: &str, expression: &str) -> Result<Value> {
+        let deadline = self.navigation_deadline();
+        loop {
+            self.wait_for_js_until(ready, deadline).await?;
+            match self.evaluate_until(expression, true, deadline).await {
+                Err(error) if navigation_context_lost(&error) => {
+                    context_loss_backoff(deadline).await;
+                }
+                result => return result,
+            }
+        }
+    }
+
+    fn navigation_deadline(&self) -> Instant {
+        self.navigation.as_ref().map_or_else(
             || Instant::now() + self.timeout,
             |navigation| navigation.deadline,
-        );
+        )
+    }
+
+    async fn wait_for_js_until(&mut self, expression: &str, deadline: Instant) -> Result<Value> {
         self.wait_navigation_commit(deadline).await?;
         loop {
             let remaining = deadline.saturating_duration_since(Instant::now());
@@ -432,11 +456,8 @@ impl CdpClient {
                 Ok(_) => return Err(self.timeout_error("page condition")),
                 Err(error) if navigation_context_lost(&error) => {
                     // A redirect can destroy the context while the promise is pending.
-                    // Back off locally; do not hide script or other protocol failures.
-                    tokio::time::sleep_until(
-                        (Instant::now() + Duration::from_millis(10)).min(deadline),
-                    )
-                    .await;
+                    // Do not hide script or other protocol failures.
+                    context_loss_backoff(deadline).await;
                 }
                 Err(error) => return Err(error),
             }
@@ -722,10 +743,20 @@ fn navigation_matches(navigation: &Navigation, event: &Value, session: Option<&s
         && event.pointer("/params/url").and_then(Value::as_str) == Some(url))
 }
 
+/// Chrome's answers when a navigation interrupts an evaluation. The last one also
+/// covers a closed tab, where the next call fails with a session error instead.
 fn navigation_context_lost(error: &Error) -> bool {
-    matches!(error, Error::Protocol { method, message } if method == "Runtime.evaluate" && (
-        message.contains("Execution context was destroyed") || message.contains("Cannot find context with specified id")
-    ))
+    const MESSAGES: [&str; 3] = [
+        "Execution context was destroyed",
+        "Cannot find context with specified id",
+        "Inspected target navigated or closed",
+    ];
+    matches!(error, Error::Protocol { method, message } if method == "Runtime.evaluate"
+        && MESSAGES.iter().any(|lost| message.contains(lost)))
+}
+
+async fn context_loss_backoff(deadline: Instant) {
+    tokio::time::sleep_until((Instant::now() + Duration::from_millis(10)).min(deadline)).await;
 }
 
 fn wait_script(expression: &str, timeout_ms: u128) -> String {
