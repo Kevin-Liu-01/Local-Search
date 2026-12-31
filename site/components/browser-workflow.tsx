@@ -217,7 +217,6 @@ export function BrowserWorkflow() {
             <p className="demo-bubble demo-bubble--answer"><span className="demo-bubble__who"><agent.Icon size={30} /></span><span>{demo.answer}</span><i aria-hidden="true"><i /><i /><i /></i></p>
           </div>
         </div>
-        <p className="demo-note">This is a replay with its own timing. The search results were recorded on DuckDuckGo on July 21, 2026 and are the same for every engine. The page is from December 30, 2026. The invoices are made up.</p>
       </div>
     </div>
   );

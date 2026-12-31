@@ -5,9 +5,9 @@
 .demo-tabs button[aria-selected="true"] { color: #d6faf5; }
 
 /* The request and the box on the left, the browser and the answer on the right. */
-.demo-stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 clamp(24px, 3.4vw, 56px); margin-top: 22px; }
+.demo-stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); margin-top: 22px; }
 .demo-stage > div { display: grid; grid-template: auto 1fr / minmax(0, 1fr); gap: 20px; }
-.demo-stage > :nth-child(2) { grid-row: 1 / 3; grid-column: 2; grid-template-rows: 1fr auto; }
+.demo-stage > :nth-child(2) { grid-template-rows: 1fr auto; }
 .demo-chrome { display: grid; grid-template: auto 1fr / minmax(0, 1fr); }
 .demo-step { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; font-size: clamp(18px, 1.4vw, 21px); font-weight: 740; letter-spacing: -.035em; }
 .demo-step > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #d6faf5; background: #04201f; font-size: 18px; letter-spacing: 0; }
@@ -22,7 +22,7 @@
 .demo-bubble--answer > i > :nth-child(3) { animation-delay: .3s; }
 @keyframes dot { 30% { transform: translateY(-7px); } 60% { transform: none; } }
 
-.demo-box .box { width: min(100%, 38svh * var(--w-ratio)); min-width: min(100%, 460px); margin: 56px auto 0; }
+.demo-box .box { width: min(100%, max(38svh, 400px) * var(--w-ratio)); min-width: min(100%, 460px); margin: 56px auto 0; }
 .demo-box .plug__tile { width: 56px; height: 56px; transition: box-shadow .3s; }
 .demo-box [data-on] .plug__tile { box-shadow: 0 0 0 4px #16c5d6, 0 0 24px 4px #16c5d699; animation: plug .5s var(--spring); }
 @keyframes plug { from { translate: 0 -28%; } }
@@ -74,7 +74,6 @@
 [data-phase]:not([data-phase="4"]) .demo-bubble--answer > :nth-child(2) { opacity: 0; transform: translateY(14px); }
 [data-phase]:not([data-phase="4"]) .demo-bubble--answer > i { opacity: 1; }
 [data-phase="4"] .demo-bubble--answer > i > i { animation: none; }
-.demo-note { padding-top: 16px; color: #1d4a49; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 
 @media (min-width: 1100px) {
   .workflow-plate { position: relative; }
@@ -85,8 +84,6 @@
 @media (max-width: 900px) {
   .demo-tabs button { min-height: 52px; font-size: 16px; letter-spacing: -.045em; }
   .demo-stage { grid-template: auto / minmax(0, 1fr); gap: 30px 0; margin-top: 22px; }
-  .demo-stage > :nth-child(2) { grid-area: auto; }
-  .demo-note { padding-top: 0; }
   .page-line--short { display: none; }
   .demo-ask { min-height: 122px; }
   .demo-bubble--answer { min-height: 5.7em; gap: 12px; padding: 14px 18px 14px 14px; }

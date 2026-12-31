@@ -137,8 +137,7 @@ The Cargo package is `local-search`. The preferred executable is `lsearch`.
   components own SEO, GEO/AEO, crawler, and metadata behavior.
 - `site/app/opengraph-image.tsx` and `twitter-image.tsx` generate social cards.
 - `site/components/browser-workflow.tsx` replays three example requests from the
-  question to the answer. Keep its replay note, reserved heights and
-  reduced-motion behavior.
+  question to the answer. Keep its reserved heights and reduced-motion behavior.
 - `site/components/solid.tsx` turns the words agent and browser into metal in the
   headings. `site/scripts/readme-images.mjs` photographs the build for the README.
 - `site/components/icons.tsx` holds the site icons. `brand-logo.tsx` draws the

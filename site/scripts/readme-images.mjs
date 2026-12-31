@@ -61,7 +61,7 @@ async function demo() {
   await page.clock.pauseAt(600_000);
   await page.addStyleTag({ content: `
     html { scroll-behavior: auto !important; }
-    .install-pill, .skip-link, .demo-tabs, .demo-note { display: none !important; }
+    .install-pill, .skip-link, .demo-tabs { display: none !important; }
     .workflow-plate { margin: 0 !important; border-radius: 0 !important; }` });
   await page.locator(".workflow-plate").evaluate((plate) => plate.scrollIntoView());
   await page.waitForFunction(() => document.querySelector("#output").dataset.phase === "0");

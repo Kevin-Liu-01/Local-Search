@@ -220,11 +220,12 @@ install, footer. Preserve the anchors `#top`, `#demo`, `#output`, `#workflow`,
   the search example is shown.
 - There are three examples: a web search, a public page and a page behind a
   login. They play once when the demo is first seen. A tab replays its own.
-- It is a replay with its own timing and the page says so under the box. Never
-  call it live and never use its timing as a claim.
+- It is a replay with its own timing. The page has no note about this (Kevin,
+  December 31, 2026), so never call it live and never use its timing as a claim.
+  The README keeps its note under the demo.
 - The search is a recorded DuckDuckGo trace in `lib/traces.ts`. The other engines
-  replay the same results, and the note under the box must say so. The page example quotes docs.rs and carries its date. The
-  invoices are invented and use example.com.
+  replay the same results. The page example quotes docs.rs as it was on December
+  30, 2026. The invoices are invented and use example.com.
 - The initial HTML, keyboard selection and reduced motion show the finished
   example. Heights are reserved, so changing the example never moves the page.
 - Tabs support arrow keys, Home, End, Enter and Space.

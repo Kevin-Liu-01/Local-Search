@@ -29,8 +29,8 @@ google-analytics loads GA4 with Consent Mode defaults, only on the production ho
 ## Patterns to follow / invariants
 <!-- agent-docs:fill:patterns -->
 Preserve keyboard semantics, reduced motion, readable states, fixed demo heights,
-and completed server previews. The demo plays its examples once and says that it
-is a replay. A tab plays its own example again.
+and completed server previews. The demo is a replay that plays its examples
+once. A tab plays its own example again.
 Illustrations never access a visitor's browser credentials.
 
 ## Common tasks → first action
